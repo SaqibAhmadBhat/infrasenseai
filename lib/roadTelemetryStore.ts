@@ -341,49 +341,55 @@ export async function syncThingSpeak(results = 15): Promise<{
     return { feeds: state.cachedThingSpeakFeeds.slice(-results) };
   }
 
-  try {
-    const url = `https://api.thingspeak.com/channels/${THINGSPEAK_CHANNEL_ID}/feeds.json?api_key=${THINGSPEAK_READ_KEY}&results=${Math.max(results, 15)}`;
-    const res = await fetch(url, { next: { revalidate: 0 }, signal: AbortSignal.timeout(4500) });
-    if (!res.ok) {
-      return { feeds: state.cachedThingSpeakFeeds.slice(-results) };
-    }
-    const payload = (await res.json()) as {
-      channel?: Record<string, unknown>;
-      feeds?: ThingSpeakFeed[];
-    };
+  const refresh = async () => {
+    try {
+      const url = `https://api.thingspeak.com/channels/${THINGSPEAK_CHANNEL_ID}/feeds.json?api_key=${THINGSPEAK_READ_KEY}&results=${Math.max(results, 15)}`;
+      const res = await fetch(url, { next: { revalidate: 0 }, signal: AbortSignal.timeout(1500) });
+      if (!res.ok) return;
+      const payload = (await res.json()) as {
+        channel?: Record<string, unknown>;
+        feeds?: ThingSpeakFeed[];
+      };
 
-    const feeds = Array.isArray(payload.feeds) ? payload.feeds : [];
-    state.lastThingSpeakFetch = now;
-    state.cachedThingSpeakFeeds = feeds;
+      const feeds = Array.isArray(payload.feeds) ? payload.feeds : [];
+      state.lastThingSpeakFetch = Date.now();
+      state.cachedThingSpeakFeeds = feeds;
 
-    for (const entry of feeds) {
-      if (!entry.entry_id || entry.entry_id <= state.lastThingSpeakEntryId) continue;
-      state.lastThingSpeakEntryId = entry.entry_id;
+      for (const entry of feeds) {
+        if (!entry.entry_id || entry.entry_id <= state.lastThingSpeakEntryId) continue;
+        state.lastThingSpeakEntryId = entry.entry_id;
 
-      const f1 = parseFloat(entry.field1 || "0") || 0;
-      const detected = parseInt(entry.field2 || "0", 10) === 1;
-      const lat = parseFloat(entry.field5 || "0") || 0;
-      const lng = parseFloat(entry.field6 || "0") || 0;
+        const f1 = parseFloat(entry.field1 || "0") || 0;
+        const detected = parseInt(entry.field2 || "0", 10) === 1;
+        const lat = parseFloat(entry.field5 || "0") || 0;
+        const lng = parseFloat(entry.field6 || "0") || 0;
 
-      if (f1 > 1.0) {
-        state.sensors.unshift({
-          id: state.nextSensorId++,
-          device_id: "ESP32-VIB-01",
-          vibration_level: Math.min(Math.round(f1 * 10) / 10, 4095),
-          lat: lat !== 0 ? lat : 8.6824,
-          lng: lng !== 0 ? lng : 77.7271,
-          timestamp: entry.created_at || new Date().toISOString(),
-          pothole_detected: detected ? 1 : 0,
-          created_at: entry.created_at || new Date().toISOString(),
-        });
-        state.sensors = state.sensors.slice(0, 120);
+        if (f1 > 1.0) {
+          state.sensors.unshift({
+            id: state.nextSensorId++,
+            device_id: "ESP32-VIB-01",
+            vibration_level: Math.min(Math.round(f1 * 10) / 10, 4095),
+            lat: lat !== 0 ? lat : 8.6824,
+            lng: lng !== 0 ? lng : 77.7271,
+            timestamp: entry.created_at || new Date().toISOString(),
+            pothole_detected: detected ? 1 : 0,
+            created_at: entry.created_at || new Date().toISOString(),
+          });
+          state.sensors = state.sensors.slice(0, 120);
+        }
       }
+    } catch {
+      // Keep cached telemetry on timeout/network errors
     }
+  };
 
-    return { channel: payload.channel, feeds: feeds.slice(-results) };
-  } catch {
+  if (state.cachedThingSpeakFeeds.length > 0) {
+    void refresh();
     return { feeds: state.cachedThingSpeakFeeds.slice(-results) };
   }
+
+  await refresh();
+  return { feeds: state.cachedThingSpeakFeeds.slice(-results) };
 }
 
 export async function getLastThingSpeakEntry(): Promise<ThingSpeakFeed | null> {
