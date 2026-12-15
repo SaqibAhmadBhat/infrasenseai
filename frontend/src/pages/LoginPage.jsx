@@ -30,8 +30,9 @@ export default function LoginPage() {
   
   // Registration Only
   const [name, setName] = useState(''); // citizen
-  const [stateField, setStateField] = useState(''); // admin
-  const [districtField, setDistrictField] = useState(''); // admin
+  const [stateField, setStateField] = useState(''); // admin or citizen fallback
+  const [districtField, setDistrictField] = useState(''); // admin or citizen fallback
+  const [manualCitizenLocation, setManualCitizenLocation] = useState(false);
 
   const handleBack = () => {
     setView('init');
@@ -57,6 +58,18 @@ export default function LoginPage() {
     try {
       if (view === 'citizen' && mode === 'register') {
         if (!name || !email || !password) throw new Error("Please fill out all fields.");
+
+        // Allow manual State & District if chosen or after GPS fallback
+        if (manualCitizenLocation) {
+          if (!stateField || !districtField) throw new Error("Please select your State and enter your District.");
+          const res = registerUser(name, email, password, stateField, districtField.trim());
+          if (!res.success) throw new Error(res.error);
+          setSuccessMsg(res.message);
+          setMode('login');
+          setPassword('');
+          setLoading(false);
+          return;
+        }
         
         // Helper: complete registration with lat/lng via reverse geocoding
         const completeRegistrationWithCoords = async (lat, lng) => {
@@ -111,13 +124,15 @@ export default function LoginPage() {
                 default:
                   msg = "📍 Could not get GPS location. Please enable Location Services in System Settings → Privacy & Security → Location Services.";
               }
-              setError(msg);
+              setError(msg + " Or select your State & District manually below.");
+              setManualCitizenLocation(true);
               setLoading(false);
             },
             { timeout: 15000, enableHighAccuracy: true, maximumAge: 60000 }
           );
         } else {
-          setError("Your browser does not support GPS location. Please use Chrome or Safari.");
+          setError("Your browser does not support GPS location. Please select your State & District manually below.");
+          setManualCitizenLocation(true);
           setLoading(false);
         }
         return; // wait for geo callback
@@ -282,8 +297,8 @@ export default function LoginPage() {
             </div>
           )}
 
-          {/* District & State Fields (Admin Register) */}
-          {mode === 'register' && view === 'admin' && (
+          {/* District & State Fields (Admin Register or Citizen Manual Location) */}
+          {mode === 'register' && (view === 'admin' || (view === 'citizen' && manualCitizenLocation)) && (
              <>
                <div className="grid grid-cols-2 gap-2">
                  <div>
@@ -332,9 +347,22 @@ export default function LoginPage() {
           </div>
           
           {mode === 'register' && view === 'citizen' && (
-             <div className="p-3 mt-4 bg-white/5 rounded-xl border border-white/10 font-medium flex items-start gap-3 text-xs text-gray-400">
-               <MapPin className="w-5 h-5 flex-shrink-0 text-primary-400" />
-               <p>Your State & District will be auto-located securely via GPS during registration.</p>
+             <div className="p-3 mt-4 bg-white/5 rounded-xl border border-white/10 font-medium flex items-start justify-between gap-3 text-xs text-gray-400">
+               <div className="flex items-start gap-2.5">
+                 <MapPin className="w-5 h-5 flex-shrink-0 text-primary-400" />
+                 <p>
+                   {manualCitizenLocation
+                     ? 'Enter your State & District above to receive local hazard alerts.'
+                     : 'Your State & District will be auto-located via GPS during registration.'}
+                 </p>
+               </div>
+               <button
+                 type="button"
+                 onClick={() => setManualCitizenLocation(!manualCitizenLocation)}
+                 className="text-primary-400 hover:text-primary-300 whitespace-nowrap underline"
+               >
+                 {manualCitizenLocation ? 'Use GPS' : 'Enter manually'}
+               </button>
              </div>
           )}
 

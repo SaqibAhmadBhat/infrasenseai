@@ -62,7 +62,7 @@ function AppContent() {
           navigator.serviceWorker.ready.then(reg => {
             reg.showNotification("⚠️ POTHOLE NEARBY ZONE ⚠️", {
               body: msg,
-              icon: "/vite.svg",
+              icon: "/app/favicon.svg",
               vibrate: [200, 100, 200, 100, 200, 100, 200],
               tag: "proximity-alert",
               renotify: true
@@ -75,50 +75,51 @@ function AppContent() {
     return () => window.removeEventListener('message', handleMessage);
   }, []);
 
+  useEffect(() => {
+    on('onNewPothole', (data) => {
+      // Filter out data outside user's jurisdiction
+      if (user?.state && data.state && user.state !== data.state) return;
+      if (user?.district && data.district && user.district !== data.district) return;
+
+      addPothole(data);
+      
+      // Only send new detection alerts to Admins and SuperAdmins, not Citizens
+      if (user?.role === 'admin' || user?.superadmin) {
+        const msg = `New ${data.severity} pothole detected at ${data.roadName || data.road_name || 'unknown location'}`;
+        setCurrentAlert({ message: msg });
+        
+        // Dispatch to Bell Icon Notification Dropdown
+        const notif = {
+          message: msg,
+          severity: data.severity,
+          source: data.source || 'ai_camera',
+          timestamp: new Date().toISOString()
+        };
+        window.dispatchEvent(new CustomEvent('localNotification', { detail: notif }));
+
+        // Dispatch Hardware Notification via ServiceWorker
+        if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
+          navigator.serviceWorker.ready.then(reg => {
+            reg.showNotification("🚨 NEW POTHOLE DETECTED", {
+              body: msg,
+              icon: "/app/favicon.svg",
+              tag: "new-pothole"
+            });
+          });
+        }
+      }
+    });
+
+    on('onPotholeUpdated', (data) => {
+      updatePothole(data);
+    });
+  }, [on, user, addPothole, updatePothole]);
+
   // If auth is still initializing, don't flash login
   if (loading) return <div className="h-screen flex items-center justify-center bg-dark-950 text-white">Loading...</div>;
 
   // If no user session, render the Login Page
   if (!user) return <LoginPage />;
-
-
-  on('onNewPothole', (data) => {
-    // Filter out data outside user's jurisdiction
-    if (user?.state && data.state && user.state !== data.state) return;
-    if (user?.district && data.district && user.district !== data.district) return;
-
-    addPothole(data);
-    
-    // Only send new detection alerts to Admins and SuperAdmins, not Citizens
-    if (user?.role === 'admin' || user?.role === 'superadmin') {
-      const msg = `New ${data.severity} pothole detected at ${data.roadName || 'unknown location'}`;
-      setCurrentAlert({ message: msg });
-      
-      // Dispatch to Bell Icon Notification Dropdown
-      const notif = {
-        message: msg,
-        severity: data.severity,
-        source: data.source || 'ai_camera',
-        timestamp: new Date().toISOString()
-      };
-      window.dispatchEvent(new CustomEvent('localNotification', { detail: notif }));
-
-      // Dispatch Hardware Notification via ServiceWorker
-      if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
-        navigator.serviceWorker.ready.then(reg => {
-          reg.showNotification("🚨 NEW POTHOLE DETECTED", {
-            body: msg,
-            icon: "/vite.svg",
-            tag: "new-pothole"
-          });
-        });
-      }
-    }
-  });
-
-  on('onPotholeUpdated', (data) => {
-    updatePothole(data);
-  });
 
   return (
     <div className="flex h-screen bg-dark-950 dark:bg-dark-950 text-white overflow-hidden">
@@ -127,7 +128,9 @@ function AppContent() {
 
       {/* Sidebar */}
       <Sidebar 
-        unreadAlerts={notifications.length} 
+        unreadAlerts={notifications.length}
+        isOpen={sidebarOpen}
+        onClose={() => setSidebarOpen(false)}
       />
 
       {/* Main content */}
@@ -156,10 +159,11 @@ function AppContent() {
                 <Route path="/detections" element={<DetectionsPage />} />
                 <Route path="/live" element={<LiveFeedPage potholes={potholes} lastSensorData={lastSensorData} isConnected={isConnected} />} />
                 <Route path="/analytics" element={<AnalyticsPage />} />
-                <Route path="/admin" element={<AdminPage potholes={potholes} onRefresh={refetch} />} />
+                <Route path="/admin" element={<AdminPage potholes={potholes} onRefresh={refetch} onLocalUpdate={updatePothole} />} />
                 <Route path="/settings" element={<SettingsPage />} />
                 <Route path="/reports" element={<ReportsPage />} />
                 {user.superadmin && <Route path="/access" element={<AccessPage />} />}
+                <Route path="*" element={<DashboardPage potholes={potholes} />} />
               </>
             )}
           </Routes>

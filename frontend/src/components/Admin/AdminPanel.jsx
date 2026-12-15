@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { Fragment, useState } from 'react';
 import { adminAPI } from '../../services/api';
 import { CheckCircle, Wrench, AlertTriangle, FileText, Search, Filter } from 'lucide-react';
 
@@ -16,7 +16,7 @@ const statusColors = {
   repaired: 'badge-repaired',
 };
 
-export default function AdminPanel({ potholes = [], onUpdate }) {
+export default function AdminPanel({ potholes = [], onUpdate, onLocalUpdate }) {
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState('');
   const [editingId, setEditingId] = useState(null);
@@ -34,7 +34,8 @@ export default function AdminPanel({ potholes = [], onUpdate }) {
   const handleStatusUpdate = async (id, newStatus) => {
     try {
       setUpdating(true);
-      await adminAPI.updatePothole(id, { status: newStatus });
+      const res = await adminAPI.updatePothole(id, { status: newStatus });
+      if (res.data?.data) onLocalUpdate?.(res.data.data);
       onUpdate?.();
     } catch (err) {
       console.error('Failed to update:', err);
@@ -46,7 +47,8 @@ export default function AdminPanel({ potholes = [], onUpdate }) {
   const handleNotesUpdate = async (id) => {
     try {
       setUpdating(true);
-      await adminAPI.updatePothole(id, { maintenanceNotes: notes });
+      const res = await adminAPI.updatePothole(id, { maintenanceNotes: notes });
+      if (res.data?.data) onLocalUpdate?.(res.data.data);
       setEditingId(null);
       setNotes('');
       onUpdate?.();
@@ -111,8 +113,8 @@ export default function AdminPanel({ potholes = [], onUpdate }) {
                 </tr>
               ) : (
                 filtered.map((p) => (
-                  <>
-                    <tr key={p.id} className="table-row">
+                  <Fragment key={p.id}>
+                    <tr className="table-row">
                       <td className="py-3 px-4 text-gray-400 font-mono">#{p.id}</td>
                       <td className="py-3 px-4">
                         <p className="text-gray-300 font-medium">{p.road_name || 'Unknown'}</p>
@@ -194,7 +196,7 @@ export default function AdminPanel({ potholes = [], onUpdate }) {
                         </td>
                       </tr>
                     )}
-                  </>
+                  </Fragment>
                 ))
               )}
             </tbody>

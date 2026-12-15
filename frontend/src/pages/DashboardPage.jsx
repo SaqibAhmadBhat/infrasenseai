@@ -26,7 +26,7 @@ export default function DashboardPage({ potholes }) {
     fetchStats();
     const interval = setInterval(fetchStats, 10000); // Auto-refresh every 10s
     return () => clearInterval(interval);
-  }, []);
+  }, [user?.state, user?.district]);
 
   return (
     <div className="space-y-6 animate-fade-in">

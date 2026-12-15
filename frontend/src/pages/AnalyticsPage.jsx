@@ -30,7 +30,7 @@ export default function AnalyticsPage() {
     fetchData();
     const interval = setInterval(fetchData, 30000);
     return () => clearInterval(interval);
-  }, []);
+  }, [user?.state, user?.district]);
 
   return (
     <div className="space-y-6 animate-fade-in">

@@ -1,7 +1,7 @@
 import { NavLink, useLocation } from 'react-router-dom';
 import { 
   LayoutDashboard, Map, BarChart3, Shield, Radio, 
-  Bell, ChevronLeft, ChevronRight, Activity, Camera, Settings, FileText, ShieldCheck
+  Bell, ChevronLeft, ChevronRight, Activity, Camera, Settings, FileText, ShieldCheck, X
 } from 'lucide-react';
 import { useState } from 'react';
 import { useAuth } from '../../context/AuthContext';
@@ -17,7 +17,7 @@ const navItems = [
   { path: '/settings', icon: Settings, label: 'Settings' },
 ];
 
-export default function Sidebar({ unreadAlerts = 0 }) {
+export default function Sidebar({ unreadAlerts = 0, isOpen = false, onClose }) {
   const [collapsed, setCollapsed] = useState(false);
   const location = useLocation();
   const { user } = useAuth();
@@ -38,25 +38,40 @@ export default function Sidebar({ unreadAlerts = 0 }) {
   return (
     <>
       {/* Mobile overlay */}
-      <div className={`fixed inset-0 bg-black/50 z-40 lg:hidden ${collapsed ? 'hidden' : ''}`} 
-           onClick={() => setCollapsed(true)} />
+      {isOpen && (
+        <div
+          className="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 lg:hidden"
+          onClick={() => onClose?.()}
+        />
+      )}
 
       <aside className={`fixed left-0 top-0 h-full z-50 flex flex-col transition-all duration-300
+        ${isOpen ? 'translate-x-0' : '-translate-x-full'} lg:translate-x-0
         ${collapsed ? 'w-20' : 'w-64'} 
         bg-dark-950/95 dark:bg-dark-950/95 backdrop-blur-xl border-r border-white/5
         lg:relative lg:z-auto`}>
         
         {/* Logo */}
-        <div className="flex items-center gap-3 p-5 border-b border-white/5">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary-500 to-primary-700 flex items-center justify-center flex-shrink-0">
-            <Activity className="w-5 h-5 text-white" />
-          </div>
-          {!collapsed && (
-            <div className="animate-fade-in">
-              <h1 className="text-sm font-bold text-white tracking-tight">Road Monitor</h1>
-              <p className="text-[10px] text-gray-500 font-medium">AIoT Smart System</p>
+        <div className="flex items-center justify-between gap-3 p-5 border-b border-white/5">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary-500 to-primary-700 flex items-center justify-center flex-shrink-0">
+              <Activity className="w-5 h-5 text-white" />
             </div>
-          )}
+            {!collapsed && (
+              <div className="animate-fade-in">
+                <h1 className="text-sm font-bold text-white tracking-tight">Road Monitor</h1>
+                <p className="text-[10px] text-gray-500 font-medium">AIoT Smart System</p>
+              </div>
+            )}
+          </div>
+          <button
+            type="button"
+            onClick={() => onClose?.()}
+            className="lg:hidden p-1.5 rounded-lg text-gray-400 hover:text-white hover:bg-white/5"
+            aria-label="Close sidebar"
+          >
+            <X className="w-5 h-5" />
+          </button>
         </div>
 
         {/* Navigation */}
@@ -65,6 +80,7 @@ export default function Sidebar({ unreadAlerts = 0 }) {
             <NavLink
               key={path}
               to={path}
+              onClick={() => onClose?.()}
               className={({ isActive }) =>
                 `nav-link ${isActive ? 'nav-link-active' : 'nav-link-inactive'} ${collapsed ? 'justify-center px-3' : ''}`
               }

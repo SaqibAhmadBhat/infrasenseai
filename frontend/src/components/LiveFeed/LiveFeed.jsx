@@ -51,11 +51,15 @@ export default function LiveFeed({ potholes = [], sensorData = null, isConnected
           <div className="grid grid-cols-3 gap-4">
             <div>
               <p className="text-xs text-gray-500">Device</p>
-              <p className="text-sm font-semibold text-white">{sensorData.deviceId}</p>
+              <p className="text-sm font-semibold text-white">
+                {sensorData.deviceId || (sensorData.source === 'ai_camera' ? 'YOLOv8-CAM' : 'ESP32-VIB-01')}
+              </p>
             </div>
             <div>
               <p className="text-xs text-gray-500">Vibration</p>
-              <p className="text-sm font-semibold text-white">{sensorData.vibrationLevel?.toFixed(1)}</p>
+              <p className="text-sm font-semibold text-white">
+                {sensorData.vibrationLevel !== undefined ? Number(sensorData.vibrationLevel).toFixed(1) : '—'}
+              </p>
             </div>
             <div>
               <p className="text-xs text-gray-500">Pothole</p>

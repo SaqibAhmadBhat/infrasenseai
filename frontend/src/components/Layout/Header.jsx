@@ -42,41 +42,53 @@ export default function Header({ isConnected, notifications = [], onClearNotific
   const [showNotifs, setShowNotifs] = useState(false);
 
   return (
-    <header className="sticky top-0 z-30 flex items-center justify-between px-6 py-4 
+    <header className="sticky top-0 z-30 flex items-center justify-between px-4 sm:px-6 py-4 
       bg-dark-950/80 dark:bg-dark-950/80 backdrop-blur-xl border-b border-white/5
       light:bg-white/80 light:border-gray-200/50">
       
-      <div className="flex items-center gap-4">
-        <button className="lg:hidden text-gray-400 hover:text-white" onClick={onToggleSidebar}>
+      <div className="flex items-center gap-3 sm:gap-4 min-w-0">
+        <button className="lg:hidden text-gray-400 hover:text-white shrink-0" onClick={onToggleSidebar} aria-label="Toggle sidebar">
           <Menu className="w-6 h-6" />
         </button>
-        <div>
-          <h2 className="text-lg font-bold text-white dark:text-white">Smart Road Monitoring</h2>
-          <p className="text-xs text-gray-500">AI-Powered Pothole Detection Dashboard</p>
+        <div className="min-w-0">
+          <h2 className="text-base sm:text-lg font-bold text-white dark:text-white truncate">Smart Road Monitoring</h2>
+          <p className="text-xs text-gray-500 truncate hidden sm:block">AI-Powered Pothole Detection Dashboard</p>
         </div>
       </div>
 
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-2 sm:gap-3 shrink-0">
         {/* User Session Info */}
         {userSession && (
-          <div className="hidden md:flex items-center gap-3 mr-4 py-1 px-3 bg-white/5 rounded-full border border-white/10">
-            <User className="w-4 h-4 text-primary-400" />
-            <div className="flex flex-col">
-              <span className="text-[10px] uppercase font-bold text-gray-500 tracking-wider">
-                {userSession.role === 'admin' ? 'Admin' : 'Citizen App'}
-              </span>
-              <span className="text-xs font-medium text-white">
-                {userSession.district}, {userSession.state}
-              </span>
+          <>
+            <div className="hidden md:flex items-center gap-3 mr-2 py-1 px-3 bg-white/5 rounded-full border border-white/10">
+              <User className="w-4 h-4 text-primary-400" />
+              <div className="flex flex-col">
+                <span className="text-[10px] uppercase font-bold text-gray-500 tracking-wider">
+                  {userSession.superadmin ? 'SuperAdmin' : userSession.role === 'admin' ? 'Admin' : 'Citizen App'}
+                </span>
+                <span className="text-xs font-medium text-white">
+                  {userSession.superadmin && !userSession.state
+                    ? 'All India'
+                    : [userSession.district, userSession.state].filter(Boolean).join(', ') || userSession.username}
+                </span>
+              </div>
+              <button 
+                onClick={logout} 
+                title="Sign Out"
+                className="ml-2 p-1.5 rounded-full hover:bg-red-500/20 hover:text-red-400 text-gray-400 transition-colors"
+              >
+                <LogOut className="w-4 h-4" />
+              </button>
             </div>
-            <button 
-              onClick={logout} 
+            <button
+              onClick={logout}
               title="Sign Out"
-              className="ml-2 p-1.5 rounded-full hover:bg-red-500/20 hover:text-red-400 text-gray-400 transition-colors"
+              aria-label="Sign Out"
+              className="md:hidden p-2 rounded-xl hover:bg-red-500/20 hover:text-red-400 text-gray-400 transition-colors"
             >
               <LogOut className="w-4 h-4" />
             </button>
-          </div>
+          </>
         )}
 
         {/* Center: Global geographic filter for SuperAdmins */}
@@ -134,7 +146,7 @@ export default function Header({ isConnected, notifications = [], onClearNotific
 
           {/* Notification dropdown */}
           {showNotifs && (
-            <div className="absolute right-0 top-12 w-96 bg-dark-950 backdrop-blur-3xl border border-white/10 shadow-2xl rounded-2xl animate-fade-in max-h-[480px] overflow-hidden flex flex-col z-50">
+            <div className="absolute right-0 top-12 w-[calc(100vw-2rem)] sm:w-96 bg-dark-950 backdrop-blur-3xl border border-white/10 shadow-2xl rounded-2xl animate-fade-in max-h-[480px] overflow-hidden flex flex-col z-50">
               <div className="flex items-center justify-between p-4 border-b border-white/5">
                 <div className="flex items-center gap-2">
                   <Bell className="w-4 h-4 text-primary-400" />

@@ -39,7 +39,7 @@ export default function ReportsPage() {
 
   useEffect(() => {
     fetchReport(activePeriod);
-  }, [activePeriod]);
+  }, [activePeriod, user?.state, user?.district]);
 
   const handlePeriodChange = (period) => {
     setActivePeriod(period);
@@ -95,7 +95,7 @@ export default function ReportsPage() {
         `Total Detections: ${summary?.totalDetections || 0}`,
         `Critical: ${summary?.criticalCount || 0}  |  High: ${summary?.highCount || 0}  |  Medium: ${summary?.mediumCount || 0}  |  Low: ${summary?.lowCount || 0}`,
         `Repaired: ${summary?.repairedCount || 0}`,
-        `Total Repair Cost: ₹${(summary?.totalCost || 0).toLocaleString('en-IN')}`,
+        `Total Repair Cost: Rs. ${(summary?.totalCost || 0).toLocaleString('en-IN')}`,
         `Average Confidence: ${summary?.avgConfidence ? (summary.avgConfidence * 100).toFixed(1) + '%' : 'N/A'}`,
       ];
       summaryItems.forEach((item, i) => {
@@ -115,7 +115,7 @@ export default function ReportsPage() {
         row.medium,
         row.low,
         row.repaired,
-        `₹${(row.totalCost || 0).toLocaleString('en-IN')}`,
+        `Rs. ${(row.totalCost || 0).toLocaleString('en-IN')}`,
       ]);
 
       doc.autoTable({
@@ -145,7 +145,7 @@ export default function ReportsPage() {
         doc.autoTable({
           startY: finalY + 5,
           head: [['Road Name', 'Detections', 'Total Cost']],
-          body: topRoads.map(r => [r.road_name, r.count, `₹${(r.totalCost || 0).toLocaleString('en-IN')}`]),
+          body: topRoads.map(r => [r.road_name, r.count, `Rs. ${(r.totalCost || 0).toLocaleString('en-IN')}`]),
           theme: 'grid',
           headStyles: {
             fillColor: [118, 75, 162],

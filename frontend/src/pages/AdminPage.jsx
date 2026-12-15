@@ -1,7 +1,7 @@
 import AdminPanel from '../components/Admin/AdminPanel';
 import { Shield } from 'lucide-react';
 
-export default function AdminPage({ potholes, onRefresh }) {
+export default function AdminPage({ potholes, onRefresh, onLocalUpdate }) {
   return (
     <div className="space-y-6 animate-fade-in">
       <div className="flex items-center gap-3">
@@ -14,7 +14,7 @@ export default function AdminPage({ potholes, onRefresh }) {
         </div>
       </div>
 
-      <AdminPanel potholes={potholes} onUpdate={onRefresh} />
+      <AdminPanel potholes={potholes} onUpdate={onRefresh} onLocalUpdate={onLocalUpdate} />
     </div>
   );
 }
