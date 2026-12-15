@@ -53,7 +53,13 @@ function HeatmapOverlay({ potholes, show }) {
         }).addTo(map);
       });
 
-    return () => circles.forEach(c => map.removeLayer(c));
+    return () => {
+      circles.forEach(c => {
+        try {
+          if (map && map.hasLayer && map.hasLayer(c)) map.removeLayer(c);
+        } catch {}
+      });
+    };
   }, [potholes, show, map]);
 
   return null;
@@ -63,9 +69,13 @@ function HeatmapOverlay({ potholes, show }) {
 function FitBounds({ potholes }) {
   const map = useMap();
   useEffect(() => {
-    if (potholes.length > 0) {
-      const bounds = L.latLngBounds(potholes.map(p => [p.lat, p.lng]));
-      map.fitBounds(bounds, { padding: [50, 50], maxZoom: 14 });
+    if (potholes.length > 0 && map) {
+      try {
+        const bounds = L.latLngBounds(potholes.map(p => [p.lat, p.lng]));
+        if (bounds.isValid() && map.getContainer()) {
+          map.fitBounds(bounds, { padding: [50, 50], maxZoom: 14, animate: false });
+        }
+      } catch {}
     }
   }, [potholes, map]);
   return null;
