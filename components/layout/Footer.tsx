@@ -5,6 +5,8 @@ const NAV = [
   {
     title: "Platform",
     links: [
+      { label: "Live Demo",         href: "/demo" },
+      { label: "Live Dashboard",    href: "/app" },
       { label: "Solution",          href: "/solution" },
       { label: "Road Intelligence", href: "/road-intelligence" },
       { label: "Technology",        href: "/technology" },

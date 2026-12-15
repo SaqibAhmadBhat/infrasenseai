@@ -111,19 +111,25 @@ export default function Hero() {
             </p>
 
             {/* CTAs */}
-            <div className="flex flex-col sm:flex-row gap-3 mt-2">
+            <div className="flex flex-col sm:flex-row flex-wrap gap-3 mt-2">
               <Link
-                href="/solution"
+                href="/demo"
                 className="group flex items-center justify-center gap-2 px-6 py-3.5 bg-accent text-accent-foreground rounded-lg font-semibold text-sm hover:bg-accent/90 transition-all duration-200 shadow-lg shadow-accent/10"
               >
-                Explore the Platform
+                Interactive Demo
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </Link>
+              <a
+                href="/app"
+                className="flex items-center justify-center gap-2 px-6 py-3.5 bg-background-2 border border-accent/40 text-accent rounded-lg font-semibold text-sm hover:bg-accent/10 transition-all duration-200"
+              >
+                Launch Live App
+              </a>
               <Link
-                href="/contact"
+                href="/solution"
                 className="flex items-center justify-center gap-2 px-6 py-3.5 bg-background-2 border border-border text-foreground rounded-lg font-semibold text-sm hover:border-border-bright hover:bg-muted/60 transition-all duration-200"
               >
-                Partner With Us
+                Explore Platform
               </Link>
             </div>
 

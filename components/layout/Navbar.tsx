@@ -23,6 +23,7 @@ const navGroups = [
       { name: "Innovation",       href: "/innovation",        desc: "What is being explored" },
     ],
   },
+  { label: "Live Demo", href: "/demo" },
   { label: "About", href: "/about" },
 ];
 
@@ -139,11 +140,13 @@ export default function Navbar() {
 
         {/* Right side */}
         <div className="hidden lg:flex items-center gap-3 ml-auto">
-          {/* Prototype badge */}
-          <div className="telemetry-badge">
+          <a
+            href="/app"
+            className="flex items-center gap-2 px-3.5 py-2 border border-accent/40 bg-accent/10 text-accent rounded-lg text-sm font-semibold hover:bg-accent/20 transition-colors duration-200"
+          >
             <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
-            PROTOTYPE
-          </div>
+            Live App
+          </a>
           <Link
             href="/contact"
             className="flex items-center gap-2 px-4 py-2 bg-accent text-accent-foreground rounded-lg text-sm font-semibold hover:bg-accent/90 transition-colors duration-200 shadow-sm"
@@ -193,7 +196,13 @@ export default function Navbar() {
                 </div>
               )
             )}
-            <div className="border-t border-border mt-3 pt-3">
+            <div className="border-t border-border mt-3 pt-3 flex flex-col gap-2">
+              <a
+                href="/app"
+                className="block w-full text-center px-4 py-3 border border-accent/40 bg-accent/10 text-accent rounded-lg text-sm font-semibold"
+              >
+                Launch Live App
+              </a>
               <Link
                 href="/contact"
                 className="block w-full text-center px-4 py-3 bg-accent text-accent-foreground rounded-lg text-sm font-semibold"

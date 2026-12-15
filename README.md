@@ -1,52 +1,114 @@
-# InfraSense AI
+# InfraSense AI — AIoT Road Infrastructure Intelligence
 
 **Sense. Map. Analyze. Prioritize.**
 
-AI-powered road infrastructure intelligence for continuous monitoring and smarter maintenance decisions.
+Live Platform: **[https://infrasenseai.online](https://infrasenseai.online)** · Interactive Demo: **[https://infrasenseai.online/demo](https://infrasenseai.online/demo)** · Live Dashboard: **[https://infrasenseai.online/app](https://infrasenseai.online/app)**
 
-## Architecture
+InfraSense AI is an end-to-end AIoT road condition monitoring platform that combines **YOLOv8 computer vision**, **ESP32 + SW-420 vibration & GPS edge sensors**, **ThingSpeak cloud telemetry**, and a **multi-role GIS & maintenance dashboard** to detect potholes, estimate repair costs, and prioritize road repairs.
 
-This project is built using:
-- **Framework**: Next.js (App Router)
-- **Language**: TypeScript
-- **Styling**: Tailwind CSS
-- **Design System**: Component-driven architecture
-- **Quality**: ESLint, Prettier
+---
 
-## Directory Structure
+## Live Deployment Architecture
 
-- `/app` - Next.js App Router pages and layouts
-- `/components` - Reusable UI components
-- `/content` - Source of truth for factual company/product content
-- `/config` - Global configuration files
-- `/data` - Mock/Prototype data for data visualization
-- `/styles` - Global CSS and design tokens
-- `/public` - Static assets (images, icons)
-- `/lib` - Utility functions
-- `/types` - TypeScript type definitions
-- `/docs` - Architecture and decision documentation
+| Surface | URL / Path | Stack | Hosting |
+| :--- | :--- | :--- | :--- |
+| **Main Web Platform** | `https://infrasenseai.online` | Next.js 16 (App Router), TypeScript, Tailwind CSS v4 | Vercel |
+| **Interactive Demo Deck** | `https://infrasenseai.online/demo` | Responsive 5-slide presentation + live simulator | Vercel |
+| **Full AIoT Dashboard** | `https://infrasenseai.online/app` | React 19, Vite, Tailwind, Leaflet, Recharts, jsPDF | Vercel (`/public/app` + `/api/*`) |
+| **Live Telemetry & API** | `https://infrasenseai.online/api/*` | Next.js API Routes + ThingSpeak Channel `3299005` | Vercel |
+| **Dedicated Socket/SQLite Server** | `./backend` | Node.js, Express, Socket.IO, `better-sqlite3` | Railway / Render / Docker |
+| **Edge Vision Inference** | `./ai-service` | Python FastAPI, Ultralytics YOLOv8 (`yolov8n.pt`) | Local / Docker / GPU Host |
+| **IoT Sensor Firmware** | `./iot/esp32_vibration.ino` | ESP32, SW-420 vibration sensor, Wi-Fi, ThingSpeak | Edge Hardware |
 
-## Development
+---
 
-```bash
-# Install dependencies
-npm install
+## Repository Structure
 
-# Run the development server
-npm run dev
+```text
+infrasenseai/
+├── app/                  # Next.js App Router pages (/demo, /solution, /road-intelligence, /api/*)
+├── components/           # Reusable Next.js UI & interactive demo presentation components
+├── content/              # Factual platform and company content
+├── lib/                  # Live telemetry store, ThingSpeak sync, and utilities
+├── public/app/           # Built React + Vite operational dashboard served at /app
+├── frontend/             # React + Vite + Tailwind + Leaflet dashboard source
+├── backend/              # Express + SQLite + Socket.IO + NextGen fusion pipeline
+├── ai-service/           # Python FastAPI YOLOv8 pothole detection service
+├── iot/                  # ESP32 Arduino sketch for vibration & GPS telemetry
+├── docker-compose.yml    # Full multi-container local setup (frontend, backend, ai-service)
+└── render.yaml           # Optional Render blueprint for persistent Express/SQLite backend
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-## Environment Variables
+## Key Capabilities
 
-Copy `.env.example` to `.env.local` and configure your variables.
+- **Responsive Interactive Demo (`/demo`)**: Slide-deck & scroll modes with keyboard/touch navigation, interactive system pipeline inspector, and live YOLOv8 / ESP32 detection simulator connected to `/api/analytics`.
+- **Multi-Role Dashboard (`/app`)**:
+  - **Official Admin & SuperAdmin**: Jurisdiction-aware filtering (State & District), severity-coded GIS maps & heatmaps, repair lifecycle management (`detected` → `confirmed` → `in_repair` → `repaired`), daily/monthly/yearly PDF report export, and real-time alert feeds.
+  - **Citizen Safety Portal**: Auto-located district hazard view and GPS proximity alerts.
+  - **One-Click Evaluation Access**: Instant Admin Demo and Citizen Demo buttons on `/app` (or SuperAdmin credentials `admin` / `admin123`).
+- **Automated Repair Estimation**: Estimates cavity area, volume (`0.05 m` depth model), and repair cost (`₹4,000 / m³`) from bounding box dimensions.
+- **Hardware + Cloud Sync**: Polls ThingSpeak Channel `3299005` for live ESP32 vibration telemetry (`field1`–`field6`).
 
-## Content Updates
+---
 
-Do NOT hardcode company statistics or claims directly in components.
-Update factual data in `/content/company.ts` and related files.
+## Quick Start (Local Development)
 
-## Security Notes
-- Never commit `.env` or `.env.local`
-- Do not expose internal patent analysis or confidential legal strategies on the public website.
+### 1. Run the Next.js Site + Integrated Demo + API
+```bash
+npm install
+npm run dev
+```
+Open `http://localhost:3000`, `http://localhost:3000/demo`, or `http://localhost:3000/app`.
+
+### 2. Run the Standalone Express + SQLite Backend
+```bash
+cd backend
+cp .env.example .env
+npm install
+npm run dev   # http://localhost:5001
+```
+
+### 3. Run the React Dashboard Dev Server (Optional Hot-Reload)
+```bash
+cd frontend
+npm install
+npm run dev   # http://localhost:5173/app/
+```
+
+### 4. Run the YOLOv8 AI Inference Service (Optional)
+```bash
+cd ai-service
+pip install -r requirements.txt
+python3 main.py   # http://localhost:8000
+```
+
+### 5. Docker Compose
+```bash
+docker-compose up -d
+```
+
+---
+
+## API Overview
+
+| Method | Endpoint | Description |
+| :--- | :--- | :--- |
+| `GET` | `/api/health` | Service health & ThingSpeak sync status |
+| `GET` | `/api/potholes` | List detections (supports `status`, `severity`, `state`, `district`) |
+| `POST` | `/api/pothole` | Submit AI camera or manual pothole detection |
+| `PATCH` | `/api/admin/pothole/:id` | Update repair status, severity, or maintenance notes |
+| `GET` | `/api/sensors` | Recent ESP32 vibration readings |
+| `POST` | `/api/sensor` | Ingest ESP32 vibration telemetry packet |
+| `GET` | `/api/analytics` | Road Health Index, severity counts, risk hotspots & trends |
+| `GET` | `/api/reports?period=daily\|monthly\|yearly` | Aggregated maintenance & cost report |
+| `GET` | `/api/thingspeak/latest` | Live feeds from ThingSpeak Channel `3299005` |
+
+---
+
+## Author & Attribution
+
+- **Founder & Lead Engineer:** Saqib Ahmad Bhat
+- **Institution:** Government College of Engineering, Tirunelveli · Mentor: Prof. G. Sona
+- **Domain:** [https://infrasenseai.online](https://infrasenseai.online)

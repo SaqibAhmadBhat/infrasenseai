@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: infrasenseai-backend
+    runtime: docker
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: PORT
+        value: "5001"
+      - key: API_KEY
+        value: "dev-api-key-2024"
+      - key: FRONTEND_URL
+        value: "https://infrasenseai.online,https://www.infrasenseai.online"
+      - key: THINGSPEAK_CHANNEL_ID
+        value: "3299005"
+      - key: THINGSPEAK_READ_KEY
+        value: "S0BXAA3VC6Q2Z5S4"
+      - key: THINGSPEAK_WRITE_KEY
+        value: "5HXILJIDPZS4TPPG"
