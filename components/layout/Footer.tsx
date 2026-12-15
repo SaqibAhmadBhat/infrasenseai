@@ -66,12 +66,21 @@ export default function Footer() {
               <ul className="flex flex-col gap-2.5">
                 {col.links.map(l => (
                   <li key={l.label}>
-                    <Link
-                      href={l.href}
-                      className="text-sm text-muted-foreground hover:text-accent transition-colors"
-                    >
-                      {l.label}
-                    </Link>
+                    {l.href === "/" ? (
+                      <a
+                        href="/"
+                        className="text-sm text-muted-foreground hover:text-accent transition-colors"
+                      >
+                        {l.label}
+                      </a>
+                    ) : (
+                      <Link
+                        href={l.href}
+                        className="text-sm text-muted-foreground hover:text-accent transition-colors"
+                      >
+                        {l.label}
+                      </Link>
+                    )}
                   </li>
                 ))}
               </ul>
