@@ -269,7 +269,7 @@ export default function DemoPresentation() {
             </button>
 
             <a
-              href="/app"
+              href="/"
               className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-accent text-accent-foreground text-xs sm:text-sm font-semibold hover:bg-accent/90 transition-colors shadow-lg shadow-accent/15"
             >
               Launch Full App
@@ -458,7 +458,7 @@ export default function DemoPresentation() {
                   {simulating === "sensor" ? "Sampling ESP32..." : "Simulate ESP32 Vibration Spike"}
                 </button>
                 <a
-                  href="/app"
+                  href="/"
                   className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-border bg-background-3 text-foreground text-xs sm:text-sm font-semibold hover:border-border-bright transition-colors"
                 >
                   Inspect on Live Map
@@ -681,10 +681,10 @@ export default function DemoPresentation() {
                   </p>
                   <div className="flex flex-wrap gap-3 pt-2">
                     <a
-                      href="/app"
+                      href="/"
                       className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-accent text-accent-foreground text-sm font-semibold hover:bg-accent/90 transition-colors"
                     >
-                      Open Live Dashboard (/app)
+                      Open Live Dashboard
                       <ExternalLink className="w-4 h-4" />
                     </a>
                     <Link

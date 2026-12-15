@@ -89,8 +89,8 @@ export default function Sidebar({ unreadAlerts = 0 }) {
 
         {!collapsed && (
           <div className="mx-3 mb-2 flex gap-2">
-            <a href="/" className="flex-1 text-center py-1.5 rounded-lg text-[11px] font-medium bg-white/5 text-gray-400 hover:text-white border border-white/5 transition-colors">
-              InfraSense Home
+            <a href="/overview" className="flex-1 text-center py-1.5 rounded-lg text-[11px] font-medium bg-white/5 text-gray-400 hover:text-white border border-white/5 transition-colors">
+              Overview
             </a>
             <a href="/demo" className="flex-1 text-center py-1.5 rounded-lg text-[11px] font-medium bg-teal-500/10 text-teal-400 hover:bg-teal-500/20 border border-teal-500/20 transition-colors">
               Demo Deck

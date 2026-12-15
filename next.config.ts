@@ -10,8 +10,13 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: '/app',
+        destination: '/',
+        permanent: false,
+      },
+      {
         source: '/dashboard',
-        destination: '/app',
+        destination: '/',
         permanent: false,
       },
     ];
@@ -19,20 +24,17 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return {
       beforeFiles: [
-        {
-          source: '/app',
-          destination: '/app/index.html',
-        },
-        {
-          source: '/app/',
-          destination: '/app/index.html',
-        },
-      ],
-      afterFiles: [
-        {
-          source: '/app/:path((?!assets/|road_monitor\\.html|favicon\\.svg|icons\\.svg|sw\\.js).*)',
-          destination: '/app/index.html',
-        },
+        { source: '/', destination: '/app/index.html' },
+        { source: '/map', destination: '/app/index.html' },
+        { source: '/detections', destination: '/app/index.html' },
+        { source: '/live', destination: '/app/index.html' },
+        { source: '/analytics', destination: '/app/index.html' },
+        { source: '/reports', destination: '/app/index.html' },
+        { source: '/admin', destination: '/app/index.html' },
+        { source: '/settings', destination: '/app/index.html' },
+        { source: '/access', destination: '/app/index.html' },
+        { source: '/road_monitor.html', destination: '/app/road_monitor.html' },
+        { source: '/sw.js', destination: '/app/sw.js' },
       ],
     };
   },

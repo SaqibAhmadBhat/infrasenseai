@@ -6,7 +6,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [
     '',
     '/demo',
-    '/app',
+    '/overview',
     '/about',
     '/solution',
     '/technology',

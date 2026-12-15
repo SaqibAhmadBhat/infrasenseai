@@ -120,7 +120,7 @@ export default function Hero() {
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </Link>
               <a
-                href="/app"
+                href="/"
                 className="flex items-center justify-center gap-2 px-6 py-3.5 bg-background-2 border border-accent/40 text-accent rounded-lg font-semibold text-sm hover:bg-accent/10 transition-all duration-200"
               >
                 Launch Live App

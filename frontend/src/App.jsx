@@ -173,7 +173,7 @@ export default function App() {
   return (
     <ThemeProvider>
       <AuthProvider>
-        <Router basename="/app">
+        <Router>
           <AppContent />
         </Router>
       </AuthProvider>

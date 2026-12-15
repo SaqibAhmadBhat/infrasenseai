@@ -5,8 +5,9 @@ const NAV = [
   {
     title: "Platform",
     links: [
+      { label: "Live App",          href: "/" },
       { label: "Live Demo",         href: "/demo" },
-      { label: "Live Dashboard",    href: "/app" },
+      { label: "Overview",          href: "/overview" },
       { label: "Solution",          href: "/solution" },
       { label: "Road Intelligence", href: "/road-intelligence" },
       { label: "Technology",        href: "/technology" },
@@ -39,7 +40,7 @@ export default function Footer() {
 
           {/* Brand column */}
           <div className="lg:col-span-2">
-            <Link href="/" className="inline-flex items-center gap-2.5 group mb-5">
+            <Link href="/overview" className="inline-flex items-center gap-2.5 group mb-5">
               <svg viewBox="0 0 32 32" fill="none" className="w-7 h-7">
                 <rect width="32" height="32" rx="6" fill="rgba(20,184,166,0.12)" />
                 <path d="M8 22 L16 10 L24 22" stroke="#14b8a6" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
