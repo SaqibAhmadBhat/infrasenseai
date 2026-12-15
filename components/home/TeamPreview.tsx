@@ -39,6 +39,9 @@ export default function TeamPreview() {
               <div className="text-sm font-semibold text-foreground mb-1">
                 Government College of Engineering, Tirunelveli
               </div>
+              <div className="text-xs text-muted-foreground mb-1">
+                Incubated by <span className="text-foreground-dim font-medium">GCE TIRUNELVELI Incubation Forum</span> · CIN:U88900TN2026NPL195679
+              </div>
               <div className="text-xs text-muted-foreground mb-3">
                 Faculty Mentor: Prof. G. Sona
               </div>
@@ -53,10 +56,19 @@ export default function TeamPreview() {
             {TEAM.map(person => (
               <div key={person.name} className="group p-6 rounded-2xl border border-border bg-background-2 hover:border-border-bright transition-all">
                 <div className="flex items-start gap-5">
-                  {/* Monogram portrait */}
-                  <div className="w-14 h-14 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center shrink-0 group-hover:border-accent/40 transition-colors">
-                    <span className="text-2xl font-bold text-accent font-mono">{person.initial}</span>
-                  </div>
+                  {person.name === "Saqib Ahmad Bhat" ? (
+                    <div className="w-14 h-14 rounded-xl overflow-hidden border border-accent/40 shrink-0 group-hover:border-accent transition-colors">
+                      <img
+                        src="/brand/founder/saqib-ahmad-bhat.jpg"
+                        alt="Saqib Ahmad Bhat"
+                        className="w-full h-full object-cover object-top"
+                      />
+                    </div>
+                  ) : (
+                    <div className="w-14 h-14 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center shrink-0 group-hover:border-accent/40 transition-colors">
+                      <span className="text-2xl font-bold text-accent font-mono">{person.initial}</span>
+                    </div>
+                  )}
                   <div>
                     <div className="font-bold text-base text-foreground">{person.name}</div>
                     <div className="text-xs text-accent font-semibold mb-2">{person.role}</div>

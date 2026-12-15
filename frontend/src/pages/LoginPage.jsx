@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { MapPin, Shield, User, Loader2, Users, ArrowLeft, Eye, EyeOff } from 'lucide-react';
+import EnterpriseFooter from '../components/Layout/EnterpriseFooter';
 
 const INDIA_STATES = [
   "Andaman and Nicobar Islands", "Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar", 
@@ -162,8 +163,9 @@ export default function LoginPage() {
 
   if (view === 'init') {
     return (
-      <div className="min-h-screen bg-dark-950 flex items-center justify-center p-4">
-        <div className="w-full max-w-4xl px-4">
+      <div className="min-h-screen bg-dark-950 flex flex-col justify-between p-4 sm:p-6">
+        <div className="flex-1 flex items-center justify-center py-6">
+          <div className="w-full max-w-4xl px-2 sm:px-4">
           <div className="text-center mb-12">
             <h1 className="text-4xl md:text-5xl font-bold font-mono text-white mb-4">
               AIoT <span className="text-primary-500">RoadMonitor</span>
@@ -232,12 +234,15 @@ export default function LoginPage() {
             </div>
           </div>
         </div>
+        </div>
+        <EnterpriseFooter />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-dark-950 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-dark-950 flex flex-col justify-between p-4 sm:p-6">
+      <div className="flex-1 flex items-center justify-center py-6">
       <div className="glass-card w-full max-w-md p-8 animate-fade-in relative overflow-hidden">
         {/* Decorative Glow */}
         <div className={`absolute -top-20 -right-20 w-40 h-40 rounded-full blur-3xl ${view === 'admin' ? 'bg-blue-500/20' : 'bg-primary-500/20'}`} />
@@ -378,6 +383,8 @@ export default function LoginPage() {
 
         </form>
       </div>
+      </div>
+      <EnterpriseFooter />
     </div>
   );
 }

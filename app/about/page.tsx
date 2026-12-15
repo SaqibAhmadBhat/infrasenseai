@@ -31,9 +31,19 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {teamData.map((member) => (
               <div key={member.name} className="p-8 border border-border bg-card rounded-2xl flex flex-col md:flex-row gap-8 items-start">
-                <div className="w-24 h-24 shrink-0 rounded-full bg-muted flex items-center justify-center border border-border">
-                  <User className="w-10 h-10 text-muted-foreground opacity-50" />
-                </div>
+                {member.name === "Saqib Ahmad Bhat" ? (
+                  <div className="w-24 h-24 shrink-0 rounded-2xl overflow-hidden border-2 border-accent/40 shadow-lg">
+                    <img
+                      src="/brand/founder/saqib-ahmad-bhat.jpg"
+                      alt="Saqib Ahmad Bhat"
+                      className="w-full h-full object-cover object-top"
+                    />
+                  </div>
+                ) : (
+                  <div className="w-24 h-24 shrink-0 rounded-full bg-muted flex items-center justify-center border border-border">
+                    <User className="w-10 h-10 text-muted-foreground opacity-50" />
+                  </div>
+                )}
                 <div>
                   <h3 className="text-2xl font-bold mb-1">{member.name}</h3>
                   <div className="text-accent font-bold uppercase tracking-wider text-sm mb-3">{member.role}</div>

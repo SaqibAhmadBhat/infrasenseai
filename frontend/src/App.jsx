@@ -7,6 +7,7 @@ import { useState, useEffect } from 'react';
 import Sidebar from './components/Layout/Sidebar';
 import Header from './components/Layout/Header';
 import AlertBanner from './components/Alerts/AlertBanner';
+import EnterpriseFooter from './components/Layout/EnterpriseFooter';
 
 import { AuthProvider, useAuth } from './context/AuthContext';
 import LoginPage from './pages/LoginPage';
@@ -167,6 +168,7 @@ function AppContent() {
               </>
             )}
           </Routes>
+          <EnterpriseFooter compact={true} />
         </main>
       </div>
     </div>
