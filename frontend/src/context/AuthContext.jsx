@@ -16,8 +16,37 @@ export const AuthProvider = ({ children }) => {
     const storedSession = localStorage.getItem('auth_session');
     if (storedSession) setUser(JSON.parse(storedSession));
     
-    const storedUsers = localStorage.getItem('app_users_db');
-    if (storedUsers) setUsersDb(JSON.parse(storedUsers));
+    const rawUsers = localStorage.getItem('app_users_db');
+    let parsedUsers = rawUsers ? JSON.parse(rawUsers) : [];
+
+    // Auto-approve all pending admins
+    let changed = false;
+    parsedUsers = parsedUsers.map(u => {
+      if (u.role === 'admin' && u.status !== 'active') {
+        changed = true;
+        return { ...u, status: 'active' };
+      }
+      return u;
+    });
+
+    // Ensure admin@gmail.com is registered and approved
+    if (!parsedUsers.find(u => u.email === 'admin@gmail.com' && u.role === 'admin')) {
+      parsedUsers.push({
+        role: 'admin',
+        email: 'admin@gmail.com',
+        password: '123456',
+        state: 'Tamil Nadu',
+        district: 'Tirunelveli',
+        username: 'admin',
+        status: 'active',
+      });
+      changed = true;
+    }
+
+    if (changed || !rawUsers) {
+      localStorage.setItem('app_users_db', JSON.stringify(parsedUsers));
+    }
+    setUsersDb(parsedUsers);
     
     setLoading(false);
   }, []);
@@ -45,12 +74,8 @@ export const AuthProvider = ({ children }) => {
 
     const found = usersDb.find(u => u.email === email && u.password === password && u.role === dbRole);
     if (!found) return { success: false, error: 'Invalid credentials or wrong role tab.' };
-    
-    if (found.role === 'admin' && found.status === 'pending') {
-      return { success: false, error: 'Your account is pending Super Admin approval.' };
-    }
 
-    const session = { ...found };
+    const session = { ...found, status: 'active' };
     delete session.password; // don't store plain pass
     localStorage.setItem('auth_session', JSON.stringify(session));
     setUser(session);
@@ -71,12 +96,11 @@ export const AuthProvider = ({ children }) => {
   const registerAdmin = (email, password, state, district) => {
     if (usersDb.find(u => u.email === email)) return { success: false, error: 'Email already registered.' };
     
-    // Status pending for Admins until SuperAdmin approves
-    const newAdmin = { role: 'admin', email, password, state, district, username: email.split('@')[0], status: 'pending' };
+    // Auto-approved so registered admins can sign in immediately
+    const newAdmin = { role: 'admin', email, password, state, district, username: email.split('@')[0], status: 'active' };
     saveUserToDb(newAdmin);
     
-    // Return success without logging them in immediately
-    return { success: true, message: 'Registration sent to Super Admin for approval.' };
+    return { success: true, message: 'Registration approved. You can now sign in.' };
   };
 
   // --- SuperAdmin Tools ---
@@ -90,6 +114,12 @@ export const AuthProvider = ({ children }) => {
   
   const approveAdmin = (email) => {
     const updated = usersDb.map(u => (u.email === email && u.role === 'admin') ? { ...u, status: 'active' } : u);
+    setUsersDb(updated);
+    localStorage.setItem('app_users_db', JSON.stringify(updated));
+  };
+
+  const approveAllAdmins = () => {
+    const updated = usersDb.map(u => (u.role === 'admin') ? { ...u, status: 'active' } : u);
     setUsersDb(updated);
     localStorage.setItem('app_users_db', JSON.stringify(updated));
   };
@@ -130,7 +160,7 @@ export const AuthProvider = ({ children }) => {
   return (
     <AuthContext.Provider value={{ 
       user, loading, loginWithCredentials, registerUser, registerAdmin, 
-      loginAdmin, loginUser, loginDemo, logout, getAllAdmins, approveAdmin, rejectAdmin, updateSuperAdminFilter
+      loginAdmin, loginUser, loginDemo, logout, getAllAdmins, approveAdmin, approveAllAdmins, rejectAdmin, updateSuperAdminFilter
     }}>
       {children}
     </AuthContext.Provider>

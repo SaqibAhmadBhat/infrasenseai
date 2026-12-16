@@ -3,8 +3,9 @@ import { ShieldCheck, UserCheck, UserX, Clock, CheckCircle } from 'lucide-react'
 import { useAuth } from '../context/AuthContext';
 
 export default function AccessPage() {
-  const { getAllAdmins, approveAdmin, rejectAdmin } = useAuth();
+  const { getAllAdmins, approveAdmin, approveAllAdmins, rejectAdmin } = useAuth();
   const admins = getAllAdmins();
+  const hasPending = admins.some(a => a.status === 'pending');
 
   return (
     <div className="space-y-6 animate-fade-in max-w-5xl mx-auto">
@@ -18,8 +19,17 @@ export default function AccessPage() {
       </div>
 
       <div className="glass-card rounded-xl overflow-hidden shadow-2xl border border-white/5">
-        <div className="p-5 border-b border-white/5 bg-white/5">
+        <div className="p-5 border-b border-white/5 bg-white/5 flex items-center justify-between gap-4">
           <h2 className="text-lg font-bold text-white">Registered Administrators</h2>
+          {hasPending && (
+            <button
+              onClick={approveAllAdmins}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-green-500/15 text-green-400 border border-green-500/30 hover:bg-green-500/25 text-xs font-semibold transition-colors"
+            >
+              <UserCheck className="w-3.5 h-3.5" />
+              Approve All
+            </button>
+          )}
         </div>
         
         {admins.length === 0 ? (

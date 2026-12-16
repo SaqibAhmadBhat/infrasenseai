@@ -27,10 +27,10 @@ import { useNearbyAlerts } from './hooks/useNearbyAlerts';
 function AppContent() {
   const { user, loading } = useAuth();
   const { isConnected, lastSensorData, lastAlert, notifications, clearNotifications, on } = useWebSocket(user);
-  
+
   // Pass user's state and district to the potholes hook so it can filter
   const { potholes, refetch, addPothole, updatePothole } = usePotholes({ state: user?.state, district: user?.district });
-  
+
   const [currentAlert, setCurrentAlert] = useState(null);
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
@@ -45,7 +45,7 @@ function AppContent() {
       if (e.data && e.data.type === 'POTHOLE_PROXIMITY') {
         const msg = e.data.msg;
         const severity = e.data.severity || 'high';
-        
+
         // 1. Native React Alert Banner
         setCurrentAlert({ message: msg });
 
@@ -83,12 +83,12 @@ function AppContent() {
       if (user?.district && data.district && user.district !== data.district) return;
 
       addPothole(data);
-      
+
       // Only send new detection alerts to Admins and SuperAdmins, not Citizens
       if (user?.role === 'admin' || user?.superadmin) {
         const msg = `New ${data.severity} pothole detected at ${data.roadName || data.road_name || 'unknown location'}`;
         setCurrentAlert({ message: msg });
-        
+
         // Dispatch to Bell Icon Notification Dropdown
         const notif = {
           message: msg,
@@ -128,7 +128,7 @@ function AppContent() {
       <AlertBanner alert={currentAlert} onDismiss={() => setCurrentAlert(null)} />
 
       {/* Sidebar */}
-      <Sidebar 
+      <Sidebar
         unreadAlerts={notifications.length}
         isOpen={sidebarOpen}
         onClose={() => setSidebarOpen(false)}
@@ -136,7 +136,7 @@ function AppContent() {
 
       {/* Main content */}
       <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
-        <Header 
+        <Header
           isConnected={isConnected}
           notifications={notifications}
           onClearNotifications={clearNotifications}
