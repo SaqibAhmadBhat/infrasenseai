@@ -22,6 +22,7 @@ import {
   buildKmzBytes,
 } from "../lib/geospatialExport.ts";
 import {
+  BENCHMARK_NUMBERS,
   buildSelectedCorridorExportPayload,
   rankCorridorSegments,
 } from "../lib/surveyCorridors.ts";
@@ -234,4 +235,6 @@ test("Corridor top-3 segment rankings reproduce exact simulation outcomes (16/20
   const exported = buildSelectedCorridorExportPayload("CORR-SIM-01", "D_fusion_wheel_path");
   assert.equal(exported.segments.length, 3);
   assert.equal(exported.provenanceLabel, "SIMULATED_CORRIDOR");
+  assert.equal(BENCHMARK_NUMBERS.archivalRecord.doi, "10.5281/zenodo.25728255");
+  assert.equal(BENCHMARK_NUMBERS.archivalRecord.orcid, "0009-0003-9248-6174");
 });

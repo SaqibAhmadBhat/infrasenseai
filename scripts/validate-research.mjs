@@ -112,6 +112,8 @@ ${simRows}
 }
 
 const summaryBlock = renderSummaryMarkdown(evidence);
+assert.equal(evidence.archivalRecord.doi, "10.5281/zenodo.25728255", "Missing Zenodo archival DOI");
+
 const fullResultsDoc = `# InfraSense AI — Verified Research & Simulation Results
 
 > **Generated from \`data/research-evidence.json\`** via \`node scripts/validate-research.mjs\`. Do not edit numbers manually.
@@ -122,10 +124,11 @@ ${summaryBlock}
 
 ---
 
-## Methodology & Data Limits
+## Methodology, Research Preservation & Data Limits
 
 - See [METHODOLOGY.md](./METHODOLOGY.md) for camera, motion, wheel-path geometry, and planned paired field-trial protocols.
 - See \`data/research-evidence.json\` for structured machine-readable values consumed by \`/research\` and \`/demo\`.
+- **Research Preservation & Citation:** [\`10.5281/zenodo.25728255\`](https://doi.org/10.5281/zenodo.25728255) (\`CC-BY-4.0\`, ORCID [\`0009-0003-9248-6174\`](https://orcid.org/0009-0003-9248-6174)) · See [\`CITATION.cff\`](../CITATION.cff).
 `;
 
 if (CHECK_ONLY) {

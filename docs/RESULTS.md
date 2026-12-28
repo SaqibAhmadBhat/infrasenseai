@@ -42,7 +42,8 @@ Each method selected three `100 m` segments per simulated corridor (`10` referen
 
 ---
 
-## Methodology & Data Limits
+## Methodology, Research Preservation & Data Limits
 
 - See [METHODOLOGY.md](./METHODOLOGY.md) for camera, motion, wheel-path geometry, and planned paired field-trial protocols.
 - See `data/research-evidence.json` for structured machine-readable values consumed by `/research` and `/demo`.
+- **Research Preservation & Citation:** [`10.5281/zenodo.25728255`](https://doi.org/10.5281/zenodo.25728255) (`CC-BY-4.0`, ORCID [`0009-0003-9248-6174`](https://orcid.org/0009-0003-9248-6174)) · See [`CITATION.cff`](../CITATION.cff).

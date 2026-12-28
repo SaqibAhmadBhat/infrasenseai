@@ -154,6 +154,14 @@ export default function EnterpriseFooter({ compact = false }) {
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3 text-[11px] font-mono">
+            <a href="https://orcid.org/0009-0003-9248-6174" target="_blank" rel="noopener noreferrer" className="text-gray-300 hover:text-teal-300 transition-colors">
+              ORCID: 0009-0003-9248-6174
+            </a>
+            <span className="text-white/20">·</span>
+            <a href="https://doi.org/10.5281/zenodo.25728255" target="_blank" rel="noopener noreferrer" className="text-teal-400 hover:text-teal-300 transition-colors">
+              DOI: 10.5281/zenodo.25728255
+            </a>
+            <span className="text-white/20">·</span>
             <a href="/demo" className="text-teal-400 hover:text-teal-300 transition-colors">
               Interactive Demo
             </a>

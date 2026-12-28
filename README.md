@@ -13,6 +13,7 @@
 [**Explore the Road Survey (`/demo`) →**](https://infrasenseai.online/demo) · [**Benchmarks & Limits (`/research`)**](https://infrasenseai.online/research) · [**Architecture (`/overview`)**](https://infrasenseai.online/overview)
 
 [![CI](https://github.com/SaqibAhmadBhat/infrasenseai/actions/workflows/ci.yml/badge.svg)](https://github.com/SaqibAhmadBhat/infrasenseai/actions/workflows/ci.yml)
+[![Zenodo DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25728255.svg)](https://doi.org/10.5281/zenodo.25728255)
 ![Next.js 16](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white)
 ![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
 ![Interface EN | தமிழ்](https://img.shields.io/badge/UI-EN%20%7C%20%E0%AE%A4%E0%AE%AE%E0%AE%BF%E0%AE%B4%E0%AF%8D-0d9488)
@@ -223,15 +224,34 @@ infrasenseai/
 
 ---
 
+## Research Preservation & Citation
+
+Long-term software, benchmark charts, and reproducibility artifacts are archived under reserved Zenodo DOI **`10.5281/zenodo.25728255`** ([https://doi.org/10.5281/zenodo.25728255](https://doi.org/10.5281/zenodo.25728255)) alongside [`CITATION.cff`](./CITATION.cff) (GitHub **Cite this repository** sidebar).
+
+```bibtex
+@software{bhat2026infrasenseai,
+  author    = {Bhat, Saqib Ahmad},
+  title     = {{InfraSense AI -- Smartphone-Based Intelligent Rural Road Survey}},
+  year      = {2026},
+  version   = {0.9.0},
+  publisher = {InfraSense AI / Zenodo},
+  doi       = {10.5281/zenodo.25728255},
+  url       = {https://doi.org/10.5281/zenodo.25728255}
+}
+```
+
+---
+
 ## Product Identity, Incubation & Governance
 
 | Field | Value |
 |---|---|
-| **Name** | **Saqib Ahmad Bhat** |
+| **Name** | **Saqib Ahmad Bhat** ([ORCID: `0009-0003-9248-6174`](https://orcid.org/0009-0003-9248-6174)) |
 | **Designation** | **Founder & Lead Architect** |
 | **Product** | **InfraSense AI** |
 | **Website** | [https://infrasenseai.online/](https://infrasenseai.online/) |
 | **GitHub** | [https://github.com/SaqibAhmadBhat/infrasenseai](https://github.com/SaqibAhmadBhat/infrasenseai) |
+| **Zenodo Archival DOI** | [`10.5281/zenodo.25728255`](https://doi.org/10.5281/zenodo.25728255) (Reserved DOI · CC-BY-4.0) |
 | **Institutional Incubation** | GCE TIRUNELVELI Incubation Forum, Government College of Engineering, Tirunelveli – 627007 (`CIN:U88900TN2026NPL195679`) |
 | **Enterprise Registration** | `UDYAM-JK-04-0054839` (Micro Enterprise) |
 

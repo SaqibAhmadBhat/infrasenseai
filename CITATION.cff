@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use InfraSense AI software, benchmarks, or reproducibility artifacts, please cite the Zenodo archival record."
+title: "InfraSense AI – Smartphone-Based Intelligent Rural Road Survey"
+version: 0.9.0
+date-released: 2026-12-28
+doi: 10.5281/zenodo.25728255
+url: "https://infrasenseai.online/"
+repository-code: "https://github.com/SaqibAhmadBhat/infrasenseai"
+license: CC-BY-4.0
+authors:
+  - family-names: Bhat
+    given-names: Saqib Ahmad
+    orcid: "https://orcid.org/0009-0003-9248-6174"
+    affiliation: "InfraSense AI · GCE TIRUNELVELI Incubation Forum, Government College of Engineering, Tirunelveli – 627007"
+    website: "https://infrasenseai.online/"
+keywords:
+  - road-survey
+  - pothole-detection
+  - wheel-path-sensor-fusion
+  - aIot
+  - geospatial-export
+  - computer-vision

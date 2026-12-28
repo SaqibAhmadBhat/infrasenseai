@@ -280,6 +280,14 @@ export default function SurveyWorkbench() {
                 Benchmark Evidence (/research)
               </Link>
               <a
+                href={evidence.archivalRecord.doiUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-xs font-mono text-muted-foreground hover:text-accent focus-visible:outline-2 focus-visible:outline-accent rounded"
+              >
+                DOI: {evidence.archivalRecord.doi}
+              </a>
+              <a
                 href="/"
                 className="text-xs font-mono text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-accent rounded"
               >
