@@ -68,7 +68,7 @@ const COPY = {
     ],
     tabMap: "Survey Map & 3 Stretches",
     tabBypass: "Wheel-Path & Bypass Rule",
-    tabSpecs: "KKH-18 Scope & Hardware",
+    tabSpecs: "System Scope & Hardware",
     monsoonLabel: "Illustrative Monsoon Layer (No historical district claims)",
     tileLabel: "OSM Street Tiles (Optional)",
     replayTitle: "Distance Timeline Replay",
@@ -91,7 +91,7 @@ const COPY = {
     ],
     tabMap: "சாலை வரைபடம் & 3 பகுதிகள்",
     tabBypass: "சக்கரப் பாதை & தவிர்ப்பு விதி",
-    tabSpecs: "KKH-18 திறன் & வன்பொருள்",
+    tabSpecs: "கணினி திறன் & வன்பொருள்",
     monsoonLabel: "மழைக்கால மாதிரி அடுக்கு (மாவட்ட வரலாறு அல்ல)",
     tileLabel: "OSM தெரு வரைபடம் (விருப்பம்)",
     replayTitle: "தூரக் காலவரிசை இயக்கம்",
@@ -1103,7 +1103,7 @@ export default function SurveyWorkbench() {
           </section>
         )}
 
-        {/* TAB 3: KKH-18 ALL 6 REQUIREMENTS + HARDWARE BOUNDARY */}
+        {/* TAB 3: SURVEY CAPABILITIES & HARDWARE BOUNDARY */}
         {activeTab === "specs" && (
           <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {[
@@ -1146,7 +1146,7 @@ export default function SurveyWorkbench() {
             ].map((item) => (
               <div key={item.num} className="rounded-2xl border border-border bg-background-2 p-5 space-y-2.5">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-xs font-bold text-accent">KKH-18 · {item.num}</span>
+                  <span className="font-mono text-xs font-bold text-accent">SPEC · {item.num}</span>
                   <span className="text-[10px] font-mono px-2 py-0.5 rounded border border-border bg-background-3 text-foreground-dim">
                     {item.status}
                   </span>

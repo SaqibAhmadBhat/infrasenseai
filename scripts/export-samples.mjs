@@ -22,8 +22,8 @@ const geojson = JSON.stringify(buildGeoJsonExport(payload), null, 2) + "\n";
 const kml = buildKmlExport(payload);
 const kmz = buildKmzBytes(kml);
 
-fs.writeFileSync(path.join(OUT_DIR, "kkh18-sample-corridor.geojson"), geojson, "utf8");
-fs.writeFileSync(path.join(OUT_DIR, "kkh18-sample-corridor.kml"), kml, "utf8");
-fs.writeFileSync(path.join(OUT_DIR, "kkh18-sample-corridor.kmz"), kmz);
+fs.writeFileSync(path.join(OUT_DIR, "infrasense-sample-corridor.geojson"), geojson, "utf8");
+fs.writeFileSync(path.join(OUT_DIR, "infrasense-sample-corridor.kml"), kml, "utf8");
+fs.writeFileSync(path.join(OUT_DIR, "infrasense-sample-corridor.kmz"), kmz);
 
 console.log("Generated portable QGIS sample exports in docs/samples/");

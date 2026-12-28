@@ -1,4 +1,4 @@
-import { Award, Building2, ExternalLink, Linkedin, Mail, Phone, ShieldCheck, Sparkles } from 'lucide-react';
+import { Award, Building2, ExternalLink, Globe, Linkedin, Mail, Phone, ShieldCheck, Sparkles } from 'lucide-react';
 
 export default function EnterpriseFooter({ compact = false }) {
   return (
@@ -19,7 +19,7 @@ export default function EnterpriseFooter({ compact = false }) {
                 <div className="w-20 h-20 rounded-2xl overflow-hidden border-2 border-teal-400/50 shadow-[0_0_20px_rgba(20,184,166,0.2)] transition-transform duration-300 group-hover:scale-105">
                   <img
                     src="/app/founder.jpg"
-                    alt="Saqib Ahmad Bhat — Founder, InfraSense AI"
+                    alt="Saqib Ahmad Bhat — Founder & Lead Architect, InfraSense AI"
                     className="w-full h-full object-cover object-top"
                   />
                 </div>
@@ -71,6 +71,24 @@ export default function EnterpriseFooter({ compact = false }) {
                   >
                     <Linkedin className="w-3.5 h-3.5" />
                     <span>LinkedIn</span>
+                    <ExternalLink className="w-3 h-3 opacity-75" />
+                  </a>
+                  <a
+                    href="https://infrasenseai.online/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs text-gray-200 hover:border-teal-400/40 hover:text-teal-300 transition-all"
+                  >
+                    <Globe className="w-3.5 h-3.5 text-teal-400" />
+                    <span>infrasenseai.online</span>
+                  </a>
+                  <a
+                    href="https://github.com/SaqibAhmadBhat/infrasenseai"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs text-gray-200 hover:border-teal-400/40 hover:text-teal-300 transition-all"
+                  >
+                    <span>GitHub</span>
                     <ExternalLink className="w-3 h-3 opacity-75" />
                   </a>
                 </div>
@@ -128,7 +146,7 @@ export default function EnterpriseFooter({ compact = false }) {
         <div className="mt-6 pt-5 border-t border-white/10 flex flex-col md:flex-row items-start md:items-center justify-between gap-3 text-xs text-gray-400">
           <div className="space-y-0.5">
             <p className="text-gray-300">
-              © {new Date().getFullYear()} <span className="font-semibold text-white">InfraSense AI</span> · Saqib Ahmad Bhat ·{' '}
+              © {new Date().getFullYear()} <span className="font-semibold text-white">InfraSense AI</span> · Saqib Ahmad Bhat (Founder &amp; Lead Architect) ·{' '}
               <span className="font-mono text-teal-400">UDYAM-JK-04-0054839</span>
             </p>
             <p className="text-[11px] text-gray-500">

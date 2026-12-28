@@ -4,6 +4,7 @@ export const companyData = {
   description:
     "AIoT road survey workbench combining smartphone vision, optional wheel-path acceleration rules, and inspection-budget prioritization.",
   founder: "Saqib Ahmad Bhat",
+  designation: "Founder & Lead Architect",
   legalName: "SAQIB AHMAD BHAT (InfraSense AI)",
   udyamRegistration: "UDYAM-JK-04-0054839",
   classification: "Micro Enterprise · 2026–27",
@@ -21,7 +22,8 @@ export const companyData = {
     whatsapp: "https://wa.me/917006557535",
     whatsappDisplay: "+91 70065 57535",
     linkedin: "https://www.linkedin.com/in/saqibahmadbhat/",
-    website: "https://infrasenseai.online",
+    github: "https://github.com/SaqibAhmadBhat/infrasenseai",
+    website: "https://infrasenseai.online/",
     whatsappMsg: "Hello InfraSense AI, I would like to discuss a pilot or engineering collaboration.",
   },
 };
