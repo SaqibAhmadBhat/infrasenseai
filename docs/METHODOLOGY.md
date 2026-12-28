@@ -42,3 +42,14 @@ InfraSense strictly separates four evidence categories:
 2. Record at least three passes across each of two unseen test corridors (`100 m` directional segments), capturing smartphone/camera frames, IMU acceleration (`g_hp`), and NMEA/device GPS with explicit fix quality checks.
 3. Obtain blinded independent annotations before viewing model outputs.
 4. Score distinct reference defects in the top three selected segments per method, false alerts per kilometre, and verified survey coverage.
+
+---
+
+## 4. Research Preservation & Citation
+
+To ensure long-term reproducibility independent of mutable web hosts or live branches, the software source snapshot, reproducible Python pipeline (`research/`, `protocol/`, `firmware/`, `fixtures/`, `templates/`, `tests/`), benchmark outputs, and technical brief are preserved under Zenodo archival identifier **`10.5281/zenodo.25728255`** ([https://doi.org/10.5281/zenodo.25728255](https://doi.org/10.5281/zenodo.25728255)):
+
+- **Record Title:** *InfraSense AI – Smartphone-Based Intelligent Rural Road Survey*
+- **Creator:** Saqib Ahmad Bhat ([ORCID: `0009-0003-9248-6174`](https://orcid.org/0009-0003-9248-6174)) — Founder & Lead Architect
+- **License:** Creative Commons Attribution 4.0 International (`CC-BY-4.0`)
+- **Citation Metadata:** See [`CITATION.cff`](../CITATION.cff) at the repository root.

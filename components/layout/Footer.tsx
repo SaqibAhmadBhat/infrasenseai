@@ -205,7 +205,15 @@ export default function Footer() {
               {companyData.institution.incubation} · {companyData.institution.incubationNumber}
             </p>
           </div>
-          <div className="flex items-center gap-3 text-[11px] font-mono text-muted-foreground">
+          <div className="flex flex-wrap items-center gap-3 text-[11px] font-mono text-muted-foreground">
+            <a href={companyData.orcidUrl} target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors">
+              ORCID: {companyData.orcid}
+            </a>
+            <span className="text-border-bright">·</span>
+            <a href={companyData.zenodoUrl} target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors">
+              DOI: {companyData.zenodoDoi}
+            </a>
+            <span className="text-border-bright">·</span>
             <a href={companyData.contact.github} target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors">
               GitHub Repository
             </a>

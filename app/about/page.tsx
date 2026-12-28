@@ -56,6 +56,14 @@ export default function AboutPage() {
                     <a href={companyData.contact.github} target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">
                       {companyData.contact.github}
                     </a>
+                    <span className="text-border">·</span>
+                    <a href={companyData.orcidUrl} target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">
+                      ORCID: {companyData.orcid}
+                    </a>
+                    <span className="text-border">·</span>
+                    <a href={companyData.zenodoUrl} target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">
+                      DOI: {companyData.zenodoDoi}
+                    </a>
                   </div>
                 </div>
               </div>

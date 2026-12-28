@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 };
 
 export default function ResearchPage() {
-  const { cameraEvaluation, motionEvaluation, simulationComparison, fieldTrialStatus } = evidence;
+  const { cameraEvaluation, motionEvaluation, simulationComparison, fieldTrialStatus, archivalRecord } = evidence;
 
   return (
     <div className="min-h-screen pt-24 pb-20 bg-background text-foreground">
@@ -20,6 +20,14 @@ export default function ResearchPage() {
           <div className="flex flex-wrap items-center gap-2">
             <span className="telemetry-badge">SINGLE VERSIONED SOURCE · data/research-evidence.json</span>
             <span className="status-pill status-pill-prototype">PUBLIC BENCHMARKS &amp; SIMULATION SEPARATED</span>
+            <a
+              href={archivalRecord.doiUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[11px] font-mono px-2.5 py-1 rounded-full border border-accent/35 bg-accent/10 text-accent hover:bg-accent/20 transition-colors"
+            >
+              Zenodo DOI: {archivalRecord.doi} (Reserved)
+            </a>
           </div>
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight leading-tight">
             {evidence.headline}
@@ -394,6 +402,57 @@ export default function ResearchPage() {
                 <span>{step}</span>
               </div>
             ))}
+          </div>
+        </section>
+
+        {/* Section 5: Research Preservation & Citation */}
+        <section className="rounded-2xl border border-border bg-background-2 p-6 md:p-8 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span className="section-label block mb-1">05 · Long-Term Archival Preservation</span>
+              <h2 className="text-xl font-bold tracking-tight">Zenodo Archival Record &amp; Citation</h2>
+            </div>
+            <span className="text-[11px] font-mono px-2.5 py-1 rounded border border-accent/35 bg-accent/10 text-accent">
+              {archivalRecord.status}
+            </span>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+            <div className="rounded-xl border border-border bg-background p-4 space-y-1">
+              <div className="font-mono uppercase tracking-wider text-muted-foreground">Archival DOI</div>
+              <a
+                href={archivalRecord.doiUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-mono text-sm font-bold text-accent hover:underline break-all"
+              >
+                {archivalRecord.doi}
+              </a>
+              <div className="text-muted-foreground">{archivalRecord.repository} · {archivalRecord.license} · v{archivalRecord.version}</div>
+            </div>
+            <div className="rounded-xl border border-border bg-background p-4 space-y-1">
+              <div className="font-mono uppercase tracking-wider text-muted-foreground">Creator &amp; ORCID</div>
+              <div className="font-semibold text-foreground">Saqib Ahmad Bhat · Founder &amp; Lead Architect</div>
+              <a
+                href={`https://orcid.org/${archivalRecord.orcid}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-mono text-accent hover:underline block"
+              >
+                ORCID: {archivalRecord.orcid}
+              </a>
+            </div>
+            <div className="rounded-xl border border-border bg-background p-4 space-y-1">
+              <div className="font-mono uppercase tracking-wider text-muted-foreground">Citation File</div>
+              <a
+                href="https://github.com/SaqibAhmadBhat/infrasenseai/blob/main/CITATION.cff"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-mono text-accent hover:underline block"
+              >
+                CITATION.cff (GitHub main)
+              </a>
+              <div className="text-muted-foreground">{archivalRecord.title}</div>
+            </div>
           </div>
         </section>
       </div>

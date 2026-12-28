@@ -241,5 +241,15 @@
       "Compare distinct reference potholes per three inspections, false alerts per kilometre, and surveyed coverage.",
       "Run matched delivery trips measuring actual route distance, travel time, and verified defect exposure."
     ]
+  },
+  "archivalRecord": {
+    "repository": "Zenodo",
+    "doi": "10.5281/zenodo.25728255",
+    "doiUrl": "https://doi.org/10.5281/zenodo.25728255",
+    "orcid": "0009-0003-9248-6174",
+    "title": "InfraSense AI – Smartphone-Based Intelligent Rural Road Survey",
+    "version": "0.9.0",
+    "license": "CC-BY-4.0",
+    "status": "Reserved archival DOI (Draft 25728255 staged with software, reproducibility pipeline, benchmark figures, and technical brief)"
   }
 }
