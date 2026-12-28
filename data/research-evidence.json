@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "projectName": "InfraSense AI",
-  "challengeTrack": "KKH-18 Smartphone-Based AI Road Survey",
+  "surveyScope": "Smartphone-Based AI Road Survey",
   "headline": "Three inspections per corridor reached 8 of 10 reference sites in each simulation.",
   "summaryStatement": "Public camera rankings invert across datasets, a fixed accelerometer threshold shows near-zero separation around button presses, and wheel-aware fusion matches repeated vision on three-inspection simulation yield while avoiding false immediate alerts at the cost of fewer immediate detections.",
   "cameraEvaluation": {

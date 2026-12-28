@@ -51,7 +51,7 @@ export default function Footer() {
                 <div className="w-20 h-20 rounded-2xl overflow-hidden border-2 border-accent/40">
                   <img
                     src="/brand/founder/saqib-ahmad-bhat.jpg"
-                    alt="Saqib Ahmad Bhat — Founder, InfraSense AI"
+                    alt="Saqib Ahmad Bhat — Founder & Lead Architect, InfraSense AI"
                     className="w-full h-full object-cover object-top"
                   />
                 </div>
@@ -66,7 +66,7 @@ export default function Footer() {
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2 flex-wrap mb-1">
                   <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-accent">
-                    Founder &amp; Lead Engineer
+                    {companyData.designation}
                   </span>
                   <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-accent/10 border border-accent/25 text-[10px] font-mono text-accent">
                     UDYAM REGISTERED
@@ -197,8 +197,8 @@ export default function Footer() {
         <div className="mt-12 pt-6 border-t border-border flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
           <div className="flex flex-col gap-1">
             <p className="text-xs text-foreground-dim">
-              © {new Date().getFullYear()} InfraSense AI ·{" "}
-              <span className="font-semibold text-foreground">{companyData.founder}</span> · UDYAM:{" "}
+              © {new Date().getFullYear()} {companyData.name} ·{" "}
+              <span className="font-semibold text-foreground">{companyData.founder}</span> ({companyData.designation}) · UDYAM:{" "}
               <span className="font-mono text-accent">{companyData.udyamRegistration}</span>
             </p>
             <p className="text-[11px] text-muted-foreground">
@@ -206,12 +206,12 @@ export default function Footer() {
             </p>
           </div>
           <div className="flex items-center gap-3 text-[11px] font-mono text-muted-foreground">
-            <a href="https://github.com/SaqibAhmadBhat/infrasenseai" className="hover:text-accent transition-colors">
+            <a href={companyData.contact.github} target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors">
               GitHub Repository
             </a>
             <span className="text-border-bright">·</span>
-            <a href="https://infrasenseai.online" className="hover:text-accent transition-colors">
-              infrasenseai.online
+            <a href={companyData.contact.website} target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors">
+              https://infrasenseai.online/
             </a>
           </div>
         </div>

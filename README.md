@@ -223,8 +223,22 @@ infrasenseai/
 
 ---
 
-## Contributing, Security & Author Contact
+## Product Identity, Incubation & Governance
+
+| Field | Value |
+|---|---|
+| **Name** | **Saqib Ahmad Bhat** |
+| **Designation** | **Founder & Lead Architect** |
+| **Product** | **InfraSense AI** |
+| **Website** | [https://infrasenseai.online/](https://infrasenseai.online/) |
+| **GitHub** | [https://github.com/SaqibAhmadBhat/infrasenseai](https://github.com/SaqibAhmadBhat/infrasenseai) |
+| **Institutional Incubation** | GCE TIRUNELVELI Incubation Forum, Government College of Engineering, Tirunelveli – 627007 (`CIN:U88900TN2026NPL195679`) |
+| **Enterprise Registration** | `UDYAM-JK-04-0054839` (Micro Enterprise) |
+
+---
+
+## Contributing & Security
 
 - Contributions: [`CONTRIBUTING.md`](./CONTRIBUTING.md) · Changelog: [`CHANGELOG.md`](./CHANGELOG.md)
 - Security disclosures: [`SECURITY.md`](./SECURITY.md)
-- Maintainer: **Saqib Ahmad Bhat** · [infrasenseai.online](https://infrasenseai.online) · [LinkedIn](https://www.linkedin.com/in/saqibahmadbhat/)
+- Direct Contact: [saqibahmadbhat885@gmail.com](mailto:saqibahmadbhat885@gmail.com) · [LinkedIn](https://www.linkedin.com/in/saqibahmadbhat/)

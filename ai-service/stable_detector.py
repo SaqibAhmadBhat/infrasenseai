@@ -1,6 +1,6 @@
 """
 ╔══════════════════════════════════════════════════════════════╗
-║  Stabilized YOLOv8 Pothole Detector — Hackathon Demo        ║
+║  Stabilized YOLOv8 Pothole Detector                         ║
 ║                                                              ║
 ║  Features:                                                   ║
 ║  • Exponential Moving Average (EMA) bounding box smoothing   ║
