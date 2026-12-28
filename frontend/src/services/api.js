@@ -1,15 +1,25 @@
 import axios from 'axios';
 
 const API_URL = import.meta.env.VITE_API_URL ?? '';
-const API_KEY = import.meta.env.VITE_API_KEY || 'dev-api-key-2024';
+const API_KEY = import.meta.env.VITE_API_KEY || '';
+
+const headers = {
+  'Content-Type': 'application/json',
+};
+if (API_KEY) {
+  headers['x-api-key'] = API_KEY;
+}
 
 const api = axios.create({
   baseURL: `${API_URL}/api`,
-  headers: {
-    'Content-Type': 'application/json',
-    'x-api-key': API_KEY,
-  },
+  withCredentials: true,
+  headers,
 });
+
+export const authAPI = {
+  login: (data) => api.post('/auth/login', data),
+  logout: () => api.post('/auth/logout'),
+};
 
 // Pothole endpoints
 export const potholeAPI = {

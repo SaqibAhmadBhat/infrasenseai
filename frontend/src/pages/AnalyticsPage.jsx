@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { VibrationChart, ConfidenceChart, FrequencyChart, SourceDistributionChart, RiskAreasTable } from '../components/Analytics/Charts';
 import { analyticsAPI, sensorAPI } from '../services/api';
 import { RefreshCw } from 'lucide-react';
@@ -10,7 +10,7 @@ export default function AnalyticsPage() {
   const [vibrationTrends, setVibrationTrends] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  const fetchData = async () => {
+  const fetchData = useCallback(async () => {
     try {
       setLoading(true);
       const [analyticsRes, trendsRes] = await Promise.all([
@@ -24,13 +24,13 @@ export default function AnalyticsPage() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [user?.state, user?.district]);
 
   useEffect(() => {
     fetchData();
     const interval = setInterval(fetchData, 30000);
     return () => clearInterval(interval);
-  }, [user?.state, user?.district]);
+  }, [fetchData]);
 
   return (
     <div className="space-y-6 animate-fade-in">

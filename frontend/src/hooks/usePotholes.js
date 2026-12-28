@@ -5,11 +5,13 @@ export function usePotholes(filters = {}) {
   const [potholes, setPotholes] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const filterKey = JSON.stringify(filters);
 
   const fetchPotholes = useCallback(async () => {
     try {
       setLoading(true);
-      const response = await potholeAPI.getAll(filters);
+      const parsedFilters = JSON.parse(filterKey);
+      const response = await potholeAPI.getAll(parsedFilters);
       setPotholes(response.data.data || []);
       setError(null);
     } catch (err) {
@@ -18,7 +20,7 @@ export function usePotholes(filters = {}) {
     } finally {
       setLoading(false);
     }
-  }, [JSON.stringify(filters)]);
+  }, [filterKey]);
 
   useEffect(() => {
     fetchPotholes();

@@ -1,5 +1,6 @@
 import { Fragment, useState } from 'react';
 import { adminAPI } from '../../services/api';
+import { useAuth } from '../../context/AuthContext';
 import { CheckCircle, Wrench, AlertTriangle, FileText, Search, Filter } from 'lucide-react';
 
 const severityColors = {
@@ -17,6 +18,8 @@ const statusColors = {
 };
 
 export default function AdminPanel({ potholes = [], onUpdate, onLocalUpdate }) {
+  const { user } = useAuth();
+  const isReadOnlyDemo = Boolean(user?.demo);
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState('');
   const [editingId, setEditingId] = useState(null);
@@ -32,6 +35,7 @@ export default function AdminPanel({ potholes = [], onUpdate, onLocalUpdate }) {
   });
 
   const handleStatusUpdate = async (id, newStatus) => {
+    if (isReadOnlyDemo) return;
     try {
       setUpdating(true);
       const res = await adminAPI.updatePothole(id, { status: newStatus });
@@ -45,6 +49,7 @@ export default function AdminPanel({ potholes = [], onUpdate, onLocalUpdate }) {
   };
 
   const handleNotesUpdate = async (id) => {
+    if (isReadOnlyDemo) return;
     try {
       setUpdating(true);
       const res = await adminAPI.updatePothole(id, { maintenanceNotes: notes });
@@ -61,6 +66,11 @@ export default function AdminPanel({ potholes = [], onUpdate, onLocalUpdate }) {
 
   return (
     <div className="space-y-4">
+      {isReadOnlyDemo && (
+        <div className="p-3 rounded-xl border border-amber-500/30 bg-amber-500/10 text-amber-300 text-xs">
+          Read-only evaluation preview: status mutations and maintenance notes are disabled until signed in as an operator.
+        </div>
+      )}
       {/* Filters */}
       <div className="glass-card p-4">
         <div className="flex flex-col sm:flex-row gap-3">
@@ -137,8 +147,8 @@ export default function AdminPanel({ potholes = [], onUpdate, onLocalUpdate }) {
                               {p.status !== 'confirmed' && p.status !== 'in_repair' && (
                                 <button
                                   onClick={() => handleStatusUpdate(p.id, 'confirmed')}
-                                  disabled={updating}
-                                  className="p-1.5 rounded-lg hover:bg-purple-500/20 text-purple-400 transition-colors"
+                                  disabled={updating || isReadOnlyDemo}
+                                  className="p-1.5 rounded-lg hover:bg-purple-500/20 text-purple-400 transition-colors disabled:opacity-40"
                                   title="Confirm"
                                 >
                                   <AlertTriangle className="w-4 h-4" />
@@ -147,8 +157,8 @@ export default function AdminPanel({ potholes = [], onUpdate, onLocalUpdate }) {
                               {p.status !== 'in_repair' && (
                                 <button
                                   onClick={() => handleStatusUpdate(p.id, 'in_repair')}
-                                  disabled={updating}
-                                  className="p-1.5 rounded-lg hover:bg-amber-500/20 text-amber-400 transition-colors"
+                                  disabled={updating || isReadOnlyDemo}
+                                  className="p-1.5 rounded-lg hover:bg-amber-500/20 text-amber-400 transition-colors disabled:opacity-40"
                                   title="Start Repair"
                                 >
                                   <Wrench className="w-4 h-4" />
@@ -156,8 +166,8 @@ export default function AdminPanel({ potholes = [], onUpdate, onLocalUpdate }) {
                               )}
                               <button
                                 onClick={() => handleStatusUpdate(p.id, 'repaired')}
-                                disabled={updating}
-                                className="p-1.5 rounded-lg hover:bg-green-500/20 text-green-400 transition-colors"
+                                disabled={updating || isReadOnlyDemo}
+                                className="p-1.5 rounded-lg hover:bg-green-500/20 text-green-400 transition-colors disabled:opacity-40"
                                 title="Mark Repaired"
                               >
                                 <CheckCircle className="w-4 h-4" />
@@ -166,7 +176,8 @@ export default function AdminPanel({ potholes = [], onUpdate, onLocalUpdate }) {
                           )}
                           <button
                             onClick={() => { setEditingId(editingId === p.id ? null : p.id); setNotes(p.maintenance_notes || ''); }}
-                            className="p-1.5 rounded-lg hover:bg-blue-500/20 text-blue-400 transition-colors"
+                            disabled={isReadOnlyDemo}
+                            className="p-1.5 rounded-lg hover:bg-blue-500/20 text-blue-400 transition-colors disabled:opacity-40"
                             title="Add Notes"
                           >
                             <FileText className="w-4 h-4" />

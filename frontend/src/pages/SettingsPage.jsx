@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { Trash2, Database, RefreshCw, AlertTriangle, CheckCircle, User, Mail, LogOut } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
@@ -11,13 +11,16 @@ export default function SettingsPage() {
   const [message, setMessage] = useState(null);
 
   const API_URL = import.meta.env.VITE_API_URL ?? '';
-  const API_KEY = import.meta.env.VITE_API_KEY || 'dev-api-key-2024';
+  const API_KEY = import.meta.env.VITE_API_KEY || '';
+  const isReadOnlyDemo = Boolean(user?.demo);
 
-  const fetchStats = async () => {
+  const fetchStats = useCallback(async () => {
     try {
       setLoading(true);
+      const headers = API_KEY ? { 'x-api-key': API_KEY } : {};
       const res = await fetch(`${API_URL}/api/settings/db-stats`, {
-        headers: { 'x-api-key': API_KEY }
+        headers,
+        credentials: 'include',
       });
       const data = await res.json();
       if (data.success) setDbStats(data.data);
@@ -26,14 +29,21 @@ export default function SettingsPage() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [API_URL, API_KEY]);
 
   const clearDatabase = async () => {
+    if (isReadOnlyDemo) {
+      setMessage({ type: 'error', text: 'Read-only demo session: sign in with staff credentials to clear operational data.' });
+      setShowConfirm(false);
+      return;
+    }
     try {
       setClearing(true);
+      const headers = API_KEY ? { 'x-api-key': API_KEY } : {};
       const res = await fetch(`${API_URL}/api/settings/clear-database`, {
         method: 'DELETE',
-        headers: { 'x-api-key': API_KEY }
+        headers,
+        credentials: 'include',
       });
       const data = await res.json();
       if (data.success) {
@@ -41,13 +51,12 @@ export default function SettingsPage() {
           type: 'success',
           text: `Database cleared! Deleted ${data.deleted.potholes} potholes, ${data.deleted.sensorData} sensor records, ${data.deleted.alerts} alerts.`
         });
-        // Also clear road_monitor localStorage
-        try { localStorage.removeItem('sm_potholes_v2'); } catch(_) {}
+        try { localStorage.removeItem('sm_potholes_v2'); } catch { void 0; }
         fetchStats();
       } else {
         setMessage({ type: 'error', text: data.error || 'Failed to clear database' });
       }
-    } catch (err) {
+    } catch {
       setMessage({ type: 'error', text: 'Failed to connect to server' });
     } finally {
       setClearing(false);
@@ -57,7 +66,7 @@ export default function SettingsPage() {
 
   useEffect(() => {
     fetchStats();
-  }, []);
+  }, [fetchStats]);
 
   useEffect(() => {
     if (message) {
@@ -177,12 +186,14 @@ export default function SettingsPage() {
           </div>
           <button
             onClick={() => setShowConfirm(true)}
+            disabled={isReadOnlyDemo}
+            title={isReadOnlyDemo ? 'Disabled in read-only demo session' : 'Clear Database'}
             className="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium
               bg-red-500/15 text-red-400 border border-red-500/30 
-              hover:bg-red-500/25 hover:border-red-500/50 transition-all flex-shrink-0"
+              hover:bg-red-500/25 hover:border-red-500/50 transition-all flex-shrink-0 disabled:opacity-40 disabled:cursor-not-allowed"
           >
             <Trash2 className="w-4 h-4" />
-            Clear Database
+            {isReadOnlyDemo ? 'Disabled in Demo' : 'Clear Database'}
           </button>
         </div>
       </div>

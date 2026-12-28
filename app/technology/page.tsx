@@ -62,7 +62,7 @@ export default function TechnologyPage() {
                     <span className="text-[10px] uppercase text-muted-foreground">Vibration</span>
                   </div>
                   <div className="flex flex-col items-center gap-1">
-                    <div className="w-12 h-12 rounded-lg bg-muted flex items-center justify-center border border-border"><span className="text-xs font-mono">RTK</span></div>
+                    <div className="w-12 h-12 rounded-lg bg-muted flex items-center justify-center border border-border"><span className="text-[11px] font-mono">GNSS</span></div>
                     <span className="text-[10px] uppercase text-muted-foreground">GPS</span>
                   </div>
                 </div>

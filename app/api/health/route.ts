@@ -4,14 +4,16 @@ import { syncThingSpeak } from "@/lib/roadTelemetryStore";
 export const dynamic = "force-dynamic";
 
 export async function GET() {
-  await syncThingSpeak(5);
+  const ts = await syncThingSpeak(5);
+  const channelId = process.env.THINGSPEAK_CHANNEL_ID || "";
   return NextResponse.json({
     status: "ok",
     timestamp: new Date().toISOString(),
-    database: "InfraSense Live Telemetry + ThingSpeak Sync",
+    database: "InfraSense Sample Operational Store",
     thingspeak: {
-      channelId: process.env.THINGSPEAK_CHANNEL_ID || "3299005",
-      polling: "active",
+      configured: Boolean(channelId),
+      channelId: channelId || null,
+      feedCount: Array.isArray(ts?.feeds) ? ts.feeds.length : 0,
     },
   });
 }

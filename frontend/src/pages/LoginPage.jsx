@@ -53,7 +53,7 @@ export default function LoginPage() {
 
     // Request notification permissions explicitly on a user gesture
     if ("Notification" in window && Notification.permission !== "granted") {
-      try { await Notification.requestPermission(); } catch (e) {}
+      try { await Notification.requestPermission(); } catch { void 0; }
     }
 
     try {
@@ -92,7 +92,7 @@ export default function LoginPage() {
                 setError("Could not determine detailed location.");
               }
             } else setError("Failed to reverse geocode.");
-          } catch (err) { setError("Geocoding API error."); }
+          } catch { setError("Geocoding API error."); }
           finally { setLoading(false); }
         };
 
@@ -152,7 +152,7 @@ export default function LoginPage() {
       
       else if (mode === 'login') {
         if (!email || !password) throw new Error("Please enter email and password.");
-        const res = loginWithCredentials(email, password, view);
+        const res = await loginWithCredentials(email, password, view);
         if (!res.success) throw new Error(res.error);
       }
     } catch (err) {
@@ -223,7 +223,13 @@ export default function LoginPage() {
                 href="/demo"
                 className="w-full sm:w-auto px-4 py-2.5 rounded-xl text-gray-300 hover:text-white text-sm font-medium transition-colors"
               >
-                Interactive Demo →
+                Survey Workbench →
+              </a>
+              <a
+                href="/research"
+                className="w-full sm:w-auto px-4 py-2.5 rounded-xl text-gray-300 hover:text-white text-sm font-medium transition-colors"
+              >
+                Evidence &amp; Limitations
               </a>
               <a
                 href="/overview"

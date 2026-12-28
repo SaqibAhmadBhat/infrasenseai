@@ -7,29 +7,25 @@ import { Menu, X, ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const navGroups = [
+  { label: "Road Survey", href: "/demo" },
+  { label: "Research", href: "/research" },
+  { label: "Overview", href: "/overview" },
   {
-    label: "Platform",
+    label: "Architecture",
     items: [
-      { name: "Solution",         href: "/solution",         desc: "How the workflow changes" },
-      { name: "Road Intelligence", href: "/road-intelligence", desc: "The intelligence interface" },
-      { name: "Technology",       href: "/technology",        desc: "How the system works" },
+      { name: "Solution", href: "/solution", desc: "Reactive vs continuous workflow" },
+      { name: "Road Intelligence", href: "/road-intelligence", desc: "Segment inspection model" },
+      { name: "Technology", href: "/technology", desc: "Edge capture, fusion & stack" },
+      { name: "Climate Impact", href: "/climate-impact", desc: "Maintenance cycle objective" },
+      { name: "Innovation", href: "/innovation", desc: "Engineering methodology" },
     ],
   },
-  {
-    label: "Impact",
-    items: [
-      { name: "Climate Impact",   href: "/climate-impact",   desc: "Why earlier intelligence matters" },
-      { name: "Research",         href: "/research",          desc: "The technical depth" },
-      { name: "Innovation",       href: "/innovation",        desc: "What is being explored" },
-    ],
-  },
-  { label: "Live Demo", href: "/demo" },
   { label: "About", href: "/about" },
 ];
 
 export default function Navbar() {
-  const [scrolled, setScrolled]       = useState(false);
-  const [mobileOpen, setMobileOpen]   = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const pathname = usePathname();
 
@@ -39,7 +35,6 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Close mobile menu on route change
   const [prevPath, setPrevPath] = useState(pathname);
   if (pathname !== prevPath) {
     setPrevPath(pathname);
@@ -50,24 +45,34 @@ export default function Navbar() {
   return (
     <header
       className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-all duration-500",
+        "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
         scrolled
-          ? "border-b border-border/60 backdrop-blur-xl bg-background/80 py-0"
-          : "py-2"
+          ? "border-b border-border/80 backdrop-blur-xl bg-background/90 py-0"
+          : "bg-background/70 backdrop-blur-md py-1"
       )}
     >
       <div className="mx-auto max-w-7xl px-4 md:px-8 flex items-center h-16">
-
-        {/* Logo */}
-        <Link href="/overview" className="flex items-center gap-2.5 group mr-10 shrink-0">
+        <Link
+          href="/demo"
+          className="flex items-center gap-2.5 group mr-8 shrink-0 rounded-md focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2"
+        >
           <div className="relative w-8 h-8 flex items-center justify-center">
-            {/* Teal glyph */}
-            <svg viewBox="0 0 32 32" fill="none" className="w-8 h-8">
-              <rect width="32" height="32" rx="6" fill="rgba(20,184,166,0.12)" />
-              <path d="M8 22 L16 10 L24 22" stroke="#14b8a6" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
-              <path d="M11 18 L21 18" stroke="#14b8a6" strokeWidth="2" strokeLinecap="round" opacity="0.5"/>
+            <svg viewBox="0 0 32 32" fill="none" className="w-8 h-8" aria-hidden="true">
+              <rect width="32" height="32" rx="6" fill="rgba(20,184,166,0.12)" stroke="rgba(20,184,166,0.35)" />
+              <path
+                d="M7 24 L13 8 M25 24 L19 8"
+                stroke="#14b8a6"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+              />
+              <path
+                d="M16 23 L16 10"
+                stroke="#e8edf5"
+                strokeWidth="1.5"
+                strokeDasharray="3 3"
+                strokeLinecap="round"
+              />
             </svg>
-            <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-accent animate-pulse" />
           </div>
           <span className="font-semibold text-[15px] tracking-tight text-foreground group-hover:text-accent transition-colors duration-200">
             InfraSense<span className="text-accent">.</span>AI
@@ -75,57 +80,65 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop Nav */}
-        <nav className="hidden lg:flex items-center gap-1 flex-1">
+        <nav className="hidden lg:flex items-center gap-1 flex-1" aria-label="Primary">
           {navGroups.map((group) =>
             group.href ? (
               <Link
                 key={group.label}
                 href={group.href}
                 className={cn(
-                  "px-3.5 py-2 text-sm font-medium rounded-md transition-colors duration-150",
+                  "px-3.5 py-2 text-sm font-medium rounded-md transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-accent",
                   pathname === group.href
-                    ? "text-accent bg-accent/8"
-                    : "text-muted-foreground hover:text-foreground hover:bg-muted/60"
+                    ? "text-accent bg-accent/10 border border-accent/25"
+                    : "text-foreground-dim hover:text-foreground hover:bg-muted/60"
                 )}
               >
                 {group.label}
               </Link>
             ) : (
-              <div key={group.label} className="relative">
+              <div
+                key={group.label}
+                className="relative"
+                onMouseEnter={() => setOpenDropdown(group.label)}
+                onMouseLeave={() => setOpenDropdown(null)}
+              >
                 <button
+                  type="button"
+                  aria-expanded={openDropdown === group.label}
                   className={cn(
-                    "flex items-center gap-1 px-3.5 py-2 text-sm font-medium rounded-md transition-colors duration-150",
-                    group.items?.some(i => pathname === i.href)
+                    "flex items-center gap-1 px-3.5 py-2 text-sm font-medium rounded-md transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-accent",
+                    group.items?.some((i) => pathname === i.href)
                       ? "text-accent"
-                      : "text-muted-foreground hover:text-foreground hover:bg-muted/60"
+                      : "text-foreground-dim hover:text-foreground hover:bg-muted/60"
                   )}
-                  onMouseEnter={() => setOpenDropdown(group.label)}
-                  onMouseLeave={() => setOpenDropdown(null)}
                   onClick={() => setOpenDropdown(openDropdown === group.label ? null : group.label)}
                 >
                   {group.label}
-                  <ChevronDown className={cn("w-3.5 h-3.5 transition-transform duration-200", openDropdown === group.label ? "rotate-180" : "")} />
+                  <ChevronDown
+                    className={cn(
+                      "w-3.5 h-3.5 transition-transform duration-200",
+                      openDropdown === group.label ? "rotate-180" : ""
+                    )}
+                  />
                 </button>
 
-                {/* Dropdown */}
                 {openDropdown === group.label && (
-                  <div
-                    className="absolute top-full left-0 mt-1 w-52 bg-background-2 border border-border rounded-xl shadow-2xl shadow-black/50 py-1.5 overflow-hidden"
-                    onMouseEnter={() => setOpenDropdown(group.label)}
-                    onMouseLeave={() => setOpenDropdown(null)}
-                  >
+                  <div className="absolute top-full left-0 mt-1 w-60 bg-background-2 border border-border rounded-xl shadow-2xl shadow-black/50 py-1.5 overflow-hidden">
                     {group.items?.map((item) => (
                       <Link
                         key={item.name}
                         href={item.href}
                         className={cn(
-                          "block px-4 py-3 transition-colors duration-100 group",
-                          pathname === item.href
-                            ? "bg-accent/10"
-                            : "hover:bg-muted/60"
+                          "block px-4 py-2.5 transition-colors duration-100 group focus-visible:outline-2 focus-visible:outline-accent",
+                          pathname === item.href ? "bg-accent/10" : "hover:bg-muted/60"
                         )}
                       >
-                        <div className={cn("text-sm font-medium mb-0.5 transition-colors", pathname === item.href ? "text-accent" : "text-foreground group-hover:text-accent")}>
+                        <div
+                          className={cn(
+                            "text-sm font-medium mb-0.5 transition-colors",
+                            pathname === item.href ? "text-accent" : "text-foreground group-hover:text-accent"
+                          )}
+                        >
                           {item.name}
                         </div>
                         <div className="text-xs text-muted-foreground">{item.desc}</div>
@@ -139,27 +152,28 @@ export default function Navbar() {
         </nav>
 
         {/* Right side */}
-        <div className="hidden lg:flex items-center gap-3 ml-auto">
+        <div className="hidden lg:flex items-center gap-2.5 ml-auto">
           <a
             href="/"
-            className="flex items-center gap-2 px-3.5 py-2 border border-accent/40 bg-accent/10 text-accent rounded-lg text-sm font-semibold hover:bg-accent/20 transition-colors duration-200"
+            className="flex items-center gap-2 px-3.5 py-2 border border-border bg-background-2 text-foreground rounded-lg text-sm font-medium hover:border-border-bright hover:bg-muted/50 transition-colors focus-visible:outline-2 focus-visible:outline-accent"
           >
-            <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
-            Live App
+            Operations Portal
           </a>
           <Link
-            href="/contact"
-            className="flex items-center gap-2 px-4 py-2 bg-accent text-accent-foreground rounded-lg text-sm font-semibold hover:bg-accent/90 transition-colors duration-200 shadow-sm"
+            href="/demo"
+            className="flex items-center gap-2 px-4 py-2 bg-accent text-accent-foreground rounded-lg text-sm font-semibold hover:bg-accent/90 transition-colors shadow-sm focus-visible:outline-2 focus-visible:outline-foreground"
           >
-            Partner With Us
+            Explore Survey
           </Link>
         </div>
 
         {/* Mobile toggle */}
         <button
-          className="lg:hidden ml-auto p-2 text-foreground rounded-lg hover:bg-muted/60 transition-colors"
+          type="button"
+          className="lg:hidden ml-auto p-2 text-foreground rounded-lg hover:bg-muted/60 transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center focus-visible:outline-2 focus-visible:outline-accent"
           onClick={() => setMobileOpen(!mobileOpen)}
-          aria-label="Toggle menu"
+          aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={mobileOpen}
         >
           {mobileOpen ? <X size={22} /> : <Menu size={22} />}
         </button>
@@ -174,7 +188,12 @@ export default function Navbar() {
                 <Link
                   key={group.label}
                   href={group.href}
-                  className="px-4 py-3 text-sm font-medium text-foreground rounded-lg hover:bg-muted/60 transition-colors"
+                  className={cn(
+                    "px-4 py-3 text-sm font-medium rounded-lg transition-colors",
+                    pathname === group.href
+                      ? "bg-accent/15 text-accent"
+                      : "text-foreground hover:bg-muted/60"
+                  )}
                 >
                   {group.label}
                 </Link>
@@ -187,7 +206,7 @@ export default function Navbar() {
                     <Link
                       key={item.name}
                       href={item.href}
-                      className="flex items-center gap-2 px-4 py-2.5 text-sm text-muted-foreground hover:text-foreground rounded-lg hover:bg-muted/60 transition-colors ml-2"
+                      className="flex items-center gap-2 px-4 py-2.5 text-sm text-foreground-dim hover:text-foreground rounded-lg hover:bg-muted/60 transition-colors ml-2"
                     >
                       <span className="w-1 h-1 rounded-full bg-border-bright" />
                       {item.name}
@@ -199,15 +218,15 @@ export default function Navbar() {
             <div className="border-t border-border mt-3 pt-3 flex flex-col gap-2">
               <a
                 href="/"
-                className="block w-full text-center px-4 py-3 border border-accent/40 bg-accent/10 text-accent rounded-lg text-sm font-semibold"
+                className="block w-full text-center px-4 py-3 border border-border bg-background-2 text-foreground rounded-lg text-sm font-semibold"
               >
-                Launch Live App
+                Open Operations Portal
               </a>
               <Link
-                href="/contact"
+                href="/demo"
                 className="block w-full text-center px-4 py-3 bg-accent text-accent-foreground rounded-lg text-sm font-semibold"
               >
-                Partner With Us
+                Explore Road Survey
               </Link>
             </div>
           </div>

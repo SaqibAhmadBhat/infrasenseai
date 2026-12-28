@@ -1,0 +1,508 @@
+{
+  "type": "FeatureCollection",
+  "name": "CORR-SIM-01_D_fusion_wheel_path",
+  "metadata": {
+    "title": "Simulated Corridor 1 (Northbound 800 m) — Wheel-aware fusion",
+    "corridorId": "CORR-SIM-01",
+    "methodId": "D_fusion_wheel_path",
+    "methodLabel": "Wheel-aware fusion",
+    "provenance": "SIMULATED_CORRIDOR",
+    "sampleDate": "2026-12-11 (Synthetic Sample)",
+    "generatedAtIso": "2026-12-28T00:00:00.000Z",
+    "units": {
+      "length": "m",
+      "width": "m",
+      "acceleration": "g (high-pass peak)",
+      "depth": "mm (unmeasured / null)",
+      "coordinates": "WGS84 degrees (lon, lat)"
+    },
+    "isSimulatedSample": true
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "SIM1-NB-S02",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            77.412,
+            8.181899
+          ],
+          [
+            77.412,
+            8.182124
+          ],
+          [
+            77.412,
+            8.182349
+          ],
+          [
+            77.412,
+            8.182574
+          ],
+          [
+            77.412,
+            8.182799
+          ]
+        ]
+      },
+      "properties": {
+        "recordKind": "road_segment",
+        "segmentId": "SIM1-NB-S02",
+        "corridorId": "CORR-SIM-01",
+        "direction": "NB",
+        "rank": 1,
+        "selectedInBudget": true,
+        "lengthM": 100.1,
+        "sampleWidthM": 7.2,
+        "widthCalibrationBasis": "Sample lane width from calibrated camera projection (fx=920 px, h=1.85 m, pitch=12 deg)",
+        "coveragePct": 100,
+        "passCount": 3,
+        "referenceSiteCount": 3,
+        "detectedCandidateCount": 3,
+        "reviewStatus": "Selected (Top-3 Inspection Budget)",
+        "provenance": "SIMULATED_CORRIDOR",
+        "methodId": "D_fusion_wheel_path",
+        "sampleDate": "2026-12-11 (Synthetic Sample)",
+        "measuredFieldYield": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SIM1-NB-S04",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            77.412,
+            8.183698
+          ],
+          [
+            77.412,
+            8.183923
+          ],
+          [
+            77.412,
+            8.184148
+          ],
+          [
+            77.412,
+            8.184372
+          ],
+          [
+            77.412,
+            8.184597
+          ]
+        ]
+      },
+      "properties": {
+        "recordKind": "road_segment",
+        "segmentId": "SIM1-NB-S04",
+        "corridorId": "CORR-SIM-01",
+        "direction": "NB",
+        "rank": 2,
+        "selectedInBudget": true,
+        "lengthM": 100,
+        "sampleWidthM": 7,
+        "widthCalibrationBasis": "Sample lane width from calibrated camera projection (fx=920 px, h=1.85 m, pitch=12 deg)",
+        "coveragePct": 100,
+        "passCount": 3,
+        "referenceSiteCount": 3,
+        "detectedCandidateCount": 3,
+        "reviewStatus": "Selected (Top-3 Inspection Budget)",
+        "provenance": "SIMULATED_CORRIDOR",
+        "methodId": "D_fusion_wheel_path",
+        "sampleDate": "2026-12-11 (Synthetic Sample)",
+        "measuredFieldYield": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SIM1-NB-S06",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            77.412,
+            8.185496
+          ],
+          [
+            77.412,
+            8.185721
+          ],
+          [
+            77.412,
+            8.185946
+          ],
+          [
+            77.412,
+            8.186171
+          ],
+          [
+            77.412,
+            8.186396
+          ]
+        ]
+      },
+      "properties": {
+        "recordKind": "road_segment",
+        "segmentId": "SIM1-NB-S06",
+        "corridorId": "CORR-SIM-01",
+        "direction": "NB",
+        "rank": 3,
+        "selectedInBudget": true,
+        "lengthM": 100.1,
+        "sampleWidthM": 6.8,
+        "widthCalibrationBasis": "Sample lane width from calibrated camera projection (fx=920 px, h=1.85 m, pitch=12 deg)",
+        "coveragePct": 98.8,
+        "passCount": 2,
+        "referenceSiteCount": 2,
+        "detectedCandidateCount": 2,
+        "reviewStatus": "Selected (Top-3 Inspection Budget)",
+        "provenance": "SIMULATED_CORRIDOR",
+        "methodId": "D_fusion_wheel_path",
+        "sampleDate": "2026-12-11 (Synthetic Sample)",
+        "measuredFieldYield": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SIM1-E02",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.412,
+          8.182124
+        ]
+      },
+      "properties": {
+        "recordKind": "defect",
+        "featureId": "SIM1-E02",
+        "segmentId": "SIM1-NB-S02",
+        "featureType": "Pothole",
+        "implementationStatus": "active_class",
+        "wheelPathCase": "LIKELY_CROSSING",
+        "cameraScore": 0.78,
+        "peakAccelG": 1.31,
+        "depthMm": null,
+        "passCount": 3,
+        "reviewStatus": "Corroborated (Crossing)",
+        "provenance": "SIMULATED_CORRIDOR",
+        "sampleDate": "2026-12-11 (Synthetic Sample)"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SIM1-E03",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.412,
+          8.182277
+        ]
+      },
+      "properties": {
+        "recordKind": "defect",
+        "featureId": "SIM1-E03",
+        "segmentId": "SIM1-NB-S02",
+        "featureType": "Pothole",
+        "implementationStatus": "active_class",
+        "wheelPathCase": "LIKELY_CROSSING",
+        "cameraScore": 0.79,
+        "peakAccelG": 1.18,
+        "depthMm": null,
+        "passCount": 3,
+        "reviewStatus": "Corroborated (Crossing)",
+        "provenance": "SIMULATED_CORRIDOR",
+        "sampleDate": "2026-12-11 (Synthetic Sample)"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SIM1-E04",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.412,
+          8.182511
+        ]
+      },
+      "properties": {
+        "recordKind": "defect",
+        "featureId": "SIM1-E04",
+        "segmentId": "SIM1-NB-S02",
+        "featureType": "Pothole",
+        "implementationStatus": "active_class",
+        "wheelPathCase": "LIKELY_BYPASS",
+        "cameraScore": 0.7,
+        "peakAccelG": 0.12,
+        "depthMm": null,
+        "passCount": 3,
+        "reviewStatus": "Signature Bypass Example",
+        "provenance": "SIMULATED_CORRIDOR",
+        "sampleDate": "2026-12-11 (Synthetic Sample)"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SIM1-E05",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.412,
+          8.183878
+        ]
+      },
+      "properties": {
+        "recordKind": "defect",
+        "featureId": "SIM1-E05",
+        "segmentId": "SIM1-NB-S04",
+        "featureType": "Pothole",
+        "implementationStatus": "active_class",
+        "wheelPathCase": "LIKELY_BYPASS",
+        "cameraScore": 0.71,
+        "peakAccelG": 0.12,
+        "depthMm": null,
+        "passCount": 3,
+        "reviewStatus": "Corroborated Bypass",
+        "provenance": "SIMULATED_CORRIDOR",
+        "sampleDate": "2026-12-11 (Synthetic Sample)"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SIM1-E06",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.412,
+          8.184165
+        ]
+      },
+      "properties": {
+        "recordKind": "defect",
+        "featureId": "SIM1-E06",
+        "segmentId": "SIM1-NB-S04",
+        "featureType": "Pothole",
+        "implementationStatus": "active_class",
+        "wheelPathCase": "LIKELY_BYPASS",
+        "cameraScore": 0.69,
+        "peakAccelG": 0.14,
+        "depthMm": null,
+        "passCount": 3,
+        "reviewStatus": "Corroborated Bypass",
+        "provenance": "SIMULATED_CORRIDOR",
+        "sampleDate": "2026-12-11 (Synthetic Sample)"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SIM1-E07",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.412,
+          8.184453
+        ]
+      },
+      "properties": {
+        "recordKind": "defect",
+        "featureId": "SIM1-E07",
+        "segmentId": "SIM1-NB-S04",
+        "featureType": "Pothole",
+        "implementationStatus": "active_class",
+        "wheelPathCase": "LIKELY_BYPASS",
+        "cameraScore": 0.67,
+        "peakAccelG": 0.11,
+        "depthMm": null,
+        "passCount": 3,
+        "reviewStatus": "Corroborated Bypass",
+        "provenance": "SIMULATED_CORRIDOR",
+        "sampleDate": "2026-12-11 (Synthetic Sample)"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SIM1-E09",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.412,
+          8.185811
+        ]
+      },
+      "properties": {
+        "recordKind": "defect",
+        "featureId": "SIM1-E09",
+        "segmentId": "SIM1-NB-S06",
+        "featureType": "Pothole",
+        "implementationStatus": "active_class",
+        "wheelPathCase": "UNCERTAIN_PATH_OR_TELEMETRY",
+        "cameraScore": 0.68,
+        "peakAccelG": null,
+        "depthMm": null,
+        "passCount": 3,
+        "reviewStatus": "Parity Fallback Preserved",
+        "provenance": "SIMULATED_CORRIDOR",
+        "sampleDate": "2026-12-11 (Synthetic Sample)"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SIM1-E10",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.412,
+          8.186144
+        ]
+      },
+      "properties": {
+        "recordKind": "defect",
+        "featureId": "SIM1-E10",
+        "segmentId": "SIM1-NB-S06",
+        "featureType": "Pothole",
+        "implementationStatus": "active_class",
+        "wheelPathCase": "LIKELY_CROSSING",
+        "cameraScore": 0.76,
+        "peakAccelG": 1.09,
+        "depthMm": null,
+        "passCount": 2,
+        "reviewStatus": "Corroborated (Crossing)",
+        "provenance": "SIMULATED_CORRIDOR",
+        "sampleDate": "2026-12-11 (Synthetic Sample)"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SIM1-A01",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.412,
+          8.182619
+        ]
+      },
+      "properties": {
+        "recordKind": "defect",
+        "featureId": "SIM1-A01",
+        "segmentId": "SIM1-NB-S02",
+        "featureType": "Crack",
+        "implementationStatus": "annotated_example",
+        "wheelPathCase": "LIKELY_BYPASS",
+        "cameraScore": 0.66,
+        "peakAccelG": 0.14,
+        "depthMm": null,
+        "passCount": 2,
+        "reviewStatus": "Annotated Example",
+        "provenance": "ANNOTATED_EXAMPLE",
+        "sampleDate": "2026-12-11 (Synthetic Sample)"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SIM1-A04",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.412,
+          8.182034
+        ]
+      },
+      "properties": {
+        "recordKind": "road_asset",
+        "featureId": "SIM1-A04",
+        "segmentId": "SIM1-NB-S02",
+        "featureType": "Bus stop",
+        "implementationStatus": "road_asset_example",
+        "wheelPathCase": "UNCERTAIN_PATH_OR_TELEMETRY",
+        "cameraScore": 0.88,
+        "peakAccelG": null,
+        "depthMm": null,
+        "passCount": 3,
+        "reviewStatus": "Asset Inventory Example",
+        "provenance": "ANNOTATED_EXAMPLE",
+        "sampleDate": "2026-12-11 (Synthetic Sample)"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SIM1-A05",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.412,
+          8.183806
+        ]
+      },
+      "properties": {
+        "recordKind": "road_asset",
+        "featureId": "SIM1-A05",
+        "segmentId": "SIM1-NB-S04",
+        "featureType": "Streetlight",
+        "implementationStatus": "road_asset_example",
+        "wheelPathCase": "UNCERTAIN_PATH_OR_TELEMETRY",
+        "cameraScore": 0.85,
+        "peakAccelG": null,
+        "depthMm": null,
+        "passCount": 3,
+        "reviewStatus": "Asset Inventory Example",
+        "provenance": "ANNOTATED_EXAMPLE",
+        "sampleDate": "2026-12-11 (Synthetic Sample)"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SIM1-A06",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.412,
+          8.185586
+        ]
+      },
+      "properties": {
+        "recordKind": "road_asset",
+        "featureId": "SIM1-A06",
+        "segmentId": "SIM1-NB-S06",
+        "featureType": "Drain",
+        "implementationStatus": "road_asset_example",
+        "wheelPathCase": "UNCERTAIN_PATH_OR_TELEMETRY",
+        "cameraScore": 0.82,
+        "peakAccelG": null,
+        "depthMm": null,
+        "passCount": 3,
+        "reviewStatus": "Asset Inventory Example",
+        "provenance": "ANNOTATED_EXAMPLE",
+        "sampleDate": "2026-12-11 (Synthetic Sample)"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SIM1-A07",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.412,
+          8.182394
+        ]
+      },
+      "properties": {
+        "recordKind": "road_asset",
+        "featureId": "SIM1-A07",
+        "segmentId": "SIM1-NB-S02",
+        "featureType": "Road sign",
+        "implementationStatus": "road_asset_example",
+        "wheelPathCase": "UNCERTAIN_PATH_OR_TELEMETRY",
+        "cameraScore": 0.91,
+        "peakAccelG": null,
+        "depthMm": null,
+        "passCount": 3,
+        "reviewStatus": "Asset Inventory Example",
+        "provenance": "ANNOTATED_EXAMPLE",
+        "sampleDate": "2026-12-11 (Synthetic Sample)"
+      }
+    }
+  ]
+}

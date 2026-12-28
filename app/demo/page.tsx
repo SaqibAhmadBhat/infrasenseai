@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import DemoPresentation from "@/components/demo/DemoPresentation";
+import SurveyWorkbench from "@/components/demo/SurveyWorkbench";
 
 export const metadata: Metadata = {
-  title: "Live Demo Presentation",
+  title: "Road Survey Workbench (/demo)",
   description:
-    "Interactive InfraSense AI presentation with live ThingSpeak telemetry, YOLOv8 detection simulator, and multi-role platform walkthrough.",
+    "Interactive no-login road survey workbench: replay an 800 m pass, inspect bypassed potholes, compare three inspection methods, and export GeoJSON, KML, KMZ, and PDF.",
 };
 
 export default function DemoPage() {
-  return <DemoPresentation />;
+  return <SurveyWorkbench />;
 }

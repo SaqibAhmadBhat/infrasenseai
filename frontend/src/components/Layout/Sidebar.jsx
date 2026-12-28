@@ -1,4 +1,4 @@
-import { NavLink, useLocation } from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
 import { 
   LayoutDashboard, Map, BarChart3, Shield, Radio, 
   Bell, ChevronLeft, ChevronRight, Activity, Camera, Settings, FileText, ShieldCheck, X
@@ -19,7 +19,6 @@ const navItems = [
 
 export default function Sidebar({ unreadAlerts = 0, isOpen = false, onClose }) {
   const [collapsed, setCollapsed] = useState(false);
-  const location = useLocation();
   const { user } = useAuth();
   
   const role = user?.role || 'admin';
@@ -76,19 +75,22 @@ export default function Sidebar({ unreadAlerts = 0, isOpen = false, onClose }) {
 
         {/* Navigation */}
         <nav className="flex-1 p-3 space-y-1 overflow-y-auto">
-          {visibleNavItems.map(({ path, icon: Icon, label }) => (
-            <NavLink
-              key={path}
-              to={path}
-              onClick={() => onClose?.()}
-              className={({ isActive }) =>
-                `nav-link ${isActive ? 'nav-link-active' : 'nav-link-inactive'} ${collapsed ? 'justify-center px-3' : ''}`
-              }
-            >
-              <Icon className="w-5 h-5 flex-shrink-0" />
-              {!collapsed && <span>{label}</span>}
-            </NavLink>
-          ))}
+          {visibleNavItems.map((item) => {
+            const NavIcon = item.icon;
+            return (
+              <NavLink
+                key={item.path}
+                to={item.path}
+                onClick={() => onClose?.()}
+                className={({ isActive }) =>
+                  `nav-link ${isActive ? 'nav-link-active' : 'nav-link-inactive'} ${collapsed ? 'justify-center px-3' : ''}`
+                }
+              >
+                <NavIcon className="w-5 h-5 flex-shrink-0" />
+                {!collapsed && <span>{item.label}</span>}
+              </NavLink>
+            );
+          })}
         </nav>
 
         {/* Alerts indicator */}

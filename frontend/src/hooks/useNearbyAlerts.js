@@ -17,6 +17,10 @@ function getDistanceInMeters(lat1, lon1, lat2, lon2) {
 
 export function useNearbyAlerts(potholes, role, onAlert) {
   const lastAlertTime = useRef(0);
+  const onAlertRef = useRef(onAlert);
+  useEffect(() => {
+    onAlertRef.current = onAlert;
+  }, [onAlert]);
 
   useEffect(() => {
     if (role !== 'user') return; // Only Citizens get background drive notifications
@@ -52,7 +56,7 @@ export function useNearbyAlerts(potholes, role, onAlert) {
                 icon: "/vite.svg"
               });
             }
-            if (onAlert) onAlert(msg);
+            if (onAlertRef.current) onAlertRef.current(msg);
             
             lastAlertTime.current = Date.now();
             break; // only one alert per tick

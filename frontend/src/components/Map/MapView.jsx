@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect } from 'react';
 import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
@@ -57,7 +57,7 @@ function HeatmapOverlay({ potholes, show }) {
       circles.forEach(c => {
         try {
           if (map && map.hasLayer && map.hasLayer(c)) map.removeLayer(c);
-        } catch {}
+        } catch { void 0; }
       });
     };
   }, [potholes, show, map]);
@@ -75,7 +75,7 @@ function FitBounds({ potholes }) {
         if (bounds.isValid() && map.getContainer()) {
           map.fitBounds(bounds, { padding: [50, 50], maxZoom: 14, animate: false });
         }
-      } catch {}
+      } catch { void 0; }
     }
   }, [potholes, map]);
   return null;

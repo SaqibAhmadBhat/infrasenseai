@@ -64,7 +64,7 @@ export default function Header({ isConnected, notifications = [], onClearNotific
               <User className="w-4 h-4 text-primary-400" />
               <div className="flex flex-col">
                 <span className="text-[10px] uppercase font-bold text-gray-500 tracking-wider">
-                  {userSession.superadmin ? 'SuperAdmin' : userSession.role === 'admin' ? 'Admin' : 'Citizen App'}
+                  {userSession.demo ? 'Read-Only Demo' : userSession.superadmin ? 'SuperAdmin' : userSession.role === 'admin' ? 'Admin' : 'Citizen App'}
                 </span>
                 <span className="text-xs font-medium text-white">
                   {userSession.superadmin && !userSession.state

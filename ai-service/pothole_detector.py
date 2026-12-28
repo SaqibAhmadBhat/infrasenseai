@@ -14,11 +14,11 @@ from typing import List, Any, Optional, cast
 #  CONFIGURATION  — edit these values only
 # ─────────────────────────────────────────────
 # Use environment variables with defaults
-MODEL_PATH = os.getenv("MODEL_PATH", os.path.join(os.path.dirname(os.path.abspath(__file__)), "yolov8n.pt"))
-API_KEY          = os.getenv("API_KEY", "5HXILJIDPZS4TPPG")
+MODEL_PATH = os.getenv("MODEL_PATH", os.path.join(os.path.dirname(os.path.abspath(__file__)), "best.pt"))
+API_KEY          = os.getenv("THINGSPEAK_WRITE_API_KEY", os.getenv("API_KEY", ""))
 THINGSPEAK_URL   = os.getenv("THINGSPEAK_URL", "https://api.thingspeak.com/update")
 BACKEND_URL      = os.getenv("BACKEND_URL", "http://localhost:5001")
-BACKEND_API_KEY  = os.getenv("BACKEND_API_KEY", "dev-api-key-2024")
+BACKEND_API_KEY  = os.getenv("BACKEND_API_KEY", "")
 
 CONF_THRESHOLD   = float(os.getenv("CONF_THRESHOLD", "0.55"))
 IOU_THRESHOLD    = float(os.getenv("IOU_THRESHOLD", "0.45"))
@@ -224,12 +224,19 @@ class DetectionState:
 #  MAIN
 # ══════════════════════════════════════════════
 def main():
-    log.info("Loading model from: %s", MODEL_PATH)
+from model_utils import select_best_pothole_detection, validate_pothole_model
+
+log.info("Loading model from: %s", MODEL_PATH)
     if not os.path.exists(MODEL_PATH):
-        log.error("❌ Model file not found at %s", MODEL_PATH)
+        log.error("❌ Model unavailable: file not found at %s (no generic COCO fallback).", MODEL_PATH)
         return
 
     model = YOLO(MODEL_PATH)
+    ok, cls_ids, reason = validate_pothole_model(model)
+    if not ok:
+        log.error("❌ %s", reason)
+        return
+    log.info("Verified pothole class IDs: %s", cls_ids)
 
     # Warm-up pass so first inference isn't slow
     dummy = np.zeros((IMG_SIZE, IMG_SIZE, 3), dtype=np.uint8)
@@ -341,21 +348,20 @@ def main():
         best_bbox_w: int   = 0
         best_bbox_h: int   = 0
 
+        all_boxes = []
         for r in results:
-            if not hasattr(r, 'boxes') or r.boxes is None:
-                continue
-            boxes: Any = r.boxes
-            for box in boxes:
-                conf_val = float(box.conf[0])
-                if conf_val >= CONF_THRESHOLD:
-                    pothole_found = True
-                    box_count += 1  # type: ignore
-                    if conf_val > best_conf:
-                        best_conf = conf_val
-                        # Extract bounding box width/height (xyxy format)
-                        x1, y1, x2, y2 = box.xyxy[0].tolist()
-                        best_bbox_w = int(abs(x2 - x1))
-                        best_bbox_h = int(abs(y2 - y1))
+            if hasattr(r, 'boxes') and r.boxes is not None:
+                all_boxes.extend(list(r.boxes))
+        picked = select_best_pothole_detection(all_boxes, getattr(model, "names", {}), conf_threshold=CONF_THRESHOLD)
+        pothole_found = bool(picked["detected"])
+        best_conf = float(picked["confidence"])
+        box_count = int(picked["eligible_count"])
+        best_bbox_w = 0
+        best_bbox_h = 0
+        if picked["bbox_xyxy"] is not None:
+            x1, y1, x2, y2 = picked["bbox_xyxy"]
+            best_bbox_w = int(abs(x2 - x1))
+            best_bbox_h = int(abs(y2 - y1))
 
         if pothole_found:
             log.debug("Pothole candidate  conf=%.3f  boxes=%d  streak=%d",
@@ -448,8 +454,8 @@ def get_realtime_gps():
         log.warning("GPS lookup failed: %s — using env fallback", exc)
 
     # Fallback to environment variables
-    lat = float(str(os.getenv("DEFAULT_LAT", "8.682450")))
-    lng = float(str(os.getenv("DEFAULT_LNG", "77.727152")))
+    lat = float(str(os.getenv("DEFAULT_LAT", "0.0")))
+    lng = float(str(os.getenv("DEFAULT_LNG", "0.0")))
     return lat, lng
 
 

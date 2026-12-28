@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { MapPin, Clock, Camera, AlertTriangle, ExternalLink, Trash2, RefreshCw, ImageOff, Wrench, IndianRupee } from 'lucide-react';
 import { potholeAPI } from '../services/api';
 import { useAuth } from '../context/AuthContext';
@@ -23,7 +23,7 @@ export default function DetectionsPage() {
   const [loading, setLoading] = useState(true);
   const [selectedImage, setSelectedImage] = useState(null);
 
-  const fetchDetections = async () => {
+  const fetchDetections = useCallback(async () => {
     try {
       setLoading(true);
       const limitParam = 50;
@@ -39,11 +39,11 @@ export default function DetectionsPage() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [user?.state, user?.district]);
 
   useEffect(() => {
     fetchDetections();
-  }, [user?.state, user?.district]);
+  }, [fetchDetections]);
 
   const formatDate = (ts) => {
     if (!ts) return '—';

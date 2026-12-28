@@ -56,8 +56,8 @@ export interface ThingSpeakFeed {
   field6?: string | null;
 }
 
-const THINGSPEAK_CHANNEL_ID = process.env.THINGSPEAK_CHANNEL_ID || "3299005";
-const THINGSPEAK_READ_KEY = process.env.THINGSPEAK_READ_KEY || "S0BXAA3VC6Q2Z5S4";
+const THINGSPEAK_CHANNEL_ID = process.env.THINGSPEAK_CHANNEL_ID || "";
+const THINGSPEAK_READ_KEY = process.env.THINGSPEAK_READ_KEY || "";
 
 function hoursAgo(h: number): string {
   return new Date(Date.now() - h * 60 * 60 * 1000).toISOString();
@@ -76,18 +76,18 @@ function createInitialPotholes(): PotholeRecord[] {
       severity: "critical",
       source: "ai_camera",
       image_url: null,
-      description: "Multi-frame YOLOv8 consensus: deep asphalt cavity along outer commuter lane",
+      description: "Sample camera fixture: asphalt cavity along outer lane (seed record)",
       status: "detected",
       detected_at: hoursAgo(1.5),
       repaired_at: null,
       maintenance_notes: null,
-      road_name: "Tirunelveli High Road, Palayamkottai",
-      confidence: 0.94,
+      road_name: "Sample Arterial Corridor 01 · Stretch S02",
+      confidence: 0.84,
       area: 0.44,
       volume: 0.022,
       cost: 3450,
       state: "Tamil Nadu",
-      district: "Tirunelveli",
+      district: "Kanniyakumari",
     },
     {
       id: 102,
@@ -96,18 +96,18 @@ function createInitialPotholes(): PotholeRecord[] {
       severity: "high",
       source: "esp32_sensor",
       image_url: null,
-      description: "ESP32-VIB-01 peak vertical impact registered (84.6 vibration units)",
+      description: "Sample sensor event fixture: peak vertical impact (seed record)",
       status: "confirmed",
       detected_at: hoursAgo(3),
       repaired_at: null,
-      maintenance_notes: "Scheduled for cold-mix asphalt crew inspection",
-      road_name: "Trivandrum Road, Vannarpettai",
-      confidence: 0.89,
+      maintenance_notes: "Sample fixture: scheduled for inspection review",
+      road_name: "Sample Arterial Corridor 01 · Stretch S04",
+      confidence: 0.81,
       area: 0.29,
       volume: 0.0145,
       cost: 2250,
       state: "Tamil Nadu",
-      district: "Tirunelveli",
+      district: "Kanniyakumari",
     },
     {
       id: 103,
@@ -116,18 +116,18 @@ function createInitialPotholes(): PotholeRecord[] {
       severity: "medium",
       source: "ai_camera",
       image_url: null,
-      description: "Edge rutting & surface spalling confirmed across 4 consecutive frames",
+      description: "Sample camera fixture: edge spalling along shoulder (seed record)",
       status: "in_repair",
       detected_at: hoursAgo(6),
       repaired_at: null,
-      maintenance_notes: "Patching crew dispatched — barricade placed",
-      road_name: "V.O.C. Ground Junction, Palayamkottai",
-      confidence: 0.83,
+      maintenance_notes: "Sample fixture: maintenance status placeholder",
+      road_name: "Sample Arterial Corridor 02 · Stretch S03",
+      confidence: 0.78,
       area: 0.18,
       volume: 0.009,
       cost: 1500,
       state: "Tamil Nadu",
-      district: "Tirunelveli",
+      district: "Kanniyakumari",
     },
     {
       id: 104,
@@ -136,13 +136,13 @@ function createInitialPotholes(): PotholeRecord[] {
       severity: "critical",
       source: "esp32_sensor",
       image_url: null,
-      description: "Severe vibration spike verified near GCE Tirunelveli approach corridor",
+      description: "Sample vibration event fixture (uncorroborated single-pass seed)",
       status: "detected",
       detected_at: hoursAgo(9),
       repaired_at: null,
       maintenance_notes: null,
-      road_name: "GCE Approach Road, Tirunelveli",
-      confidence: 0.96,
+      road_name: "Sample Feeder Stretch S06",
+      confidence: 0.76,
       area: 0.52,
       volume: 0.026,
       cost: 4100,
@@ -156,13 +156,13 @@ function createInitialPotholes(): PotholeRecord[] {
       severity: "low",
       source: "manual",
       image_url: null,
-      description: "Minor surface depression logged during field validation run",
+      description: "Sample manual validation fixture record",
       status: "repaired",
       detected_at: hoursAgo(26),
       repaired_at: hoursAgo(4),
-      maintenance_notes: "Resurfaced and verified smooth",
-      road_name: "South Bypass Road, Tirunelveli",
-      confidence: 0.79,
+      maintenance_notes: "Sample fixture marked repaired",
+      road_name: "Sample Bypass Stretch S01",
+      confidence: 0.72,
       area: 0.11,
       volume: 0.0055,
       cost: 950,
@@ -176,13 +176,13 @@ function createInitialPotholes(): PotholeRecord[] {
       severity: "high",
       source: "esp32_sensor",
       image_url: null,
-      description: "Vibration threshold exceeded near Melasurankudy culvert",
+      description: "Sample culvert approach vibration fixture (synthetic sample)",
       status: "detected",
       detected_at: hoursAgo(14),
       repaired_at: null,
       maintenance_notes: null,
-      road_name: "Melasurankudy Highway, Nagercoil",
-      confidence: 0.87,
+      road_name: "Sample Coastal Corridor S03",
+      confidence: 0.80,
       area: 0.34,
       volume: 0.017,
       cost: 2700,
@@ -196,13 +196,13 @@ function createInitialPotholes(): PotholeRecord[] {
       severity: "high",
       source: "ai_camera",
       image_url: null,
-      description: "YOLOv8 detection at Junction Bus Terminus lane",
+      description: "Sample bus-stop approach detection fixture (synthetic sample)",
       status: "confirmed",
       detected_at: hoursAgo(19),
       repaired_at: null,
-      maintenance_notes: "Prioritized for night repair window",
-      road_name: "Tirunelveli Junction Main Rd",
-      confidence: 0.91,
+      maintenance_notes: "Sample fixture queued for inspection",
+      road_name: "Sample Transit Corridor S05",
+      confidence: 0.83,
       area: 0.31,
       volume: 0.0155,
       cost: 2400,
@@ -216,13 +216,13 @@ function createInitialPotholes(): PotholeRecord[] {
       severity: "medium",
       source: "esp32_sensor",
       image_url: null,
-      description: "Moderate pothole cluster near Kokkirakulam Bridge",
+      description: "Sample bridge deck joint spalling fixture (synthetic sample)",
       status: "repaired",
       detected_at: hoursAgo(48),
       repaired_at: hoursAgo(12),
-      maintenance_notes: "Asphalt overlay completed",
-      road_name: "Kokkirakulam Bridge Approach",
-      confidence: 0.81,
+      maintenance_notes: "Sample fixture closed",
+      road_name: "Sample Bridge Approach S07",
+      confidence: 0.77,
       area: 0.15,
       volume: 0.0075,
       cost: 1250,
@@ -265,7 +265,7 @@ function createInitialAlerts(): AlertRecord[] {
     {
       id: 1,
       pothole_id: 101,
-      message: "Critical pothole detected on Tirunelveli High Road, Palayamkottai",
+      message: "Sample fixture: asphalt cavity flagged on Corridor 01 Stretch S02",
       type: "detection",
       read: 0,
       created_at: hoursAgo(1.5),
@@ -273,7 +273,7 @@ function createInitialAlerts(): AlertRecord[] {
     {
       id: 2,
       pothole_id: 102,
-      message: "ESP32-VIB-01 confirmed high vibration anomaly on Trivandrum Road",
+      message: "Sample fixture: sensor peak impact on Corridor 01 Stretch S04",
       type: "detection",
       read: 0,
       created_at: hoursAgo(3),
@@ -281,7 +281,7 @@ function createInitialAlerts(): AlertRecord[] {
     {
       id: 3,
       pothole_id: 104,
-      message: "Critical road hazard near GCE Approach Road, Tirunelveli",
+      message: "Sample fixture: feeder Stretch S06 single-pass vibration event",
       type: "detection",
       read: 0,
       created_at: hoursAgo(9),
@@ -289,7 +289,7 @@ function createInitialAlerts(): AlertRecord[] {
     {
       id: 4,
       pothole_id: 105,
-      message: "South Bypass Road surface repair verified complete",
+      message: "Sample fixture: Stretch S01 marked repaired",
       type: "repair",
       read: 1,
       created_at: hoursAgo(4),
@@ -334,6 +334,9 @@ export async function syncThingSpeak(results = 15): Promise<{
   channel?: Record<string, unknown>;
   feeds: ThingSpeakFeed[];
 }> {
+  if (!THINGSPEAK_CHANNEL_ID) {
+    return { feeds: [] };
+  }
   const state = getState();
   const now = Date.now();
 
@@ -343,7 +346,8 @@ export async function syncThingSpeak(results = 15): Promise<{
 
   const refresh = async () => {
     try {
-      const url = `https://api.thingspeak.com/channels/${THINGSPEAK_CHANNEL_ID}/feeds.json?api_key=${THINGSPEAK_READ_KEY}&results=${Math.max(results, 15)}`;
+      const keyQuery = THINGSPEAK_READ_KEY ? `api_key=${encodeURIComponent(THINGSPEAK_READ_KEY)}&` : "";
+      const url = `https://api.thingspeak.com/channels/${THINGSPEAK_CHANNEL_ID}/feeds.json?${keyQuery}results=${Math.max(results, 15)}`;
       const res = await fetch(url, { next: { revalidate: 0 }, signal: AbortSignal.timeout(1500) });
       if (!res.ok) return;
       const payload = (await res.json()) as {
@@ -369,8 +373,8 @@ export async function syncThingSpeak(results = 15): Promise<{
             id: state.nextSensorId++,
             device_id: "ESP32-VIB-01",
             vibration_level: Math.min(Math.round(f1 * 10) / 10, 4095),
-            lat: lat !== 0 ? lat : 8.6824,
-            lng: lng !== 0 ? lng : 77.7271,
+            lat: lat !== 0 ? lat : null,
+            lng: lng !== 0 ? lng : null,
             timestamp: entry.created_at || new Date().toISOString(),
             pothole_detected: detected ? 1 : 0,
             created_at: entry.created_at || new Date().toISOString(),
@@ -393,10 +397,12 @@ export async function syncThingSpeak(results = 15): Promise<{
 }
 
 export async function getLastThingSpeakEntry(): Promise<ThingSpeakFeed | null> {
+  if (!THINGSPEAK_CHANNEL_ID) return null;
   const { feeds } = await syncThingSpeak(10);
   if (feeds.length > 0) return feeds[feeds.length - 1];
   try {
-    const url = `https://api.thingspeak.com/channels/${THINGSPEAK_CHANNEL_ID}/feeds/last.json?api_key=${THINGSPEAK_READ_KEY}`;
+    const keyQuery = THINGSPEAK_READ_KEY ? `?api_key=${encodeURIComponent(THINGSPEAK_READ_KEY)}` : "";
+    const url = `https://api.thingspeak.com/channels/${THINGSPEAK_CHANNEL_ID}/feeds/last.json${keyQuery}`;
     const res = await fetch(url, { signal: AbortSignal.timeout(4000) });
     if (!res.ok) return null;
     return (await res.json()) as ThingSpeakFeed;

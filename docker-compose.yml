@@ -7,7 +7,7 @@ services:
       - "5001:5001"
     environment:
       - PORT=5001
-      - API_KEY=5HXILJIDPZS4TPPG
+      - API_KEY=${API_KEY:-}
       - FRONTEND_URL=http://localhost:3000
     volumes:
       - backend_data:/app/data
@@ -27,7 +27,7 @@ services:
       - "8000:8000"
     environment:
       - BACKEND_URL=http://backend:5001
-      - API_KEY=5HXILJIDPZS4TPPG
+      - API_KEY=${API_KEY:-}
       - HEADLESS=true
       - MODEL_PATH=best.pt
     depends_on:

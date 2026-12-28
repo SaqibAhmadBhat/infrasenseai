@@ -1,5 +1,5 @@
 import { AlertTriangle, MapPin, Zap, Camera, X } from 'lucide-react';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 
 const severityColors = {
   critical: { bg: 'bg-red-500/15', border: 'border-red-500', text: 'text-red-400', icon: 'text-red-400' },
@@ -15,31 +15,36 @@ const sourceIcons = {
 
 export default function AlertBanner({ alert, onDismiss }) {
   const [visible, setVisible] = useState(false);
+  const dismissRef = useRef(onDismiss);
+  useEffect(() => {
+    dismissRef.current = onDismiss;
+  }, [onDismiss]);
 
   useEffect(() => {
-    if (alert) {
-      setVisible(true);
-      // Play alert sound
-      try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.frequency.value = 880;
-        osc.type = 'sine';
-        gain.gain.value = 0.15;
-        osc.start();
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.4);
-        osc.stop(ctx.currentTime + 0.4);
-      } catch (_) { /* audio not supported */ }
+    if (!alert) return;
+    const rafId = requestAnimationFrame(() => setVisible(true));
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.frequency.value = 880;
+      osc.type = 'sine';
+      gain.gain.value = 0.15;
+      osc.start();
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.4);
+      osc.stop(ctx.currentTime + 0.4);
+    } catch { /* audio not supported */ }
 
-      const timer = setTimeout(() => {
-        setVisible(false);
-        setTimeout(() => onDismiss?.(), 300);
-      }, 8000);
-      return () => clearTimeout(timer);
-    }
+    const timer = setTimeout(() => {
+      setVisible(false);
+      setTimeout(() => dismissRef.current?.(), 300);
+    }, 8000);
+    return () => {
+      cancelAnimationFrame(rafId);
+      clearTimeout(timer);
+    };
   }, [alert]);
 
   if (!alert) return null;

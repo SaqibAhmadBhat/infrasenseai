@@ -438,13 +438,14 @@ header::after {
 <!-- Google Maps -->
 <script>
 // ── CONFIG ────────────────────────────────────────────────
-const THINGSPEAK_READ_KEY = "S0BXAA3VC6Q2Z5S4";
-const CHANNEL_ID          = "3299005";
+const urlParams           = new URLSearchParams(window.location.search);
+const THINGSPEAK_READ_KEY = urlParams.get('readKey') || (typeof localStorage !== 'undefined' ? localStorage.getItem('thingspeak_read_key') : '') || "";
+const CHANNEL_ID          = urlParams.get('channelId') || "3299005";
 const FETCH_RESULTS       = 20;       // how many recent feed entries to pull
 const REFRESH_INTERVAL_MS = 3000;    // 3 seconds
 const POTHOLE_ZOOM        = 17;
-const BACKEND_API_URL     = new URLSearchParams(window.location.search).get('apiUrl') || (window.location.hostname === 'localhost' && window.location.port === '5173' ? "http://localhost:5001" : window.location.origin);
-const BACKEND_API_KEY     = "dev-api-key-2024";
+const BACKEND_API_URL     = urlParams.get('apiUrl') || (window.location.hostname === 'localhost' && window.location.port === '5173' ? "http://localhost:5001" : window.location.origin);
+const BACKEND_API_KEY     = "";
 
 // ── STATE ─────────────────────────────────────────────────
 let map, userMarker, accuracyCircle;

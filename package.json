@@ -6,7 +6,13 @@
     "dev": "node compile-css.js && next dev",
     "build": "node compile-css.js && next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "validate:research": "node scripts/validate-research.mjs",
+    "validate:research:check": "node scripts/validate-research.mjs --check",
+    "check:links": "node scripts/check-links.mjs",
+    "test:node": "node --import ./tests/node-loader.mjs --experimental-strip-types --test tests/workbench.test.mjs",
+    "test:python": "python3 -m unittest discover -s tests -v",
+    "verify": "npm run validate:research:check && npm run check:links && npm run test:python && npm run test:node && npm --prefix frontend run lint && npm run lint && npm run build"
   },
   "dependencies": {
     "clsx": "^2.1.1",

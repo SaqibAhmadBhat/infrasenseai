@@ -9,12 +9,12 @@ services:
       - key: PORT
         value: "5001"
       - key: API_KEY
-        value: "dev-api-key-2024"
+        sync: false
       - key: FRONTEND_URL
         value: "https://infrasenseai.online,https://www.infrasenseai.online"
       - key: THINGSPEAK_CHANNEL_ID
-        value: "3299005"
+        sync: false
       - key: THINGSPEAK_READ_KEY
-        value: "S0BXAA3VC6Q2Z5S4"
+        sync: false
       - key: THINGSPEAK_WRITE_KEY
-        value: "5HXILJIDPZS4TPPG"
+        sync: false

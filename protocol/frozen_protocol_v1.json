@@ -1,0 +1,66 @@
+{
+  "protocol_version": "v1.0-frozen",
+  "frozen_before_test_unblinding": true,
+  "calibration_corridors": ["CORR_CAL"],
+  "test_corridors": ["CORR_T1", "CORR_T2"],
+  "segment_length_m": 100.0,
+  "inspection_budget_per_corridor": 3,
+  "min_passes_for_eligible_segment": 2,
+  "min_passes_for_corroborated_site": 2,
+  "tie_break_order": ["predicted_site_count_desc", "mean_site_score_desc", "segment_id_asc"],
+  "camera": {
+    "allowed_classes": ["pothole", "d40", "d40_pothole"],
+    "conf_threshold": 0.55,
+    "frame_width_px": 1280,
+    "frame_height_px": 720,
+    "fx_px": 920.0,
+    "fy_px": 920.0,
+    "cx_px": 640.0,
+    "cy_px": 360.0,
+    "mount_height_m": 1.85,
+    "pitch_down_deg": 12.0,
+    "lateral_offset_m": 0.0,
+    "horizon_margin_px": 25.0,
+    "min_speed_mps": 1.5,
+    "max_ahead_m": 30.0,
+    "min_ahead_m": 2.0
+  },
+  "vehicle": {
+    "vehicle_type": "two_track_calibrated_corridor_profile",
+    "track_width_m": 2.05,
+    "tire_width_m": 0.28,
+    "wheel_swath_margin_m": 0.14,
+    "wheel_overlap_threshold": 0.35,
+    "cam_to_front_axle_m": 1.2,
+    "axle_spacings_from_front_m": [0.0, 5.4]
+  },
+  "vibration": {
+    "required_unit_calibrated": "g_hp",
+    "impact_threshold_g": 0.45,
+    "max_impact_duration_s": 0.28,
+    "hump_min_duration_s": 0.35,
+    "max_sample_gap_s": 0.25,
+    "timing_tolerance_s": 0.35,
+    "fixed_window_strict_s": 3.0,
+    "cooldown_s": 0.8
+  },
+  "gps": {
+    "max_fix_age_s": 2.0,
+    "max_accuracy_m": 15.0,
+    "invalid_default_coords": [[0.0, 0.0]]
+  },
+  "fusion": {
+    "encounter_merge_time_s": 0.9,
+    "encounter_merge_dist_m": 3.5,
+    "site_cluster_radius_m": 5.0,
+    "site_match_tolerance_m": 8.0,
+    "c_uniform_absent_vib_penalty": 0.30,
+    "d_crossing_vib_support_bonus": 0.22,
+    "d_crossing_absent_vib_penalty": 0.30,
+    "d_bypass_absent_vib_penalty": 0.0,
+    "d_uncertain_absent_vib_penalty": 0.0,
+    "decision_threshold": 0.50,
+    "strict_b_threshold": 0.50,
+    "single_pass_min_score": 0.50
+  }
+}

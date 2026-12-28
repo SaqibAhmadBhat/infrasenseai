@@ -30,7 +30,7 @@ from typing import Optional, Tuple, List, Any, Union, cast
 # ─────────────────────────────────────────────
 #  CONFIGURATION
 # ─────────────────────────────────────────────
-MODEL_PATH: str      = os.getenv("MODEL_PATH", r"G:\iot-hackathone\runs\detect\train5\weights\best.pt")
+MODEL_PATH: str      = os.getenv("MODEL_PATH", "best.pt")
 CAMERA_SOURCE: str   = os.getenv("CAMERA_SOURCE", "0")
 CONF_THRESHOLD: float = 0.6          # Only consider detections above this confidence
 EMA_ALPHA: float      = 0.7          # Smoothing factor (0 = full history, 1 = no smoothing)
@@ -213,12 +213,18 @@ def draw_hud(frame: Any, fps: float, tracker: PotholeTracker) -> Any:
 #  MAIN DETECTION LOOP
 # ─────────────────────────────────────────────
 def main() -> None:
+    from model_utils import select_best_pothole_detection, validate_pothole_model
+
     print(f"Loading model: {MODEL_PATH}")
     if not os.path.exists(MODEL_PATH):
-        print(f"ERROR: Model not found at {MODEL_PATH}")
+        print(f"ERROR: Model unavailable — file not found at {MODEL_PATH}")
         return
 
     model: Any = YOLO(MODEL_PATH)
+    ok, _cls_ids, reason = validate_pothole_model(model)
+    if not ok:
+        print(f"ERROR: {reason}")
+        return
 
     # Warm-up
     dummy: Any = np.zeros((IMG_SIZE, IMG_SIZE, 3), dtype=np.uint8)
@@ -286,28 +292,20 @@ def main() -> None:
         # ── Run YOLOv8 ──
         results: Any = model(inf_frame, conf=CONF_THRESHOLD, verbose=False)
 
-        # ── Find best detection ──
-        best_box: Optional[Tuple[float, float, float, float]] = None
-        best_conf: float = 0.0
-        detected: bool = False
-
+        all_boxes: List[Any] = []
         for r in results:
-            if not hasattr(r, 'boxes') or r.boxes is None:
-                continue
-            for box in r.boxes:
-                conf_val: float = float(box.conf[0])
-                if conf_val >= CONF_THRESHOLD and conf_val > best_conf:
-                    detected = True
-                    best_conf = conf_val
-                    # Scale bounding box from inference size back to frame size
-                    xyxy: List[float] = box.xyxy[0].tolist()
-                    bx1: float = float(xyxy[0])
-                    by1: float = float(xyxy[1])
-                    bx2: float = float(xyxy[2])
-                    by2: float = float(xyxy[3])
-                    scale_x: float = frame.shape[1] / IMG_SIZE
-                    scale_y: float = frame.shape[0] / IMG_SIZE
-                    best_box = (bx1 * scale_x, by1 * scale_y, bx2 * scale_x, by2 * scale_y)
+            if hasattr(r, 'boxes') and r.boxes is not None:
+                all_boxes.extend(list(r.boxes))
+
+        picked = select_best_pothole_detection(all_boxes, getattr(model, "names", {}), conf_threshold=CONF_THRESHOLD)
+        best_box: Optional[Tuple[float, float, float, float]] = None
+        best_conf: float = float(picked["confidence"])
+        detected: bool = bool(picked["detected"])
+        if detected and picked["bbox_xyxy"] is not None:
+            bx1, by1, bx2, by2 = picked["bbox_xyxy"]
+            scale_x: float = frame.shape[1] / IMG_SIZE
+            scale_y: float = frame.shape[0] / IMG_SIZE
+            best_box = (bx1 * scale_x, by1 * scale_y, bx2 * scale_x, by2 * scale_y)
 
         # ── Feed tracker (multi-frame confirmation + EMA smoothing) ──
         just_confirmed: bool = tracker.feed(detected, best_box, best_conf)

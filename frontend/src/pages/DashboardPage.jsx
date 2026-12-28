@@ -9,24 +9,28 @@ import { useAuth } from '../context/AuthContext';
 export default function DashboardPage({ potholes }) {
   const { user } = useAuth();
   const [stats, setStats] = useState(null);
-  const [loading, setLoading] = useState(true);
 
-  const fetchStats = async () => {
-    try {
-      const response = await analyticsAPI.getStats({ state: user?.state, district: user?.district });
-      setStats(response.data.data);
-    } catch (err) {
-      console.error('Failed to fetch stats:', err);
-    } finally {
-      setLoading(false);
-    }
-  };
+  const userState = user?.state;
+  const userDistrict = user?.district;
 
   useEffect(() => {
-    fetchStats();
-    const interval = setInterval(fetchStats, 10000); // Auto-refresh every 10s
-    return () => clearInterval(interval);
-  }, [user?.state, user?.district]);
+    let active = true;
+    const loadStats = async () => {
+      try {
+        const response = await analyticsAPI.getStats({ state: userState, district: userDistrict });
+        if (active) setStats(response.data.data);
+      } catch (err) {
+        console.error('Failed to fetch stats:', err);
+      }
+    };
+    const timer = setTimeout(loadStats, 0);
+    const interval = setInterval(loadStats, 10000); // Auto-refresh every 10s
+    return () => {
+      active = false;
+      clearTimeout(timer);
+      clearInterval(interval);
+    };
+  }, [userState, userDistrict]);
 
   return (
     <div className="space-y-6 animate-fade-in">
