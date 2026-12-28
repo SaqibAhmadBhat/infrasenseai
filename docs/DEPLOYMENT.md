@@ -16,7 +16,7 @@ This document outlines the manual, step-by-step process required to deploy the I
 3. Do not initialize with a README, `.gitignore`, or license, as these are already in the project.
 
 ### STEP 2: Push the Project to GitHub
-Open your terminal in the project root directory (`/Users/saqibahmadbhat/Desktop/infrasenceai website`) and run:
+Open your terminal in the repository root and run:
 ```bash
 git init
 git add .

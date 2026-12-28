@@ -1,57 +1,42 @@
 import { createContext, useContext, useState, useEffect } from 'react';
+import { authAPI } from '../services/api';
 
 const AuthContext = createContext();
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const useAuth = () => useContext(AuthContext);
 
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  // Simulated Database for Users
+  // Local browser demo registry for citizen/offline preview sessions
   const [usersDb, setUsersDb] = useState([]);
 
   useEffect(() => {
-    // Load existing session and users database
-    const storedSession = localStorage.getItem('auth_session');
-    if (storedSession) setUser(JSON.parse(storedSession));
-    
-    const rawUsers = localStorage.getItem('app_users_db');
-    let parsedUsers = rawUsers ? JSON.parse(rawUsers) : [];
-
-    // Auto-approve all pending admins
-    let changed = false;
-    parsedUsers = parsedUsers.map(u => {
-      if (u.role === 'admin' && u.status !== 'active') {
-        changed = true;
-        return { ...u, status: 'active' };
+    try {
+      const storedSession = localStorage.getItem('auth_session');
+      if (storedSession) {
+        const parsed = JSON.parse(storedSession);
+        if (parsed && typeof parsed === 'object') setUser(parsed);
       }
-      return u;
-    });
-
-    // Ensure admin@gmail.com is registered and approved
-    if (!parsedUsers.find(u => u.email === 'admin@gmail.com' && u.role === 'admin')) {
-      parsedUsers.push({
-        role: 'admin',
-        email: 'admin@gmail.com',
-        password: '123456',
-        state: 'Tamil Nadu',
-        district: 'Tirunelveli',
-        username: 'admin',
-        status: 'active',
-      });
-      changed = true;
+      const rawUsers = localStorage.getItem('app_users_db');
+      const parsedUsers = rawUsers ? JSON.parse(rawUsers) : [];
+      if (Array.isArray(parsedUsers)) {
+        // Purge any legacy client-seeded default admin accounts
+        const cleaned = parsedUsers.filter((u) => u && u.email !== 'admin@gmail.com');
+        if (cleaned.length !== parsedUsers.length) {
+          localStorage.setItem('app_users_db', JSON.stringify(cleaned));
+        }
+        setUsersDb(cleaned);
+      }
+    } catch {
+      void 0;
+    } finally {
+      setLoading(false);
     }
-
-    if (changed || !rawUsers) {
-      localStorage.setItem('app_users_db', JSON.stringify(parsedUsers));
-    }
-    setUsersDb(parsedUsers);
-    
-    setLoading(false);
   }, []);
 
-  // Internal helper to save users
   const saveUserToDb = (newUser) => {
     const updated = [...usersDb, newUser];
     setUsersDb(updated);
@@ -59,24 +44,38 @@ export const AuthProvider = ({ children }) => {
     return newUser;
   };
 
-  // Login via explicit email/password check
-  const loginWithCredentials = (email, password, expectedRole) => {
-    // Expected role from UI for Citizen is 'citizen', but DB uses 'user'
-    const dbRole = expectedRole === 'citizen' ? 'user' : expectedRole;
-
-    // SuperAdmin bypass
-    if (expectedRole === 'admin' && email === 'admin' && password === 'admin123') {
-      const session = { role: 'admin', state: '', district: '', email: 'admin@system.local', username: 'SuperAdmin', superadmin: true };
-      localStorage.setItem('auth_session', JSON.stringify(session));
-      setUser(session);
-      return { success: true };
+  // Staff logins authenticate against `/api/auth/login` with server-side credentials.
+  // Self-registered citizen evaluation profiles are stored locally in the browser only.
+  const loginWithCredentials = async (email, password, expectedRole) => {
+    if (expectedRole === 'admin') {
+      try {
+        const res = await authAPI.login({ username: email, password });
+        if (res.data?.success && res.data?.user) {
+          const session = {
+            ...res.data.user,
+            role: 'admin',
+            superadmin: true,
+            demo: false,
+            status: 'active',
+          };
+          localStorage.setItem('auth_session', JSON.stringify(session));
+          setUser(session);
+          return { success: true };
+        }
+      } catch (err) {
+        const msg = err?.response?.data?.error || 'Invalid operator credentials or server authentication disabled.';
+        return { success: false, error: msg };
+      }
     }
 
-    const found = usersDb.find(u => u.email === email && u.password === password && u.role === dbRole);
-    if (!found) return { success: false, error: 'Invalid credentials or wrong role tab.' };
+    const dbRole = expectedRole === 'citizen' ? 'user' : expectedRole;
+    const found = usersDb.find((u) => u.email === email && u.password === password && u.role === dbRole);
+    if (!found) {
+      return { success: false, error: 'Invalid credentials or unregistered citizen evaluation profile.' };
+    }
 
-    const session = { ...found, status: 'active' };
-    delete session.password; // don't store plain pass
+    const session = { ...found, demo: false, status: 'active' };
+    delete session.password;
     localStorage.setItem('auth_session', JSON.stringify(session));
     setUser(session);
     return { success: true };
@@ -130,19 +129,15 @@ export const AuthProvider = ({ children }) => {
     localStorage.setItem('app_users_db', JSON.stringify(updated));
   };
 
-  // Maintain original functions just in case for older code, but redirect them to new session logic
-  const loginAdmin = (state, district) => {
-    // Handled by loginWithCredentials now, but kept for safe fallback if needed
-  };
+  // Reserved helpers for potential geolocation/admin callbacks
+  const loginAdmin = () => {};
 
-  const loginUser = (state, district, email) => {
-    // Geolocation fallback
-  };
+  const loginUser = () => {};
 
   const loginDemo = (portal = 'admin') => {
     const session = portal === 'citizen'
-      ? { role: 'user', name: 'Demo Citizen', email: 'citizen@infrasenseai.online', username: 'Demo Citizen', state: 'Tamil Nadu', district: 'Tirunelveli', status: 'active' }
-      : { role: 'admin', state: '', district: '', email: 'admin@infrasenseai.online', username: 'SuperAdmin', superadmin: true };
+      ? { role: 'user', name: 'Demo Citizen', email: 'citizen@infrasenseai.online', username: 'Demo Citizen', state: 'Tamil Nadu', district: 'Kanniyakumari', demo: true, status: 'active' }
+      : { role: 'admin', state: '', district: '', email: 'demo@infrasenseai.online', username: 'Read-Only Preview', superadmin: true, demo: true, status: 'active' };
     localStorage.setItem('auth_session', JSON.stringify(session));
     setUser(session);
     return { success: true };
@@ -151,6 +146,7 @@ export const AuthProvider = ({ children }) => {
   const logout = () => {
     localStorage.removeItem('auth_session');
     setUser(null);
+    authAPI.logout().catch(() => {});
     if (window.location.pathname !== '/') {
       window.history.replaceState(null, '', '/');
       window.dispatchEvent(new PopStateEvent('popstate'));

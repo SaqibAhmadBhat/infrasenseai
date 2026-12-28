@@ -87,14 +87,10 @@ export default function AboutPage() {
               InfraSense AI is built within an academic engineering ecosystem, focusing on rigorous R&D before commercial scaling.
             </p>
             
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 text-left max-w-2xl mx-auto">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 text-left max-w-3xl mx-auto">
               <div className="p-5 bg-muted/50 border border-border/50 rounded-xl">
                 <div className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground mb-1.5">Institution</div>
                 <div className="font-semibold">{companyData.institution.name}</div>
-              </div>
-              <div className="p-5 bg-muted/50 border border-border/50 rounded-xl">
-                <div className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground mb-1.5">Faculty Mentor</div>
-                <div className="font-semibold">{companyData.institution.mentor}</div>
               </div>
               <div className="p-5 bg-muted/50 border border-border/50 rounded-xl">
                 <div className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground mb-1.5">Incubation Forum</div>

@@ -1,0 +1,326 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>Simulated Corridor 1 (Northbound 800 m) — Wheel-aware fusion (SIMULATED_CORRIDOR)</name>
+    <description>Method: Wheel-aware fusion | Sample Date: 2026-12-11 (Synthetic Sample) | Units: m, deg, g | Note: Simulated and annotated example records only.</description>
+    <Folder>
+      <name>Selected Stretches (3)</name>
+    <Placemark>
+      <name>SIM1-NB-S02 (Rank #1)</name>
+      <description>SIMULATED_CORRIDOR | NB | Length: 100.1 m | Sample width: 7.2 m | Coverage: 100% | Passes: 3 | Status: Selected (Top-3 Inspection Budget)</description>
+      <ExtendedData>
+        <Data name="corridorId"><value>CORR-SIM-01</value></Data>
+        <Data name="segmentId"><value>SIM1-NB-S02</value></Data>
+        <Data name="methodId"><value>D_fusion_wheel_path</value></Data>
+        <Data name="lengthM"><value>100.1</value></Data>
+        <Data name="sampleWidthM"><value>7.2</value></Data>
+        <Data name="widthBasis"><value>Sample lane width from calibrated camera projection (fx=920 px, h=1.85 m, pitch=12 deg)</value></Data>
+        <Data name="coveragePct"><value>100</value></Data>
+        <Data name="passCount"><value>3</value></Data>
+        <Data name="reviewStatus"><value>Selected (Top-3 Inspection Budget)</value></Data>
+        <Data name="provenance"><value>SIMULATED_CORRIDOR</value></Data>
+        <Data name="sampleDate"><value>2026-12-11 (Synthetic Sample)</value></Data>
+        <Data name="measuredFieldYield"><value>missing</value></Data>
+      </ExtendedData>
+      <LineString>
+        <tessellate>1</tessellate>
+        <coordinates>77.412000,8.181899,0 77.412000,8.182124,0 77.412000,8.182349,0 77.412000,8.182574,0 77.412000,8.182799,0</coordinates>
+      </LineString>
+    </Placemark>
+    <Placemark>
+      <name>SIM1-NB-S04 (Rank #2)</name>
+      <description>SIMULATED_CORRIDOR | NB | Length: 100 m | Sample width: 7 m | Coverage: 100% | Passes: 3 | Status: Selected (Top-3 Inspection Budget)</description>
+      <ExtendedData>
+        <Data name="corridorId"><value>CORR-SIM-01</value></Data>
+        <Data name="segmentId"><value>SIM1-NB-S04</value></Data>
+        <Data name="methodId"><value>D_fusion_wheel_path</value></Data>
+        <Data name="lengthM"><value>100</value></Data>
+        <Data name="sampleWidthM"><value>7</value></Data>
+        <Data name="widthBasis"><value>Sample lane width from calibrated camera projection (fx=920 px, h=1.85 m, pitch=12 deg)</value></Data>
+        <Data name="coveragePct"><value>100</value></Data>
+        <Data name="passCount"><value>3</value></Data>
+        <Data name="reviewStatus"><value>Selected (Top-3 Inspection Budget)</value></Data>
+        <Data name="provenance"><value>SIMULATED_CORRIDOR</value></Data>
+        <Data name="sampleDate"><value>2026-12-11 (Synthetic Sample)</value></Data>
+        <Data name="measuredFieldYield"><value>missing</value></Data>
+      </ExtendedData>
+      <LineString>
+        <tessellate>1</tessellate>
+        <coordinates>77.412000,8.183698,0 77.412000,8.183923,0 77.412000,8.184148,0 77.412000,8.184372,0 77.412000,8.184597,0</coordinates>
+      </LineString>
+    </Placemark>
+    <Placemark>
+      <name>SIM1-NB-S06 (Rank #3)</name>
+      <description>SIMULATED_CORRIDOR | NB | Length: 100.1 m | Sample width: 6.8 m | Coverage: 98.8% | Passes: 2 | Status: Selected (Top-3 Inspection Budget)</description>
+      <ExtendedData>
+        <Data name="corridorId"><value>CORR-SIM-01</value></Data>
+        <Data name="segmentId"><value>SIM1-NB-S06</value></Data>
+        <Data name="methodId"><value>D_fusion_wheel_path</value></Data>
+        <Data name="lengthM"><value>100.1</value></Data>
+        <Data name="sampleWidthM"><value>6.8</value></Data>
+        <Data name="widthBasis"><value>Sample lane width from calibrated camera projection (fx=920 px, h=1.85 m, pitch=12 deg)</value></Data>
+        <Data name="coveragePct"><value>98.8</value></Data>
+        <Data name="passCount"><value>2</value></Data>
+        <Data name="reviewStatus"><value>Selected (Top-3 Inspection Budget)</value></Data>
+        <Data name="provenance"><value>SIMULATED_CORRIDOR</value></Data>
+        <Data name="sampleDate"><value>2026-12-11 (Synthetic Sample)</value></Data>
+        <Data name="measuredFieldYield"><value>missing</value></Data>
+      </ExtendedData>
+      <LineString>
+        <tessellate>1</tessellate>
+        <coordinates>77.412000,8.185496,0 77.412000,8.185721,0 77.412000,8.185946,0 77.412000,8.186171,0 77.412000,8.186396,0</coordinates>
+      </LineString>
+    </Placemark>
+    </Folder>
+    <Folder>
+      <name>Defects &amp; Roadside Assets</name>
+    <Placemark>
+      <name>SIM1-E02: Pothole</name>
+      <description>SIMULATED_CORRIDOR | active_class | Passes: 3 | Peak accel: 1.31 g | Depth: unmeasured (null) | Status: Corroborated (Crossing)</description>
+      <ExtendedData>
+        <Data name="featureId"><value>SIM1-E02</value></Data>
+        <Data name="segmentId"><value>SIM1-NB-S02</value></Data>
+        <Data name="category"><value>defect</value></Data>
+        <Data name="featureType"><value>Pothole</value></Data>
+        <Data name="implementationStatus"><value>active_class</value></Data>
+        <Data name="wheelPathCase"><value>LIKELY_CROSSING</value></Data>
+        <Data name="cameraScore"><value>0.78</value></Data>
+        <Data name="peakAccelG"><value>1.31</value></Data>
+        <Data name="depthMm"><value>unmeasured</value></Data>
+        <Data name="provenance"><value>SIMULATED_CORRIDOR</value></Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>77.412000,8.182124,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>SIM1-E03: Pothole</name>
+      <description>SIMULATED_CORRIDOR | active_class | Passes: 3 | Peak accel: 1.18 g | Depth: unmeasured (null) | Status: Corroborated (Crossing)</description>
+      <ExtendedData>
+        <Data name="featureId"><value>SIM1-E03</value></Data>
+        <Data name="segmentId"><value>SIM1-NB-S02</value></Data>
+        <Data name="category"><value>defect</value></Data>
+        <Data name="featureType"><value>Pothole</value></Data>
+        <Data name="implementationStatus"><value>active_class</value></Data>
+        <Data name="wheelPathCase"><value>LIKELY_CROSSING</value></Data>
+        <Data name="cameraScore"><value>0.79</value></Data>
+        <Data name="peakAccelG"><value>1.18</value></Data>
+        <Data name="depthMm"><value>unmeasured</value></Data>
+        <Data name="provenance"><value>SIMULATED_CORRIDOR</value></Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>77.412000,8.182277,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>SIM1-E04: Pothole</name>
+      <description>SIMULATED_CORRIDOR | active_class | Passes: 3 | Peak accel: 0.12 g | Depth: unmeasured (null) | Status: Signature Bypass Example</description>
+      <ExtendedData>
+        <Data name="featureId"><value>SIM1-E04</value></Data>
+        <Data name="segmentId"><value>SIM1-NB-S02</value></Data>
+        <Data name="category"><value>defect</value></Data>
+        <Data name="featureType"><value>Pothole</value></Data>
+        <Data name="implementationStatus"><value>active_class</value></Data>
+        <Data name="wheelPathCase"><value>LIKELY_BYPASS</value></Data>
+        <Data name="cameraScore"><value>0.70</value></Data>
+        <Data name="peakAccelG"><value>0.12</value></Data>
+        <Data name="depthMm"><value>unmeasured</value></Data>
+        <Data name="provenance"><value>SIMULATED_CORRIDOR</value></Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>77.412000,8.182511,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>SIM1-E05: Pothole</name>
+      <description>SIMULATED_CORRIDOR | active_class | Passes: 3 | Peak accel: 0.12 g | Depth: unmeasured (null) | Status: Corroborated Bypass</description>
+      <ExtendedData>
+        <Data name="featureId"><value>SIM1-E05</value></Data>
+        <Data name="segmentId"><value>SIM1-NB-S04</value></Data>
+        <Data name="category"><value>defect</value></Data>
+        <Data name="featureType"><value>Pothole</value></Data>
+        <Data name="implementationStatus"><value>active_class</value></Data>
+        <Data name="wheelPathCase"><value>LIKELY_BYPASS</value></Data>
+        <Data name="cameraScore"><value>0.71</value></Data>
+        <Data name="peakAccelG"><value>0.12</value></Data>
+        <Data name="depthMm"><value>unmeasured</value></Data>
+        <Data name="provenance"><value>SIMULATED_CORRIDOR</value></Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>77.412000,8.183878,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>SIM1-E06: Pothole</name>
+      <description>SIMULATED_CORRIDOR | active_class | Passes: 3 | Peak accel: 0.14 g | Depth: unmeasured (null) | Status: Corroborated Bypass</description>
+      <ExtendedData>
+        <Data name="featureId"><value>SIM1-E06</value></Data>
+        <Data name="segmentId"><value>SIM1-NB-S04</value></Data>
+        <Data name="category"><value>defect</value></Data>
+        <Data name="featureType"><value>Pothole</value></Data>
+        <Data name="implementationStatus"><value>active_class</value></Data>
+        <Data name="wheelPathCase"><value>LIKELY_BYPASS</value></Data>
+        <Data name="cameraScore"><value>0.69</value></Data>
+        <Data name="peakAccelG"><value>0.14</value></Data>
+        <Data name="depthMm"><value>unmeasured</value></Data>
+        <Data name="provenance"><value>SIMULATED_CORRIDOR</value></Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>77.412000,8.184165,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>SIM1-E07: Pothole</name>
+      <description>SIMULATED_CORRIDOR | active_class | Passes: 3 | Peak accel: 0.11 g | Depth: unmeasured (null) | Status: Corroborated Bypass</description>
+      <ExtendedData>
+        <Data name="featureId"><value>SIM1-E07</value></Data>
+        <Data name="segmentId"><value>SIM1-NB-S04</value></Data>
+        <Data name="category"><value>defect</value></Data>
+        <Data name="featureType"><value>Pothole</value></Data>
+        <Data name="implementationStatus"><value>active_class</value></Data>
+        <Data name="wheelPathCase"><value>LIKELY_BYPASS</value></Data>
+        <Data name="cameraScore"><value>0.67</value></Data>
+        <Data name="peakAccelG"><value>0.11</value></Data>
+        <Data name="depthMm"><value>unmeasured</value></Data>
+        <Data name="provenance"><value>SIMULATED_CORRIDOR</value></Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>77.412000,8.184453,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>SIM1-E09: Pothole</name>
+      <description>SIMULATED_CORRIDOR | active_class | Passes: 3 | Peak accel: missing | Depth: unmeasured (null) | Status: Parity Fallback Preserved</description>
+      <ExtendedData>
+        <Data name="featureId"><value>SIM1-E09</value></Data>
+        <Data name="segmentId"><value>SIM1-NB-S06</value></Data>
+        <Data name="category"><value>defect</value></Data>
+        <Data name="featureType"><value>Pothole</value></Data>
+        <Data name="implementationStatus"><value>active_class</value></Data>
+        <Data name="wheelPathCase"><value>UNCERTAIN_PATH_OR_TELEMETRY</value></Data>
+        <Data name="cameraScore"><value>0.68</value></Data>
+        <Data name="peakAccelG"><value>missing</value></Data>
+        <Data name="depthMm"><value>unmeasured</value></Data>
+        <Data name="provenance"><value>SIMULATED_CORRIDOR</value></Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>77.412000,8.185811,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>SIM1-E10: Pothole</name>
+      <description>SIMULATED_CORRIDOR | active_class | Passes: 2 | Peak accel: 1.09 g | Depth: unmeasured (null) | Status: Corroborated (Crossing)</description>
+      <ExtendedData>
+        <Data name="featureId"><value>SIM1-E10</value></Data>
+        <Data name="segmentId"><value>SIM1-NB-S06</value></Data>
+        <Data name="category"><value>defect</value></Data>
+        <Data name="featureType"><value>Pothole</value></Data>
+        <Data name="implementationStatus"><value>active_class</value></Data>
+        <Data name="wheelPathCase"><value>LIKELY_CROSSING</value></Data>
+        <Data name="cameraScore"><value>0.76</value></Data>
+        <Data name="peakAccelG"><value>1.09</value></Data>
+        <Data name="depthMm"><value>unmeasured</value></Data>
+        <Data name="provenance"><value>SIMULATED_CORRIDOR</value></Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>77.412000,8.186144,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>SIM1-A01: Crack</name>
+      <description>ANNOTATED_EXAMPLE | annotated_example | Passes: 2 | Peak accel: 0.14 g | Depth: unmeasured (null) | Status: Annotated Example</description>
+      <ExtendedData>
+        <Data name="featureId"><value>SIM1-A01</value></Data>
+        <Data name="segmentId"><value>SIM1-NB-S02</value></Data>
+        <Data name="category"><value>defect</value></Data>
+        <Data name="featureType"><value>Crack</value></Data>
+        <Data name="implementationStatus"><value>annotated_example</value></Data>
+        <Data name="wheelPathCase"><value>LIKELY_BYPASS</value></Data>
+        <Data name="cameraScore"><value>0.66</value></Data>
+        <Data name="peakAccelG"><value>0.14</value></Data>
+        <Data name="depthMm"><value>unmeasured</value></Data>
+        <Data name="provenance"><value>ANNOTATED_EXAMPLE</value></Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>77.412000,8.182619,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>SIM1-A04: Bus stop</name>
+      <description>ANNOTATED_EXAMPLE | road_asset_example | Passes: 3 | Peak accel: missing | Depth: unmeasured (null) | Status: Asset Inventory Example</description>
+      <ExtendedData>
+        <Data name="featureId"><value>SIM1-A04</value></Data>
+        <Data name="segmentId"><value>SIM1-NB-S02</value></Data>
+        <Data name="category"><value>road_asset</value></Data>
+        <Data name="featureType"><value>Bus stop</value></Data>
+        <Data name="implementationStatus"><value>road_asset_example</value></Data>
+        <Data name="wheelPathCase"><value>UNCERTAIN_PATH_OR_TELEMETRY</value></Data>
+        <Data name="cameraScore"><value>0.88</value></Data>
+        <Data name="peakAccelG"><value>missing</value></Data>
+        <Data name="depthMm"><value>unmeasured</value></Data>
+        <Data name="provenance"><value>ANNOTATED_EXAMPLE</value></Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>77.412000,8.182034,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>SIM1-A05: Streetlight</name>
+      <description>ANNOTATED_EXAMPLE | road_asset_example | Passes: 3 | Peak accel: missing | Depth: unmeasured (null) | Status: Asset Inventory Example</description>
+      <ExtendedData>
+        <Data name="featureId"><value>SIM1-A05</value></Data>
+        <Data name="segmentId"><value>SIM1-NB-S04</value></Data>
+        <Data name="category"><value>road_asset</value></Data>
+        <Data name="featureType"><value>Streetlight</value></Data>
+        <Data name="implementationStatus"><value>road_asset_example</value></Data>
+        <Data name="wheelPathCase"><value>UNCERTAIN_PATH_OR_TELEMETRY</value></Data>
+        <Data name="cameraScore"><value>0.85</value></Data>
+        <Data name="peakAccelG"><value>missing</value></Data>
+        <Data name="depthMm"><value>unmeasured</value></Data>
+        <Data name="provenance"><value>ANNOTATED_EXAMPLE</value></Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>77.412000,8.183806,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>SIM1-A06: Drain</name>
+      <description>ANNOTATED_EXAMPLE | road_asset_example | Passes: 3 | Peak accel: missing | Depth: unmeasured (null) | Status: Asset Inventory Example</description>
+      <ExtendedData>
+        <Data name="featureId"><value>SIM1-A06</value></Data>
+        <Data name="segmentId"><value>SIM1-NB-S06</value></Data>
+        <Data name="category"><value>road_asset</value></Data>
+        <Data name="featureType"><value>Drain</value></Data>
+        <Data name="implementationStatus"><value>road_asset_example</value></Data>
+        <Data name="wheelPathCase"><value>UNCERTAIN_PATH_OR_TELEMETRY</value></Data>
+        <Data name="cameraScore"><value>0.82</value></Data>
+        <Data name="peakAccelG"><value>missing</value></Data>
+        <Data name="depthMm"><value>unmeasured</value></Data>
+        <Data name="provenance"><value>ANNOTATED_EXAMPLE</value></Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>77.412000,8.185586,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>SIM1-A07: Road sign</name>
+      <description>ANNOTATED_EXAMPLE | road_asset_example | Passes: 3 | Peak accel: missing | Depth: unmeasured (null) | Status: Asset Inventory Example</description>
+      <ExtendedData>
+        <Data name="featureId"><value>SIM1-A07</value></Data>
+        <Data name="segmentId"><value>SIM1-NB-S02</value></Data>
+        <Data name="category"><value>road_asset</value></Data>
+        <Data name="featureType"><value>Road sign</value></Data>
+        <Data name="implementationStatus"><value>road_asset_example</value></Data>
+        <Data name="wheelPathCase"><value>UNCERTAIN_PATH_OR_TELEMETRY</value></Data>
+        <Data name="cameraScore"><value>0.91</value></Data>
+        <Data name="peakAccelG"><value>missing</value></Data>
+        <Data name="depthMm"><value>unmeasured</value></Data>
+        <Data name="provenance"><value>ANNOTATED_EXAMPLE</value></Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>77.412000,8.182394,0</coordinates>
+      </Point>
+    </Placemark>
+    </Folder>
+  </Document>
+</kml>

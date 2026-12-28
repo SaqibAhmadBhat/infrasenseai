@@ -1,7 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createPothole } from "@/lib/roadTelemetryStore";
+import { isAuthorizedForWrite } from "@/lib/serverAuth";
 
 export async function POST(req: NextRequest) {
+  if (!isAuthorizedForWrite(req)) {
+    return NextResponse.json(
+      { error: "Unauthorized: read-only evaluation mode cannot write operational records." },
+      { status: 401 }
+    );
+  }
   try {
     const body = await req.json();
     if (body.lat === undefined || body.lat === null || body.lng === undefined || body.lng === null) {

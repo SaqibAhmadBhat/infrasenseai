@@ -151,6 +151,5 @@ export function useWebSocket(user) {
     notifications,
     clearNotifications,
     on,
-    socket: socketRef.current,
   };
 }

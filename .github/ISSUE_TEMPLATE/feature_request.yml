@@ -1,0 +1,18 @@
+name: Feature or field-data enhancement
+description: Suggest an improvement to corridor scoring, Tamil localization, or sensor ingestion
+title: "[Enhancement]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Problem and proposed change
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Verification or field data plan
+      description: Explain how the improvement can be verified offline or in paired corridor trials.
+    validations:
+      required: false

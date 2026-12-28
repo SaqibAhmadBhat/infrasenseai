@@ -72,7 +72,7 @@ export default function RoadmapPreview() {
             { label: "Paying Customers", value: "0",            note: "Pre-revenue" },
             { label: "External Pilots",  value: "0",            note: "Pre-pilot"   },
             { label: "Revenue",          value: "₹0",           note: "Bootstrapped"},
-            { label: "Funding Ask",      value: "₹15 Lakh",     note: "Seed target" },
+            { label: "Current Stage",    value: "Validation",   note: "Offline benchmark" },
           ].map(m => (
             <div key={m.label}>
               <div className="text-2xl font-bold font-mono text-foreground">{m.value}</div>

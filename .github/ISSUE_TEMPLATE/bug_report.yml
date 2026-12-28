@@ -1,0 +1,31 @@
+name: Bug report
+description: Report a bug in the road survey workbench, AI detector, or geospatial exports
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected Area
+      options:
+        - "/demo Road Survey Workbench"
+        - "/research Provenance & Tables"
+        - "GeoJSON / KML / KMZ / PDF Exports"
+        - "AI Service (Python / YOLO)"
+        - "Portal App (/app)"
+        - "Hardware / ESP32 Logger"
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: Share browser, viewport width, route, or command used.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs actual behavior
+    validations:
+      required: true

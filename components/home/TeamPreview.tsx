@@ -39,11 +39,8 @@ export default function TeamPreview() {
               <div className="text-sm font-semibold text-foreground mb-1">
                 Government College of Engineering, Tirunelveli
               </div>
-              <div className="text-xs text-muted-foreground mb-1">
-                Incubated by <span className="text-foreground-dim font-medium">GCE TIRUNELVELI Incubation Forum</span> · CIN:U88900TN2026NPL195679
-              </div>
               <div className="text-xs text-muted-foreground mb-3">
-                Faculty Mentor: Prof. G. Sona
+                Incubated by <span className="text-foreground-dim font-medium">GCE TIRUNELVELI Incubation Forum</span> · CIN:U88900TN2026NPL195679
               </div>
               <div className="status-pill status-pill-prototype text-[9px] w-fit">
                 Working Prototype · Academic Origin

@@ -26,7 +26,7 @@ import { useNearbyAlerts } from './hooks/useNearbyAlerts';
 
 function AppContent() {
   const { user, loading } = useAuth();
-  const { isConnected, lastSensorData, lastAlert, notifications, clearNotifications, on } = useWebSocket(user);
+  const { isConnected, lastSensorData, notifications, clearNotifications, on } = useWebSocket(user);
 
   // Pass user's state and district to the potholes hook so it can filter
   const { potholes, refetch, addPothole, updatePothole } = usePotholes({ state: user?.state, district: user?.district });

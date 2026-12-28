@@ -1,0 +1,245 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectName": "InfraSense AI",
+  "challengeTrack": "KKH-18 Smartphone-Based AI Road Survey",
+  "headline": "Three inspections per corridor reached 8 of 10 reference sites in each simulation.",
+  "summaryStatement": "Public camera rankings invert across datasets, a fixed accelerometer threshold shows near-zero separation around button presses, and wheel-aware fusion matches repeated vision on three-inspection simulation yield while avoiding false immediate alerts at the cost of fewer immediate detections.",
+  "cameraEvaluation": {
+    "provenanceLabel": "Public benchmark (static test splits)",
+    "totalImages": 1299,
+    "totalAnnotatedBoxes": 500,
+    "confidenceThreshold": 0.25,
+    "iouThreshold": 0.5,
+    "latencyPlatform": "Apple M4 CPU (median single-image ONNX forward pass; excludes frame decode, preprocessing, sensor fusion, and alert delivery; not smartphone latency)",
+    "splits": [
+      {
+        "id": "Chitholian",
+        "label": "Chitholian",
+        "images": 133,
+        "annotatedBoxes": 299,
+        "imagesWithoutTargetLabel": 0,
+        "note": "Close-up pothole frames."
+      },
+      {
+        "id": "RDD_2022India",
+        "label": "RDD_2022India",
+        "images": 1166,
+        "annotatedBoxes": 201,
+        "imagesWithoutTargetLabel": 1017,
+        "note": "D40_pothole labels across road-view frames; 1,017 images lack a D40 label (a missing label does not prove a clean road)."
+      }
+    ],
+    "results": [
+      {
+        "split": "Chitholian",
+        "detector": "RF-DETR Nano v4",
+        "hits": 198,
+        "labels": 299,
+        "precisionPct": 71.48,
+        "recallPct": 66.22,
+        "ap50Pct": 69.31,
+        "ap50Display": "69.31",
+        "ap5095Pct": 38.46,
+        "ap5095Display": "38.46",
+        "medianMs": 119.26,
+        "overlapCaveat": null
+      },
+      {
+        "split": "Chitholian",
+        "detector": "YOLOv8s vinothvikas",
+        "hits": 1,
+        "labels": 299,
+        "precisionPct": 33.33,
+        "recallPct": 0.33,
+        "ap50Pct": 3.10,
+        "ap50Display": "3.10",
+        "ap5095Pct": 1.23,
+        "ap5095Display": "1.23",
+        "medianMs": 92.65,
+        "overlapCaveat": null
+      },
+      {
+        "split": "Chitholian",
+        "detector": "YOLOv8s peterhdd",
+        "hits": 132,
+        "labels": 299,
+        "precisionPct": 48.89,
+        "recallPct": 44.15,
+        "ap50Pct": 42.41,
+        "ap50Display": "42.41",
+        "ap5095Pct": 18.39,
+        "ap5095Display": "18.39",
+        "medianMs": 92.77,
+        "overlapCaveat": "Trained on Roboflow pothole aggregation that may share close-up crops with public splits."
+      },
+      {
+        "split": "Chitholian",
+        "detector": "YOLOv8n seanjudelyons",
+        "hits": 79,
+        "labels": 299,
+        "precisionPct": 45.93,
+        "recallPct": 26.42,
+        "ap50Pct": 26.15,
+        "ap50Display": "26.15",
+        "ap5095Pct": 14.04,
+        "ap5095Display": "14.04",
+        "medianMs": 45.54,
+        "overlapCaveat": null
+      },
+      {
+        "split": "RDD_2022India",
+        "detector": "RF-DETR Nano v4",
+        "hits": 0,
+        "labels": 201,
+        "precisionPct": 0,
+        "recallPct": 0,
+        "ap50Pct": null,
+        "ap50Display": "<0.1",
+        "ap5095Pct": null,
+        "ap5095Display": "<0.1",
+        "medianMs": 120.00,
+        "overlapCaveat": null
+      },
+      {
+        "split": "RDD_2022India",
+        "detector": "YOLOv8s vinothvikas",
+        "hits": 87,
+        "labels": 201,
+        "precisionPct": 54.04,
+        "recallPct": 43.28,
+        "ap50Pct": 39.57,
+        "ap50Display": "39.57",
+        "ap5095Pct": 20.47,
+        "ap5095Display": "20.47",
+        "medianMs": 91.20,
+        "overlapCaveat": "Trained on RDD datasets including India; potential split overlap limits interpretation."
+      },
+      {
+        "split": "RDD_2022India",
+        "detector": "YOLOv8s peterhdd",
+        "hits": 0,
+        "labels": 201,
+        "precisionPct": 0,
+        "recallPct": 0,
+        "ap50Pct": null,
+        "ap50Display": "<0.1",
+        "ap5095Pct": null,
+        "ap5095Display": "<0.1",
+        "medianMs": 94.76,
+        "overlapCaveat": null
+      },
+      {
+        "split": "RDD_2022India",
+        "detector": "YOLOv8n seanjudelyons",
+        "hits": 0,
+        "labels": 201,
+        "precisionPct": 0,
+        "recallPct": 0,
+        "ap50Pct": null,
+        "ap50Display": "<0.1",
+        "ap5095Pct": null,
+        "ap5095Display": "<0.1",
+        "medianMs": 45.67,
+        "overlapCaveat": null
+      }
+    ],
+    "interpretationNote": "Rankings reverse sharply across splits, motivating local route calibration. Results describe these specific test splits only; do not pool into one overall product accuracy figure or attribute differences solely to geography."
+  },
+  "motionEvaluation": {
+    "provenanceLabel": "Public benchmark (RoadSens-4M accelerometer stream — separate from camera splits)",
+    "dataset": "RoadSens-4M v3",
+    "calibrationSessions": 70,
+    "heldOutSessions": 26,
+    "thresholdMs2": 6.68,
+    "markedTriggered": 23,
+    "markedWindows": 306,
+    "markedRatePct": 7.52,
+    "unmarkedTriggered": 86,
+    "unmarkedWindows": 1212,
+    "unmarkedRatePct": 7.10,
+    "differencePercentagePoints": 0.42,
+    "ci95LowPp": -5.72,
+    "ci95HighPp": 5.93,
+    "bootstrapResamples": 4000,
+    "limits": [
+      "The 95% session bootstrap interval spans zero (-5.72 to +5.93 percentage points).",
+      "Human button presses can be mistimed relative to physical impacts, and unmarked windows are not verified defect-free.",
+      "Trigger rates measure accelerometer activity around markers, not pothole recall.",
+      "Camera splits and RoadSens-4M streams come from separate datasets and are never paired as the same vehicle drive."
+    ]
+  },
+  "simulationComparison": {
+    "provenanceLabel": "Simulated corridor",
+    "budgetPerCorridor": 3,
+    "segmentLengthM": 100,
+    "corridorsCount": 2,
+    "referenceSitesPerCorridor": 10,
+    "totalReferenceSites": 20,
+    "immediateAlertEncountersTotal": 60,
+    "methods": [
+      {
+        "id": "A_repeated_camera",
+        "method": "Repeated vision",
+        "corridor1SitesOf10": 8,
+        "corridor2SitesOf10": 8,
+        "totalSitesOf20": 16,
+        "trueImmediateAlertsOf60": 57,
+        "falseImmediateAlerts": 2
+      },
+      {
+        "id": "C_fusion_no_wheel_path",
+        "method": "Conventional fusion",
+        "corridor1SitesOf10": 6,
+        "corridor2SitesOf10": 7,
+        "totalSitesOf20": 13,
+        "trueImmediateAlertsOf60": 28,
+        "falseImmediateAlerts": 0
+      },
+      {
+        "id": "D_fusion_wheel_path",
+        "method": "Wheel-aware fusion",
+        "corridor1SitesOf10": 8,
+        "corridor2SitesOf10": 8,
+        "totalSitesOf20": 16,
+        "trueImmediateAlertsOf60": 28,
+        "falseImmediateAlerts": 0
+      }
+    ],
+    "softwareRuleExample": {
+      "provenanceLabel": "Simulated corridor software example",
+      "cameraScore": 0.70,
+      "bypassPeakG": 0.12,
+      "impactThresholdG": 0.45,
+      "crossingBonus": 0.22,
+      "crossingAbsentImpactPenalty": 0.30,
+      "conventionalScoreOnBypass": 0.40,
+      "wheelAwareScoreOnBypass": 0.70,
+      "conventionalImmediateAlert": false,
+      "wheelAwareImmediateAlert": false,
+      "note": "Provisional rule scores are deterministic heuristic outputs, not calibrated probabilities."
+    },
+    "detourExample": {
+      "provenanceLabel": "Simulated corridor",
+      "extraDistanceM": 280,
+      "referenceSitesAvoided": 0,
+      "note": "Simulated route detour added 280 m and avoided zero reference sites across pooled corridors; no delivery savings claim is published."
+    },
+    "clarifications": [
+      "Do not treat simulated three-inspection yield (16/20 for wheel-aware fusion vs 13/20 for conventional fusion) as field accuracy, a safety guarantee, or statistically established field improvement.",
+      "Wheel-aware fusion matched repeated vision on three-inspection yield (16/20) and produced 2 fewer false immediate alerts, while issuing 29 fewer true immediate alerts (28/60 vs 57/60).",
+      "A separate 19/20 site-matching total from earlier evaluation reflects pre-budget matching across all segments rather than the three-inspection budget result and is never presented as 95% accuracy."
+    ]
+  },
+  "fieldTrialStatus": {
+    "provenanceLabel": "Pending paired field trial",
+    "pairedRoadCorridorsCompleted": 0,
+    "measuredOperatorSavings": false,
+    "sonarOrDepthImplemented": false,
+    "nextSteps": [
+      "Calibrate visual thresholds, wheel-path projection, and vibration peaks on one dedicated calibration corridor.",
+      "Collect three repeated passes on each of two unseen test corridors with blinded independent labels.",
+      "Compare distinct reference potholes per three inspections, false alerts per kilometre, and surveyed coverage.",
+      "Run matched delivery trips measuring actual route distance, travel time, and verified defect exposure."
+    ]
+  }
+}

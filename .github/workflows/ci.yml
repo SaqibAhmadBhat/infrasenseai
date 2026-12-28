@@ -1,0 +1,58 @@
+name: InfraSense AI CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Validate Research, Links, Tests & Builds
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install root dependencies
+        run: npm ci
+
+      - name: Install frontend dependencies
+        run: npm --prefix frontend ci
+
+      - name: Verify single-source research evidence sync
+        run: node scripts/validate-research.mjs --check
+
+      - name: Verify internal links and hygiene
+        run: node scripts/check-links.mjs
+
+      - name: Run Python detector and wheel-path tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Run Node TypeScript workbench and export tests
+        run: node --import ./tests/node-loader.mjs --experimental-strip-types --test tests/workbench.test.mjs
+
+      - name: Lint and verify Vite frontend bundle
+        run: |
+          npm --prefix frontend run lint
+          npm --prefix frontend run build
+
+      - name: Lint and build Next.js production app
+        run: |
+          npm run lint
+          npm run build

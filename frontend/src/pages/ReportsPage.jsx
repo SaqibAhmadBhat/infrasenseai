@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { FileText, Download, RefreshCw, TrendingUp, AlertTriangle, Wrench, CheckCircle, Calendar, MapPin, IndianRupee } from 'lucide-react';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell } from 'recharts';
 import { reportsAPI } from '../services/api';
@@ -10,22 +10,13 @@ const periods = [
   { key: 'yearly', label: 'Yearly', description: 'Last 5 years' },
 ];
 
-const severityColors = {
-  critical: '#ef4444',
-  high: '#f97316',
-  medium: '#eab308',
-  low: '#22c55e',
-};
-
-const barGradientColors = ['#667eea', '#764ba2'];
-
 export default function ReportsPage() {
   const { user } = useAuth();
   const [activePeriod, setActivePeriod] = useState('daily');
   const [reportData, setReportData] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  const fetchReport = async (period) => {
+  const fetchReport = useCallback(async (period) => {
     try {
       setLoading(true);
       const res = await reportsAPI.getReport(period || activePeriod, { state: user?.state, district: user?.district });
@@ -35,11 +26,11 @@ export default function ReportsPage() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [activePeriod, user?.state, user?.district]);
 
   useEffect(() => {
     fetchReport(activePeriod);
-  }, [activePeriod, user?.state, user?.district]);
+  }, [activePeriod, fetchReport]);
 
   const handlePeriodChange = (period) => {
     setActivePeriod(period);
@@ -362,7 +353,7 @@ export default function ReportsPage() {
                     </tr>
                   </thead>
                   <tbody>
-                    {grouped.map((row, i) => (
+                    {grouped.map((row) => (
                       <tr key={row.label} className="table-row">
                         <td className="px-5 py-3 text-gray-300 font-medium">{formatLabel(row.label)}</td>
                         <td className="px-3 py-3 text-center text-white font-semibold">{row.count}</td>

@@ -17,11 +17,13 @@ const CustomTooltip = ({ active, payload, label }) => {
   );
 };
 
-function EmptyChart({ icon: Icon, title, subtitle }) {
+function EmptyChart(props) {
+  const ChartIcon = props.icon;
+  const { title, subtitle } = props;
   return (
     <div className="flex flex-col items-center justify-center py-12 text-center">
       <div className="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center mb-3">
-        <Icon className="w-6 h-6 text-gray-600" />
+        <ChartIcon className="w-6 h-6 text-gray-600" />
       </div>
       <p className="text-sm text-gray-500 font-medium">{title}</p>
       <p className="text-xs text-gray-600 mt-1">{subtitle}</p>

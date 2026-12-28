@@ -3,10 +3,10 @@
 #include <Adafruit_GFX.h>
 #include <Adafruit_SSD1306.h>
 
-const char* ssid = "Wokwi-GUEST";
-const char* password = "";
+const char* ssid = "YOUR_WIFI_SSID";
+const char* password = "YOUR_WIFI_PASSWORD";
 
-String apiKey = "5HXILJIDPZS4TPPG";
+const char* apiKey = "YOUR_THINGSPEAK_WRITE_API_KEY";
 const char* server = "api.thingspeak.com";
 
 #define SENSOR_PIN 34

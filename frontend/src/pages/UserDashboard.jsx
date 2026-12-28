@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { ShieldAlert, MapPin, Activity } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
-export default function UserDashboard({ potholes }) {
+export default function UserDashboard() {
   const { user } = useAuth();
   
   // Use dynamic stats broadcasted from the map iframe's GPS proximity radar

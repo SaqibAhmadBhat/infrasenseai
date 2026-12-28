@@ -1,58 +1,72 @@
 """
-AIoT Smart Road Monitor - AI Detection Service (Production)
-FastAPI service for YOLOv8 pothole detection inference with ThingSpeak GPS sync.
+AIoT Smart Road Monitor - AI Detection Service
+FastAPI service for pothole detection inference with ThingSpeak GPS sync.
+Requires weights with an explicit supported pothole class (refuses COCO fallback).
 """
 
 import io
-import os
 import logging
+import os
 import time
 from datetime import datetime, timezone
 from typing import Optional, Tuple
 
 import httpx  # type: ignore
-import numpy as np  # type: ignore
 import uvicorn
 from fastapi import FastAPI, File, HTTPException, UploadFile  # type: ignore
 from fastapi.middleware.cors import CORSMiddleware  # type: ignore
 from PIL import Image  # type: ignore
 from pydantic import BaseModel  # type: ignore
-from ultralytics import YOLO # type: ignore
+from ultralytics import YOLO  # type: ignore
 
-# ── Logging ──────────────────────────────────
+from model_utils import select_best_pothole_detection, validate_pothole_model
+
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s [%(levelname)s] %(message)s",
-    datefmt="%H:%M:%S"
+    datefmt="%H:%M:%S",
 )
 log = logging.getLogger("ai-service")
 
-# ── Configuration ──────────────────────────────
 BACKEND_URL = os.getenv("BACKEND_URL", "http://localhost:5001")
-API_KEY = os.getenv("API_KEY", "dev-api-key-2024")
+API_KEY = os.getenv("API_KEY", "")
 MODEL_PATH = os.getenv("MODEL_PATH", "best.pt")
-THINGSPEAK_READ_KEY = os.getenv("THINGSPEAK_READ_KEY", "S0BXAA3VC6Q2Z5S4")
-THINGSPEAK_CHANNEL_ID = os.getenv("THINGSPEAK_CHANNEL_ID", "3299005")
+CONF_THRESHOLD = float(os.getenv("CONF_THRESHOLD", "0.25"))
+THINGSPEAK_READ_KEY = os.getenv("THINGSPEAK_READ_KEY", "")
+THINGSPEAK_CHANNEL_ID = os.getenv("THINGSPEAK_CHANNEL_ID", "")
 
-# ── Model Initialisation ───────────────────────
 model = None
+model_compatible = False
+model_status = "unavailable_missing_weights"
+model_status_detail = f"Model file not found at {MODEL_PATH}"
+supported_class_ids: list[int] = []
+
 try:
     if os.path.exists(MODEL_PATH):
-        model = YOLO(MODEL_PATH)
-        log.info(f"✅ YOLOv8 model loaded from {MODEL_PATH}")
+        candidate_model = YOLO(MODEL_PATH)
+        ok, cls_ids, reason = validate_pothole_model(candidate_model)
+        if ok:
+            model = candidate_model
+            model_compatible = True
+            supported_class_ids = cls_ids
+            model_status = "ready"
+            model_status_detail = f"Loaded {MODEL_PATH} with pothole class ids {cls_ids}"
+            log.info("✅ %s", model_status_detail)
+        else:
+            model_status = "unavailable_incompatible_weights"
+            model_status_detail = reason
+            log.error("❌ %s", model_status_detail)
     else:
-        log.warning(f"⚠️ Model file NOT found at {MODEL_PATH}. Falling back to default 'yolov8n.pt'")
-        # Attempt fallback to default yolov8n.pt
-        model = YOLO("yolov8n.pt")
-        log.info("✅ YOLOv8 default model loaded (yolov8n.pt)")
+        log.warning("⚠️ %s — model unavailable (no COCO yolov8n.pt fallback).", model_status_detail)
 except Exception as e:
-    log.error(f"❌ Model load error: {e}")
+    model_status = "unavailable_load_error"
+    model_status_detail = f"Model load error: {e}"
+    log.error("❌ %s", model_status_detail)
 
-# ── App Definition ─────────────────────────────
 app = FastAPI(
-    title="AIoT Road Monitor - AI Service",
-    description="Production YOLOv8 Inference API with ThingSpeak Sync",
-    version="2.0.0"
+    title="InfraSense AI - Pothole Detection Service",
+    description="Pothole class-verified inference service with optional ThingSpeak GPS sync",
+    version="2.1.0",
 )
 
 app.add_middleware(
@@ -62,23 +76,26 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# ── Models ──────────────────────────────────────
+
 class DetectionResult(BaseModel):
     detected: bool
     confidence: float
     severity: str
+    class_name: Optional[str] = None
     lat: Optional[float] = None
     lng: Optional[float] = None
     description: str
     sent_to_backend: bool = False
     gps_source: str = "none"
 
-# ── GPS Helper ──────────────────────────────────
+
 async def fetch_latest_gps() -> Tuple[Optional[float], Optional[float]]:
-    """Fetches the most recent coordinates from ThingSpeak fields 4 and 5."""
+    """Fetch recent coordinates from ThingSpeak fields 4/5 when configured."""
+    if not THINGSPEAK_CHANNEL_ID:
+        return None, None
     url = f"https://api.thingspeak.com/channels/{THINGSPEAK_CHANNEL_ID}/feeds/last.json"
-    params = {"api_key": THINGSPEAK_READ_KEY}
-    
+    params = {"api_key": THINGSPEAK_READ_KEY} if THINGSPEAK_READ_KEY else {}
+
     try:
         async with httpx.AsyncClient() as client:
             resp = await client.get(url, params=params, timeout=5.0)
@@ -88,38 +105,41 @@ async def fetch_latest_gps() -> Tuple[Optional[float], Optional[float]]:
                 lng = float(data.get("field5")) if data.get("field5") else None
                 return lat, lng
     except Exception as e:
-        log.warning(f"⚠️ ThingSpeak GPS fetch failed: {e}")
-    
+        log.warning("⚠️ ThingSpeak GPS fetch failed: %s", e)
+
     return None, None
 
-# ── Endpoints ────────────────────────────────────
+
 @app.get("/health")
 async def health_check():
     return {
-        "status": "ready" if model else "degraded",
-        "model_loaded": model is not None,
+        "status": "ready" if model_compatible else "model_unavailable",
+        "model_loaded": model_compatible,
+        "model_status": model_status,
+        "detail": model_status_detail,
+        "supported_class_ids": supported_class_ids,
         "backend": BACKEND_URL,
-        "timestamp": datetime.now(timezone.utc).isoformat()
+        "timestamp": datetime.now(timezone.utc).isoformat(),
     }
+
 
 @app.post("/detect", response_model=DetectionResult)
 async def detect_pothole(
     image: UploadFile = File(...),
     lat: Optional[float] = None,
     lng: Optional[float] = None,
-    road_name: Optional[str] = None
+    road_name: Optional[str] = None,
 ):
-    """
-    Performs YOLOv8 inference. If GPS is missing in request, 
-    attempts to sync with the latest device coordinates from ThingSpeak.
-    """
-    if not model:
-        raise HTTPException(status_code=503, detail="AI Model not loaded")
-        
+    """Run class-verified pothole inference and select the highest-confidence pothole box."""
+    if not model or not model_compatible:
+        raise HTTPException(
+            status_code=503,
+            detail=f"Model unavailable: {model_status_detail}",
+        )
+
     if not image.content_type or not image.content_type.startswith("image/"):
         raise HTTPException(status_code=400, detail="File must be an image")
 
-    # 1. Read Image
     try:
         image_data = await image.read()
         pil_img = Image.open(io.BytesIO(image_data))
@@ -128,15 +148,21 @@ async def detect_pothole(
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Image processing error: {e}")
 
-    # 2. Run Inference
     t_start = time.perf_counter()
-    results = model(pil_img, verbose=False)
+    results = model(pil_img, conf=CONF_THRESHOLD, verbose=False)
     t_end = time.perf_counter()
-    
-    detected = len(results[0].boxes) > 0
-    confidence = float(results[0].boxes[0].conf[0]) if detected else 0.0
-    
-    # 3. GPS Sync (if missing)
+
+    all_boxes = []
+    for r in results:
+        if hasattr(r, "boxes") and r.boxes is not None:
+            all_boxes.extend(list(r.boxes))
+
+    picked = select_best_pothole_detection(
+        all_boxes, getattr(model, "names", {}), conf_threshold=CONF_THRESHOLD
+    )
+    detected = bool(picked["detected"])
+    confidence = float(picked["confidence"])
+
     gps_source = "request"
     if lat is None or lng is None:
         sync_lat, sync_lng = await fetch_latest_gps()
@@ -146,56 +172,58 @@ async def detect_pothole(
         else:
             gps_source = "none"
 
-    # 4. Severity Logic
-    if confidence > 0.85:
+    if not detected:
+        severity = "low"
+    elif confidence > 0.85:
         severity = "critical"
-    elif confidence > 0.7:
+    elif confidence > 0.70:
         severity = "high"
-    elif confidence > 0.5:
+    elif confidence > 0.50:
         severity = "medium"
     else:
         severity = "low"
 
-    result_data = {
-        "detected": detected,
-        "confidence": round(float(confidence), 3),  # type: ignore
-        "severity": severity if detected else "low",
-        "lat": lat,
-        "lng": lng,
-        "description": f"AI inference took {(t_end - t_start)*1000:.0f}ms. Conf: {confidence:.1%}",
-        "gps_source": gps_source,
-    }
-    result = DetectionResult(**result_data)  # type: ignore
+    result = DetectionResult(
+        detected=detected,
+        confidence=round(confidence, 3),
+        severity=severity,
+        class_name=picked["class_name"],
+        lat=lat,
+        lng=lng,
+        description=(
+            f"Inference {(t_end - t_start) * 1000:.0f} ms. "
+            f"Best pothole conf={confidence:.1%}; ignored_non_target={picked['ignored_non_target_count']}."
+        ),
+        gps_source=gps_source,
+    )
 
-    # 5. Notify Backend
-    if detected and lat is not None and lng is not None:
+    if detected and lat is not None and lng is not None and BACKEND_URL and API_KEY:
         try:
             async with httpx.AsyncClient() as client:
+                xyxy = picked["bbox_xyxy"] or [0.0, 0.0, 0.0, 0.0]
                 payload = {
                     "lat": lat,
                     "lng": lng,
                     "severity": severity,
                     "source": "ai_camera",
                     "confidence": confidence,
-                    "roadName": road_name or "Real-time Detection Feed",
-                    "description": f"AI Precision Detection ({confidence:.1%} confidence). GPS Sync: {gps_source}"
+                    "bboxWidth": int(abs(xyxy[2] - xyxy[0])),
+                    "bboxHeight": int(abs(xyxy[3] - xyxy[1])),
+                    "roadName": road_name or "Camera Survey Feed",
+                    "description": f"Class-verified pothole ({confidence:.1%}). GPS Sync: {gps_source}",
                 }
-                
                 resp = await client.post(
                     f"{BACKEND_URL}/api/pothole",
                     json=payload,
                     headers={"x-api-key": API_KEY},
-                    timeout=10.0
+                    timeout=10.0,
                 )
                 result.sent_to_backend = resp.status_code in (200, 201)
-                if result.sent_to_backend:
-                    log.info(f"✅ Detection forwarded to backend (Source: {gps_source})")
-                else:
-                    log.warning(f"⚠️ Backend rejected: {resp.status_code}")
         except Exception as e:
-            log.error(f"❌ Backend sync failed: {e}")
+            log.error("❌ Backend sync failed: %s", e)
 
     return result
+
 
 if __name__ == "__main__":
     uvicorn.run(app, host="0.0.0.0", port=int(os.getenv("PORT", "8000")))
