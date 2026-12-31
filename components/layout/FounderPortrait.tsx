@@ -15,6 +15,8 @@ interface FounderPortraitProps {
   badgeIconClassName?: string;
 }
 
+const DEFAULT_TILT = { rx: 0, ry: 0, gx: 50, gy: 50 };
+
 export default function FounderPortrait({
   src = "/brand/founder/saqib-ahmad-bhat.jpg?v=2",
   alt = "Saqib Ahmad Bhat — Founder & Lead Architect, InfraSense AI",
@@ -27,6 +29,7 @@ export default function FounderPortrait({
   const [isOpen, setIsOpen] = useState(false);
   const [isClosing, setIsClosing] = useState(false);
   const [rollCount, setRollCount] = useState(0);
+  const [tilt, setTilt] = useState(DEFAULT_TILT);
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const handleOpen = () => {
@@ -36,18 +39,38 @@ export default function FounderPortrait({
     }
     setIsClosing(false);
     setRollCount(0);
+    setTilt(DEFAULT_TILT);
     setIsOpen(true);
   };
 
   const handleClose = useCallback(() => {
     if (isClosing) return;
     setIsClosing(true);
+    setTilt(DEFAULT_TILT);
     closeTimerRef.current = setTimeout(() => {
       setIsOpen(false);
       setIsClosing(false);
       closeTimerRef.current = null;
-    }, 260);
+    }, 340);
   }, [isClosing]);
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (isClosing) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+    const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+    setTilt({
+      rx: Number((-ny * 14).toFixed(2)),
+      ry: Number((nx * 16).toFixed(2)),
+      gx: Number((50 + nx * 35).toFixed(1)),
+      gy: Number((50 + ny * 35).toFixed(1)),
+    });
+  };
+
+  const handlePointerLeave = () => {
+    setTilt(DEFAULT_TILT);
+  };
 
   useEffect(() => {
     return () => {
@@ -91,55 +114,109 @@ export default function FounderPortrait({
             <div
               onClick={(e) => e.stopPropagation()}
               className={`relative flex flex-col items-center max-w-[92vw] ${
-                isClosing ? "founder-roll-pop-out" : ""
+                isClosing ? "founder-stage-out" : "founder-stage-in"
               }`}
             >
               <button
                 type="button"
                 onClick={handleClose}
                 aria-label="Close enlarged portrait"
-                className="absolute -top-3 -right-3 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-slate-900/90 text-gray-200 shadow-xl backdrop-blur-md transition-all hover:scale-110 hover:rotate-90 hover:border-teal-400/60 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 cursor-pointer"
+                className="absolute -top-3 -right-3 z-30 flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-slate-900/90 text-gray-200 shadow-xl backdrop-blur-md transition-all hover:scale-110 hover:rotate-90 hover:border-teal-400/60 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
 
-              <div className={isClosing ? "" : "founder-roll-pop-in"}>
+              <div className="relative flex items-center justify-center">
                 <div
-                  key={rollCount}
-                  onClick={() => setRollCount((c) => c + 1)}
-                  role="button"
-                  tabIndex={0}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      setRollCount((c) => c + 1);
-                    }
+                  className="pointer-events-none absolute -inset-3 rounded-[2.5rem] opacity-70 blur-xl founder-aura-spin"
+                  style={{
+                    background:
+                      "conic-gradient(from 0deg, rgba(20,184,166,0.9), rgba(59,130,246,0.6), rgba(45,212,191,0.2), rgba(20,184,166,0.9))",
                   }}
-                  aria-label="Tap to roll portrait again"
-                  className={`relative p-1.5 rounded-[2rem] cursor-pointer select-none touch-manipulation ${
-                    rollCount > 0 ? "founder-roll-replay" : ""
-                  }`}
-                >
+                />
+
+                <div className="founder-perspective relative z-10">
                   <div
-                    className="pointer-events-none absolute -inset-1 rounded-[2.15rem] opacity-75 blur-md founder-aura-spin"
-                    style={{
-                      background:
-                        "conic-gradient(from 0deg, rgba(20,184,166,0.85), rgba(59,130,246,0.55), rgba(45,212,191,0.2), rgba(20,184,166,0.85))",
-                    }}
-                  />
+                    className={`founder-preserve-3d ${
+                      isClosing ? "founder-roll-pop-out" : "founder-roll-pop-in"
+                    }`}
+                  >
+                    <div
+                      onPointerMove={handlePointerMove}
+                      onPointerLeave={handlePointerLeave}
+                      className="founder-preserve-3d transition-transform duration-200 ease-out"
+                      style={{
+                        transform: `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
+                      }}
+                    >
+                      <div
+                        key={rollCount}
+                        onClick={() => setRollCount((c) => c + 1)}
+                        role="button"
+                        tabIndex={0}
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter" || e.key === " ") {
+                            e.preventDefault();
+                            setRollCount((c) => c + 1);
+                          }
+                        }}
+                        aria-label="Tap to roll portrait in 3D again"
+                        className={`founder-preserve-3d relative p-1.5 rounded-[2rem] cursor-pointer select-none touch-manipulation ${
+                          rollCount > 0 ? "founder-roll-replay" : ""
+                        }`}
+                      >
+                        <div
+                          className="pointer-events-none absolute inset-1.5 rounded-3xl border border-teal-500/50 bg-slate-900 shadow-2xl"
+                          style={{ transform: "translateZ(-6px)" }}
+                        />
 
-                  <div className="relative w-[min(82vw,360px)] sm:w-[390px] aspect-[1102/1427] max-h-[68vh] rounded-3xl overflow-hidden border-2 border-teal-400/75 bg-white shadow-[0_24px_70px_rgba(20,184,166,0.38)]">
-                    <img
-                      src={src}
-                      alt={alt}
-                      className="w-full h-full object-cover object-top"
-                    />
+                        <div
+                          className="founder-backface-hidden pointer-events-none absolute inset-1.5 rounded-3xl border-2 border-teal-400/75 bg-gradient-to-br from-slate-900 via-slate-950 to-teal-950 flex flex-col items-center justify-center p-6 text-center shadow-[0_24px_70px_rgba(20,184,166,0.35)]"
+                          style={{ transform: "rotateY(180deg) translateZ(12px)" }}
+                        >
+                          <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-teal-400/40 bg-teal-500/15 text-teal-300 shadow-[0_0_30px_rgba(20,184,166,0.3)] mb-4">
+                            <ShieldCheck className="w-8 h-8" />
+                          </div>
+                          <div className="text-xs font-mono uppercase tracking-[0.22em] text-teal-400 font-bold">
+                            {companyData.name}
+                          </div>
+                          <div className="mt-1 text-lg font-bold text-white">
+                            {companyData.founder}
+                          </div>
+                          <div className="mt-1 text-xs text-gray-300">
+                            {companyData.designation}
+                          </div>
+                          <div className="mt-4 rounded-full border border-teal-400/30 bg-teal-500/10 px-3 py-1 text-[10px] font-mono text-teal-300">
+                            {companyData.udyamRegistration}
+                          </div>
+                        </div>
+
+                        <div className="founder-preserve-3d founder-backface-hidden relative">
+                          <div className="founder-backface-hidden relative w-[min(82vw,360px)] sm:w-[390px] aspect-[1102/1427] max-h-[68vh] rounded-3xl overflow-hidden border-2 border-teal-400/75 bg-white shadow-[0_24px_70px_rgba(20,184,166,0.38)]">
+                            <img
+                              src={src}
+                              alt={alt}
+                              className="w-full h-full object-cover object-top"
+                            />
+                            <div
+                              className="pointer-events-none absolute inset-0 transition-opacity duration-200"
+                              style={{
+                                background: `radial-gradient(circle at ${tilt.gx}% ${tilt.gy}%, rgba(255,255,255,0.22), transparent 55%)`,
+                              }}
+                            />
+                          </div>
+
+                          <span
+                            className="founder-backface-hidden pointer-events-none absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full border border-teal-400/40 bg-slate-950/90 px-3 py-1 text-[11px] font-mono font-semibold text-teal-300 shadow-lg"
+                            style={{ transform: "translateZ(28px)" }}
+                          >
+                            <ShieldCheck className="w-3.5 h-3.5 text-teal-400" />
+                            Verified Founder
+                          </span>
+                        </div>
+                      </div>
+                    </div>
                   </div>
-
-                  <span className="pointer-events-none absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full border border-teal-400/40 bg-slate-950/90 px-3 py-1 text-[11px] font-mono font-semibold text-teal-300 shadow-lg backdrop-blur-md">
-                    <ShieldCheck className="w-3.5 h-3.5 text-teal-400" />
-                    Verified Founder
-                  </span>
                 </div>
               </div>
 
@@ -157,7 +234,7 @@ export default function FounderPortrait({
                 <div className="mt-2 flex items-center justify-center gap-2 text-[10px] font-mono text-gray-400">
                   <span className="text-teal-300">{companyData.udyamRegistration}</span>
                   <span>·</span>
-                  <span>Tap photo to roll · Esc to close</span>
+                  <span>Tap photo for 3D roll · Esc to close</span>
                 </div>
               </div>
             </div>
@@ -171,12 +248,12 @@ export default function FounderPortrait({
       <button
         type="button"
         onClick={handleOpen}
-        aria-label={`View enlarged portrait of ${companyData.founder}`}
-        title="Tap to enlarge portrait"
-        className={`${wrapperClassName} group/avatar cursor-pointer touch-manipulation rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-400`}
+        aria-label={`View enlarged 3D portrait of ${companyData.founder}`}
+        title="Tap for 3D enlarged portrait"
+        className={`${wrapperClassName} founder-perspective group/avatar cursor-pointer touch-manipulation rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-400`}
       >
         <div
-          className={`relative overflow-hidden transition-all duration-300 group-hover/avatar:scale-105 group-hover/avatar:rotate-3 group-hover/avatar:border-teal-300 group-hover/avatar:shadow-[0_0_24px_rgba(20,184,166,0.35)] active:scale-95 ${frameClassName}`}
+          className={`relative overflow-hidden transition-all duration-300 group-hover/avatar:[transform:rotateY(18deg)_rotateX(8deg)_scale(1.08)] group-hover/avatar:border-teal-300 group-hover/avatar:shadow-[0_0_24px_rgba(20,184,166,0.35)] active:scale-95 ${frameClassName}`}
         >
           <img src={src} alt={alt} className="w-full h-full object-cover object-top" />
           <span className="pointer-events-none absolute inset-0 flex items-center justify-center bg-slate-950/35 opacity-0 transition-opacity duration-200 group-hover/avatar:opacity-100">
