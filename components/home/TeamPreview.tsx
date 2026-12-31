@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { companyData } from "@/content/company";
+import FounderPortrait from "@/components/layout/FounderPortrait";
 
 export default function TeamPreview() {
   return (
@@ -38,13 +39,11 @@ export default function TeamPreview() {
           <div className="flex flex-col gap-4">
             <div className="group p-6 rounded-2xl border border-border bg-background-2 hover:border-border-bright transition-all">
               <div className="flex items-start gap-5">
-                <div className="w-16 h-16 rounded-xl overflow-hidden border border-accent/40 shrink-0 group-hover:border-accent transition-colors">
-                  <img
-                    src="/brand/founder/saqib-ahmad-bhat.jpg"
-                    alt="Saqib Ahmad Bhat — Founder & Lead Architect, InfraSense AI"
-                    className="w-full h-full object-cover object-top"
-                  />
-                </div>
+                <FounderPortrait
+                  wrapperClassName="relative shrink-0"
+                  frameClassName="w-16 h-16 rounded-xl border border-accent/40 group-hover:border-accent"
+                  showVerifiedBadge={false}
+                />
                 <div className="min-w-0">
                   <div className="font-bold text-lg text-foreground">{companyData.founder}</div>
                   <div className="text-xs text-accent font-semibold mb-2">{companyData.designation}</div>

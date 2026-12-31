@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Award, Building2, ExternalLink, Mail, Phone, ShieldCheck } from "lucide-react";
 import { companyData } from "@/content/company";
+import FounderPortrait from "@/components/layout/FounderPortrait";
 
 const LinkedinIcon = ({ className }: { className?: string }) => (
   <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
@@ -47,21 +48,7 @@ export default function Footer() {
           {/* Founder Profile Card */}
           <div className="lg:col-span-6 rounded-2xl border border-border bg-background/80 p-6">
             <div className="flex flex-col sm:flex-row sm:items-center gap-5">
-              <div className="relative shrink-0 self-start sm:self-auto">
-                <div className="w-20 h-20 rounded-2xl overflow-hidden border-2 border-accent/40">
-                  <img
-                    src="/brand/founder/saqib-ahmad-bhat.jpg"
-                    alt="Saqib Ahmad Bhat — Founder & Lead Architect, InfraSense AI"
-                    className="w-full h-full object-cover object-top"
-                  />
-                </div>
-                <span
-                  title="Verified Founder"
-                  className="absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-accent text-accent-foreground shadow-md"
-                >
-                  <ShieldCheck className="w-3 h-3" />
-                </span>
-              </div>
+              <FounderPortrait />
 
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2 flex-wrap mb-1">

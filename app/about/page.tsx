@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import { companyData } from "@/content/company";
 import { teamData } from "@/content/team";
 import { Building2 } from "lucide-react";
+import FounderPortrait from "@/components/layout/FounderPortrait";
 
 export const metadata: Metadata = {
   title: "About Us | InfraSense AI",
@@ -31,13 +32,12 @@ export default function AboutPage() {
           <div className="max-w-3xl">
             {teamData.map((member) => (
               <div key={member.name} className="p-8 border border-border bg-card rounded-2xl flex flex-col md:flex-row gap-8 items-start">
-                <div className="w-24 h-24 shrink-0 rounded-2xl overflow-hidden border-2 border-accent/40 shadow-lg">
-                  <img
-                    src="/brand/founder/saqib-ahmad-bhat.jpg"
-                    alt="Saqib Ahmad Bhat — Founder & Lead Architect, InfraSense AI"
-                    className="w-full h-full object-cover object-top"
-                  />
-                </div>
+                <FounderPortrait
+                  wrapperClassName="relative shrink-0"
+                  frameClassName="w-24 h-24 rounded-2xl border-2 border-accent/40 shadow-lg"
+                  badgeClassName="absolute -bottom-1 -right-1 flex h-6 w-6 items-center justify-center rounded-full bg-accent text-accent-foreground shadow-md"
+                  badgeIconClassName="w-3.5 h-3.5"
+                />
                 <div>
                   <h3 className="text-2xl font-bold mb-1">{member.name}</h3>
                   <div className="text-accent font-bold uppercase tracking-wider text-sm mb-3">{member.role} · {companyData.name}</div>

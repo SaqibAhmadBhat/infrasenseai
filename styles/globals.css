@@ -378,6 +378,109 @@ body {
   100% { transform: translate(100px, 50px); opacity: 0; }
 }
 
+/* Founder portrait rolling pop-up modal animations */
+@keyframes founderBackdropIn {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes founderBackdropOut {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes founderRollPopIn {
+  0% {
+    opacity: 0;
+    transform: perspective(1100px) translateY(54px) scale(0.16) rotate(-360deg) rotateY(-90deg);
+  }
+  58% {
+    opacity: 1;
+    transform: perspective(1100px) translateY(-10px) scale(1.06) rotate(12deg) rotateY(10deg);
+  }
+  80% {
+    opacity: 1;
+    transform: perspective(1100px) translateY(3px) scale(0.98) rotate(-4deg) rotateY(-4deg);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1100px) translateY(0) scale(1) rotate(0deg) rotateY(0deg);
+  }
+}
+
+@keyframes founderRollPopOut {
+  0% {
+    opacity: 1;
+    transform: perspective(1100px) translateY(0) scale(1) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: perspective(1100px) translateY(32px) scale(0.18) rotate(300deg);
+  }
+}
+
+@keyframes founderRollReplay {
+  0% {
+    transform: perspective(1100px) scale(1) rotate(0deg) rotateY(0deg);
+  }
+  45% {
+    transform: perspective(1100px) scale(1.05) rotate(185deg) rotateY(28deg);
+  }
+  82% {
+    transform: perspective(1100px) scale(0.98) rotate(370deg) rotateY(-8deg);
+  }
+  100% {
+    transform: perspective(1100px) scale(1) rotate(360deg) rotateY(0deg);
+  }
+}
+
+@keyframes founderCaptionUp {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes founderAuraSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.founder-backdrop-in {
+  animation: founderBackdropIn 0.28s ease-out forwards;
+}
+
+.founder-backdrop-out {
+  animation: founderBackdropOut 0.26s ease-in forwards;
+}
+
+.founder-roll-pop-in {
+  animation: founderRollPopIn 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.founder-roll-pop-out {
+  animation: founderRollPopOut 0.26s ease-in forwards;
+  will-change: transform, opacity;
+}
+
+.founder-roll-replay {
+  animation: founderRollReplay 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.founder-caption-up {
+  animation: founderCaptionUp 0.35s ease-out 0.26s both;
+}
+
+.founder-aura-spin {
+  animation: founderAuraSpin 9s linear infinite;
+}
+
 /* ============================================================
    SCROLLBAR
    ============================================================ */

@@ -1,4 +1,5 @@
 import { Award, Building2, ExternalLink, Globe, Linkedin, Mail, Phone, ShieldCheck, Sparkles } from 'lucide-react';
+import FounderPortrait from './FounderPortrait';
 
 export default function EnterpriseFooter({ compact = false }) {
   return (
@@ -15,21 +16,7 @@ export default function EnterpriseFooter({ compact = false }) {
           {/* Founder Profile Card */}
           <div className="lg:col-span-6 group rounded-2xl border border-white/10 bg-white/[0.03] p-5 backdrop-blur-xl transition-all duration-300 hover:-translate-y-0.5 hover:border-teal-500/40 hover:shadow-[0_0_35px_rgba(20,184,166,0.12)]">
             <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-              <div className="relative shrink-0 self-start sm:self-auto">
-                <div className="w-20 h-20 rounded-2xl overflow-hidden border-2 border-teal-400/50 shadow-[0_0_20px_rgba(20,184,166,0.2)] transition-transform duration-300 group-hover:scale-105">
-                  <img
-                    src="/app/founder.jpg"
-                    alt="Saqib Ahmad Bhat — Founder & Lead Architect, InfraSense AI"
-                    className="w-full h-full object-cover object-top"
-                  />
-                </div>
-                <span
-                  title="Verified Founder"
-                  className="absolute -bottom-1 -right-1 flex h-6 w-6 items-center justify-center rounded-full bg-teal-500 text-slate-950 shadow-lg ring-2 ring-dark-950"
-                >
-                  <ShieldCheck className="w-3.5 h-3.5" />
-                </span>
-              </div>
+              <FounderPortrait />
 
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2 flex-wrap mb-1">
